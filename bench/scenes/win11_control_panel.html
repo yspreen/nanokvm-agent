@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;color:#1b1b1b;background:linear-gradient(150deg,#0f4c81,#2f86c9 55%,#9cc7ea)}
+svg{display:block}
+.win{position:absolute;background:#fff;border:1px solid #6b6b6b;box-shadow:0 10px 36px #0007;display:flex;flex-direction:column}
+.tt{height:32px;display:flex;align-items:center;gap:8px;padding-left:10px;font-size:12px;background:#fff}
+.tt .c{margin-left:auto;display:flex}.tt .c span{width:46px;height:32px;display:flex;align-items:center;justify-content:center}
+.addr{height:38px;display:flex;align-items:center;gap:4px;padding:0 8px;border-bottom:1px solid #e5e5e5}
+.addr .b{width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.crumb{flex:1;height:26px;border:1px solid #d9d9d9;display:flex;align-items:center;gap:6px;padding:0 8px}
+.srch{width:220px;height:26px;border:1px solid #d9d9d9;display:flex;align-items:center;justify-content:space-between;padding:0 8px;color:#777;box-sizing:border-box}
+h2{font-weight:400;font-size:19px;color:#1e3287;margin:18px 30px 10px}
+.vb{position:absolute;right:30px;top:96px;display:flex;gap:6px;align-items:center}
+.vb .dd{color:#0066cc;display:flex;gap:4px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(4,262px);row-gap:2px;padding:6px 26px}
+.ap{height:26px;display:flex;align-items:center;gap:7px;color:#0066cc;padding-left:4px;white-space:nowrap}
+.side{width:230px;background:#f3f6fb;padding:14px 16px;box-sizing:border-box;line-height:26px;color:#0066cc}
+.side b{color:#1e3287;font-weight:400}
+.tool{height:34px;display:flex;align-items:center;gap:2px;padding:0 10px;background:#f5f8fc;border-bottom:1px solid #dde3ea}
+.tool span{padding:4px 10px;display:flex;align-items:center;gap:4px}
+table{border-collapse:collapse;width:100%;font-size:11px}
+th{font-weight:400;text-align:left;color:#4c607a;height:26px;padding-left:8px;border-right:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}
+td{height:19px;padding-left:8px;white-space:nowrap}
+tr.sel td{background:#cce8ff}
+.task{position:absolute;bottom:0;left:0;right:0;height:48px;background:#eef2f8f0;border-top:1px solid #ccd;display:flex;justify-content:center;align-items:center;gap:4px}
+.task>span{width:40px;height:40px;border-radius:5px;display:flex;align-items:center;justify-content:center}
+.tray{position:absolute;right:8px;bottom:0;height:48px;display:flex;align-items:center;gap:2px;font-size:12px}
+.tray>span{height:40px;min-width:28px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+</style></head><body>
+<div class="win" style="left:60px;top:40px;width:1110px;height:920px">
+ <div class="tt"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="10" fill="#3b8be0"/><rect x="3" y="4" width="4" height="3" fill="#ffd34d"/><rect x="9" y="4" width="4" height="3" fill="#7bd17b"/></svg>All Control Panel Items<div class="c"><span data-t="cp_min">&#8212;</span><span data-t="cp_max">&#9744;</span><span data-t="cp_close">&#10005;</span></div></div>
+ <div class="addr">
+  <span class="b" data-t="cp_back"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M14 8H2M7 3L2 8l5 5" stroke="#222" stroke-width="1.200" fill="none"/></svg></span>
+  <span class="b" data-t="cp_fwd"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" stroke="#aaa" stroke-width="1.200" fill="none"/></svg></span>
+  <span class="b" data-t="cp_up"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 14V2M3 7l5-5 5 5" stroke="#222" stroke-width="1.200" fill="none"/></svg></span>
+  <div class="crumb"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="10" fill="#3b8be0"/></svg>›&nbsp;<span data-t="cp_crumb_cp">Control Panel</span>&nbsp;›&nbsp;All Control Panel Items</div>
+  <span class="b" data-t="cp_refresh"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M13.500 8A5.500 5.500 0 1 1 11.800 4M12 1v3.300H8.700" stroke="#222" stroke-width="1.200" fill="none"/></svg></span>
+  <div class="srch" data-t="cp_search">Search Control Panel<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="8.500" cy="5.500" r="4.500" stroke="#555" fill="none"/><path d="M5.200 8.800L1 13" stroke="#555"/></svg></div>
+ </div>
+ <h2>Adjust your computer's settings</h2>
+ <div class="vb">View by: <span class="dd" data-t="cp_viewby">Small icons <svg width="8" height="8" viewBox="0 0 8 8"><path d="M1 2.500l3 3 3-3" stroke="#0066cc" fill="none"/></svg></span></div>
+ <div class="grid" id="grid"></div>
+</div>
+
+<div class="win" style="left:800px;top:210px;width:1080px;height:700px">
+ <div class="tt"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" fill="#e9eef5" stroke="#5a7aa8"/><rect x="4" y="5" width="8" height="2" fill="#5a7aa8"/></svg>Programs and Features<div class="c"><span data-t="pf_min">&#8212;</span><span data-t="pf_max">&#9744;</span><span data-t="pf_close">&#10005;</span></div></div>
+ <div class="addr">
+  <span class="b"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M14 8H2M7 3L2 8l5 5" stroke="#222" stroke-width="1.200" fill="none"/></svg></span>
+  <span class="b"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" stroke="#aaa" stroke-width="1.200" fill="none"/></svg></span>
+  <div class="crumb">›&nbsp;Control Panel&nbsp;›&nbsp;Programs&nbsp;›&nbsp;Programs and Features</div>
+  <div class="srch" style="width:200px" data-t="pf_search">Search Programs and…<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="8.500" cy="5.500" r="4.500" stroke="#555" fill="none"/><path d="M5.200 8.800L1 13" stroke="#555"/></svg></div>
+ </div>
+ <div style="display:flex;flex:1;min-height:0">
+  <div class="side"><div data-t="pf_home">Control Panel Home</div><div data-t="pf_updates">View installed updates</div>
+   <div data-t="pf_features" style="display:flex;gap:6px;align-items:center"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l6 2.500v4c0 4-3 6.500-6 7.500-3-1-6-3.500-6-7.500v-4z" fill="#2f6fd6"/><path d="M8 1v14" stroke="#f2c230" stroke-width="5" opacity=".7"/></svg>Turn Windows features on or off</div></div>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+   <div style="padding:12px 18px 8px"><div style="font-size:17px;color:#1e3287">Uninstall or change a program</div><div style="color:#555;margin-top:4px">To uninstall a program, select it from the list and then click Uninstall, Change, or Repair.</div></div>
+   <div class="tool"><span data-t="pf_organize">Organize &#9662;</span><span data-t="pf_uninstall">Uninstall</span><span data-t="pf_change">Change</span><span data-t="pf_repair">Repair</span>
+    <span style="margin-left:auto" data-t="pf_view"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 3h14M1 8h14M1 13h14" stroke="#333"/></svg>&#9662;</span><span data-t="pf_help"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#2f6fd6"/><text x="8" y="12" font-size="10" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">?</text></svg></span></div>
+   <div style="flex:1;overflow-y:auto;min-height:0"><table id="pf"><tr><th style="width:400px" data-t="pf_col_name">Name</th><th style="width:190px" data-t="pf_col_pub">Publisher</th><th style="width:90px" data-t="pf_col_date">Installed On</th><th style="width:70px" data-t="pf_col_size">Size</th><th data-t="pf_col_ver">Version</th></tr></table></div>
+  </div>
+ </div>
+</div>
+
+<div class="task">
+ <span data-t="tb_start"><svg width="22" height="22" viewBox="0 0 22 22"><g fill="#1a73d9"><rect width="10" height="10" rx="1"/><rect x="12" width="10" height="10" rx="1"/><rect y="12" width="10" height="10" rx="1"/><rect x="12" y="12" width="10" height="10" rx="1"/></g></svg></span>
+ <span data-t="tb_search"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8.500" cy="8.500" r="6" stroke="#222" stroke-width="1.600" fill="none"/><path d="M13 13l5 5" stroke="#222" stroke-width="1.800"/></svg></span>
+ <span data-t="tb_explorer"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 2h8l2 2.500h12V19H1z" fill="#f4c542"/><path d="M1 7h22v12H1z" fill="#ffd864"/></svg></span>
+ <span data-t="tb_cp" style="background:#fff8;border-bottom:3px solid #1a73d9;box-sizing:border-box"><svg width="22" height="20" viewBox="0 0 22 20"><rect x="1" y="2" width="20" height="14" fill="#3b8be0"/><rect x="4" y="5" width="6" height="4" fill="#ffd34d"/><rect x="12" y="5" width="6" height="4" fill="#7bd17b"/></svg></span>
+ <span data-t="tb_edge"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#1a9be8"/><path d="M5 13c1-6 12-7 12 0-3 2-7 1-8-1" stroke="#7de07d" stroke-width="3" fill="none"/></svg></span>
+</div>
+<div class="tray">
+ <span data-t="tray_chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4" stroke="#222" stroke-width="1.200" fill="none"/></svg></span>
+ <span data-t="tray_net"><svg width="16" height="14" viewBox="0 0 16 14"><rect x="1" y="2" width="14" height="9" rx="1" stroke="#222" fill="none"/><path d="M5 13h6" stroke="#222"/></svg></span>
+ <span data-t="tray_vol"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M1 5h3l4-4v12L4 9H1z" fill="#222"/><path d="M10.500 4a4 4 0 0 1 0 6M12.500 2a7 7 0 0 1 0 10" stroke="#222" fill="none"/></svg></span>
+ <span data-t="tray_clock" style="flex-direction:column;align-items:flex-end;line-height:16px">9:41 PM<br>12/20/2026</span>
+</div>
+<script>
+const A=["Backup and Restore (Windows 7)","BitLocker Drive Encryption","AutoPlay","Color Management","Credential Manager","Date and Time","Default Programs","Device Manager","Devices and Printers","Ease of Access Center","File Explorer Options","File History","Fonts","Indexing Options","Intel® Graphics Settings","Internet Options","Java (32-bit)","Keyboard","Mail (Microsoft Outlook)","Mouse","Network and Sharing Center","NVIDIA Control Panel","Phone and Modem","Power Options","Programs and Features","Realtek HD Audio Manager","Recovery","Region","RemoteApp and Desktop Connections","Security and Maintenance","Sound","Speech Recognition","Storage Spaces","Sync Center","System","Taskbar and Navigation","Troubleshooting","User Accounts","Windows Defender Firewall","Windows Mobility Center","Windows Tools","Work Folders","Dell Audio","Flash Player (32-bit)"].sort((a,b)=>a.localeCompare(b));
+const C=["#3b8be0","#e0a03b","#4caf50","#9c27b0","#e53935","#00897b","#5c6bc0","#f4511e","#6d4c41","#039be5"];
+const g=document.getElementById('grid');
+A.forEach((n,i)=>{const c=C[(i*7)%10],s=n.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');const sh=i%3==0?`<rect x="1" y="2" width="14" height="11" rx="1" fill="${c}"/><rect x="3" y="4" width="10" height="5" fill="#fff8"/>`:i%3==1?`<circle cx="8" cy="8" r="6.500" fill="${c}"/><path d="M5 8h6M8 5v6" stroke="#fff" stroke-width="1.500"/>`:`<path d="M8 1l6.500 4v6L8 15l-6.500-4V5z" fill="${c}"/><circle cx="8" cy="8" r="2.500" fill="#fff"/>`;
+g.insertAdjacentHTML('beforeend',`<div class="ap" data-t="ap_${s}"><svg width="16" height="16" viewBox="0 0 16 16">${sh}</svg>${n}</div>`)});
+const P=[["7-Zip 24.08 (x64)","Igor Pavlov","11/02/2026","5.89 MB","24.08"],["Adobe Acrobat (64-bit)","Adobe","12/11/2026","1.21 GB","25.001.20432"],["AMD Software","Advanced Micro Devices, Inc.","08/14/2026","488 MB","24.10.1"],
+["Audacity 3.7.1","Audacity Team","10/30/2026","98.4 MB","3.7.1"],["Bitwarden 2026.11.1","Bitwarden Inc.","11/27/2026","412 MB","2026.11.1"],["Discord","Discord Inc.","12/03/2026","92.1 MB","1.0.9174"],
+["Docker Desktop","Docker Inc.","11/18/2026","734 MB","4.37.1"],["Dropbox","Dropbox, Inc.","12/14/2026","210 MB","214.4.5130"],["GIMP 2.10.38","The GIMP Team","07/22/2026","412 MB","2.10.38"],["Git","The Git Development Community","10/14/2026","338 MB","2.47.1"],
+["Google Chrome","Google LLC","12/18/2026","","131.0.6778.205"],["HP Smart","HP Inc.","05/02/2026","64.0 MB","2.11"],["KeePassXC","KeePassXC Team","09/09/2026","148 MB","2.7.9"],["Logitech G HUB","Logitech","06/11/2026","602 MB","2026.9.6"],
+["Microsoft 365 Apps for business - en-us","Microsoft Corporation","12/09/2026","","16.0.18227.20162"],["Microsoft Edge","Microsoft Corporation","12/19/2026","","131.0.2903.112"],["Microsoft Edge WebView2 Runtime","Microsoft Corporation","12/17/2026","","131.0.2903.99"],
+["Microsoft OneDrive","Microsoft Corporation","12/16/2026","312 MB","24.236.1204.0003"],["Microsoft Teams","Microsoft Corporation","12/12/2026","","24335.206.3315"],
+["Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40664","Microsoft Corporation","03/02/2025","20.5 MB","12.0.40664.0"],["Microsoft Visual C++ 2013 Redistributable (x86) - 12.0.40664","Microsoft Corporation","03/04/2025","17.1 MB","12.0.40664.0"],
+["Microsoft Visual C++ 2015-2022 Redistributable (x64) - 14.42.34433","Microsoft Corporation","11/20/2026","20.6 MB","14.42.34433.0"],["Microsoft Visual C++ 2015-2022 Redistributable (x86) - 14.42.34433","Microsoft Corporation","11/20/2026","18.0 MB","14.42.34433.0"],
+["Mozilla Firefox (x64 en-US)","Mozilla","12/15/2026","243 MB","133.0.3"],["Notepad++ (64-bit x64)","Notepad++ Team","11/05/2026","15.2 MB","8.7.4"],["NVIDIA Graphics Driver 566.36","NVIDIA Corporation","12/05/2026","","566.36"],
+["NVIDIA PhysX System Software 9.23.1019","NVIDIA Corporation","12/05/2026","","9.23.1019"],["OBS Studio","OBS Project","10/08/2026","431 MB","31.0.0"],["OpenVPN 2.6.12-I001 amd64","OpenVPN, Inc.","08/30/2026","9.92 MB","2.6.12"],
+["PuTTY release 0.82 (64-bit)","Simon Tatham","11/29/2026","4.70 MB","0.82.0.0"],["Python 3.12.7 (64-bit)","Python Software Foundation","10/02/2026","101 MB","3.12.7150.0"],["Python Launcher","Python Software Foundation","10/02/2026","1.80 MB","3.12.7150.0"],
+["Realtek High Definition Audio Driver","Realtek Semiconductor Corp.","06/30/2026","","6.0.9549.1"],["Steam","Valve Corporation","09/27/2026","","2.10.91.91"],["TeamViewer","TeamViewer","12/01/2026","","15.60.3"],
+["VLC media player","VideoLAN","09/12/2026","","3.0.21"],["VMware Workstation","Broadcom Inc.","11/12/2026","975 MB","17.6.2"],["WinSCP 6.3.6","Martin Prikryl","10/21/2026","61.0 MB","6.3.6"],
+["Wireshark 4.4.2 x64","The Wireshark developer community","12/05/2026","228 MB","4.4.2"],["Zoom Workplace (64-bit)","Zoom Video Communications, Inc.","12/13/2026","","6.3.1 (53567)"]];
+const pf=document.getElementById('pf');
+P.forEach((r,i)=>pf.insertAdjacentHTML('beforeend',`<tr${i==25?' class="sel"':''} data-t="pf_${r[0].toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')}"><td style="max-width:392px;overflow:hidden;text-overflow:ellipsis">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:right;padding-right:8px">${r[3]}</td><td>${r[4]}</td></tr>`));
+</script>
+</body></html>

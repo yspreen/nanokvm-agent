@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:#111;color:#d4d4d4;font:13px/17px Menlo,"DejaVu Sans Mono",monospace;overflow:hidden}
+.p{position:absolute;overflow:hidden;padding:6px 8px;box-sizing:border-box;background:#1e1e1e}.p div{white-space:pre}
+.g{color:#6a9955}.y{color:#dcdcaa}.r{color:#f44747}.b{color:#569cd6}.m{color:#888}
+</style></head><body>
+<div class="p" style="left:0;top:0;width:1060px;height:1080px"></div>
+<div class="p" data-region="medium" style="left:1080px;top:20px;width:800px;height:400px"></div>
+<div class="p" data-region="small" style="left:1080px;top:440px;width:300px;height:100px;background:#000"></div>
+<div class="p" style="left:1400px;top:440px;width:500px;height:620px;background:#0c0c0c"></div>
+<div class="p" style="left:1080px;top:560px;width:300px;height:500px"></div>
+<script>
+let s=5;const R=()=>(s=s*16807%2147483647)/2147483647,P=a=>a[Math.floor(R()*a.length)];
+const svc="nginx sshd dockerd kubelet postgres redis-server cron systemd-resolved containerd node".split(" ");
+const msg=["connection accepted from 10.0.%d.%d:%d","worker process %d exited with code 0","pulling image registry.local/app:%d.%d","checkpoint complete: wrote %d buffers (0.%d%%)","GET /api/v1/items?page=%d 200 %dms","failed to resolve host db-%d.internal: timeout","disk usage at %d%% on /dev/nvme0n1p%d","Started Session %d of user root","certificate expires in %d days (serial %d)"];
+const f=m=>m.replace(/%d/g,()=>R()*999|0);
+const ts=()=>`Dec 20 ${String(10+(R()*12|0))}:${String(R()*60|0).padStart(2,0)}:${String(R()*60|0).padStart(2,0)}`;
+const lvl=()=>P(["INFO","INFO","INFO","WARN","ERROR","DEBUG"]),cls={INFO:"",WARN:"y",ERROR:"r",DEBUG:"m"};
+const add=(p,t,c="")=>{const e=document.createElement('div');e.textContent=t;if(c)e.className=c;p.appendChild(e)};
+const [main,med,small,right,low]=document.querySelectorAll('.p');
+add(main,"root@prod-web-03:~# journalctl -f -n 200","g");
+for(let i=0;i<70;i++){const l=lvl();add(main,`${ts()} prod-web-03 ${P(svc)}[${1000+(R()*9e3|0)}]: ${l} ${f(P(msg))}`,cls[l])}
+add(med,"top - 14:32:07 up 41 days,  3:12,  2 users,  load average: 0.84, 0.91, 1.02","b");
+add(med,"Tasks: 287 total,   1 running, 286 sleeping,   0 stopped,   0 zombie");
+add(med,"%Cpu(s):  6.3 us,  2.1 sy,  0.0 ni, 91.2 id,  0.3 wa,  0.0 hi,  0.1 si");
+add(med,"    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND","y");
+for(let i=0;i<30;i++)add(med,`${String(100+(R()*9e4|0)).padStart(7)} ${P(["root","www-data","postgres","redis","dana"]).padEnd(9)} ${String(20).padStart(2)}   0 ${String(R()*3e6|0).padStart(7)} ${String(R()*5e5|0).padStart(6)} ${String(R()*5e4|0).padStart(6)} S ${(R()*30).toFixed(1).padStart(5)} ${(R()*10).toFixed(1).padStart(5)} ${String(R()*99|0).padStart(3)}:${String(R()*60|0).padStart(2,0)}.${String(R()*99|0).padStart(2,0)} ${P(svc)}`);
+add(small,"$ git status --short","g");add(small," M src/kvm/ocr.py");add(small,"?? bench/ocr_bench.py");add(small,"$ make test","g");
+for(let i=0;i<40;i++)add(right,`${P(["-rw-r--r--","drwxr-xr-x","-rwxr-xr-x"])} 1 root root ${String(R()*99999|0).padStart(6)} Dec ${String(1+(R()*20|0)).padStart(2)} ${P(svc)}${P([".conf",".service",".log",""])}`);
+for(let i=0;i<30;i++)add(low,`${P(svc).padEnd(17)}${P(["active","active","failed","inactive"])}`,"");
+document.querySelectorAll('.p').forEach(p=>{const b=p.getBoundingClientRect().bottom-6;[...p.children].reverse().forEach(c=>{if(c.getBoundingClientRect().bottom>b)c.remove()})});
+</script></body></html>

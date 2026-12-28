@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:Inter,-apple-system,"Segoe UI",Helvetica,sans-serif;font-size:12px;color:#1f2937;background:#f9fafb}
+svg{display:block}
+.top{height:52px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 24px;gap:18px;font-size:13px}
+.top .r{margin-left:auto;display:flex;gap:10px}
+.b{height:32px;padding:0 14px;border-radius:6px;border:1px solid #d1d5db;background:#fff;display:flex;align-items:center;font-weight:500;font-size:13px}
+.b.p{background:#111827;color:#fff;border-color:#111827}
+.pg{padding:14px 24px}
+h1{font-size:20px;margin:0}.sub{color:#6b7280;margin:2px 0 10px;font-size:13px}
+.wrap{background:#fff;border:1px solid #e5e7eb;border-radius:8px;height:900px;overflow-y:auto;position:relative}
+table{border-collapse:separate;border-spacing:0}
+th{position:sticky;top:0;z-index:1;background:#f3f4f6;font-weight:600;font-size:9.5px;color:#374151;height:56px;border-bottom:1px solid #d1d5db;padding:0 4px;vertical-align:bottom}
+th.rl{width:116px;text-align:center}
+th .hn{display:block;padding-bottom:4px;line-height:14px}
+th .hc{display:flex;justify-content:center;padding-bottom:6px}
+td{height:20px;border-bottom:1px solid #f0f1f3;text-align:center}
+td.p{text-align:left;padding:0 10px 0 16px;width:250px;font-family:Menlo,monospace;font-size:9px;white-space:nowrap}
+td.p .w{display:flex;align-items:center;gap:6px}
+td.grp{background:#fafafa;font-weight:700;font-family:inherit;font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;height:22px}
+tr:nth-child(even) td{background:#fcfcfd}
+.cb{width:12px;height:12px;border:1px solid #9ca3af;border-radius:2px;display:inline-block;vertical-align:middle;box-sizing:border-box;background:#fff;position:relative}
+.cb.on{background:#2563eb;border-color:#2563eb}
+.cb.on:after{content:"";position:absolute;left:3px;top:0;width:3px;height:7px;border:solid #fff;border-width:0 1.500px 1.500px 0;transform:rotate(45deg)}
+.cb.lock{background:#cbd5e1;border-color:#cbd5e1}
+.cb.lock:after{content:"";position:absolute;left:3px;top:0;width:3px;height:7px;border:solid #fff;border-width:0 1.500px 1.500px 0;transform:rotate(45deg)}
+.inf{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center}
+</style></head><body>
+<div class="top"><b>Acme Cloud Console</b><span>Organization</span><span style="color:#2563eb">Roles &amp; permissions</span><span>Members</span><span>Audit log</span>
+<div class="r"><span class="b" data-t="btn_discard">Discard changes</span><span class="b p" data-t="btn_save">Save changes</span></div></div>
+<div class="pg"><h1>Roles &amp; permissions</h1><div class="sub">12 roles · 33 permissions · 3 unsaved changes · Owner permissions are locked.</div>
+<div class="wrap"><table id="t"></table></div></div>
+<script>
+const R=["Owner","Admin","Billing Admin","Finance Viewer","Support Agent","Support Lead","Developer","Read-only","Auditor","Security Admin","Sales","Contractor"];
+const G=[["Invoices",["invoices:read","invoices:write","invoices:void","export:invoices","export:invoice-items"]],["Customers",["customers:read","customers:write","customers:merge","export:customers"]],
+["Tickets",["tickets:read","tickets:reply","tickets:assign","tickets:delete"]],["Users",["users:read","users:invite","users:remove","users:impersonate"]],
+["Infrastructure",["deploy:staging","deploy:production","secrets:read","secrets:write"]],["Audit",["audit:read","audit:export"]],["Billing",["billing:plan","billing:payment-methods"]],["Integrations",["webhooks:read","webhooks:write","webhooks:rotate-secret","api-keys:create","api-keys:revoke"]],["Reports",["reports:read","reports:schedule","export:reports"]]];
+const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'_');
+let h='<tr><th style="text-align:left;padding-left:16px"><span class="hn">Permission</span></th>'+R.map(r=>`<th class="rl"><span class="hn" data-t="rh_${slug(r)}">${r}</span><span class="hc"><span class="cb" data-t="all_${slug(r)}"></span></span></th>`).join('')+'</tr>';
+let n=0;
+G.forEach(([g,ps])=>{h+=`<tr><td class="p grp" colspan="${R.length+1}">${g}</td></tr>`;ps.forEach(p=>{n++;
+ h+=`<tr><td class="p"><span class="w">${p}<span class="inf" data-t="info_${slug(p)}"><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" stroke="#9ca3af" fill="none"/><path d="M6 5v3.500" stroke="#9ca3af"/><circle cx="6" cy="3.300" r=".7" fill="#9ca3af"/></svg></span></span></td>`+
+ R.map((r,j)=>{const on=j==11?n%10==3:j==0||(j==1&&n%7!=0)||((n*3+j*5)%7<2);return `<td><span class="cb ${j==0?'lock':on?'on':''}" data-t="cb_${slug(r)}__${slug(p)}"></span></td>`}).join('')+'</tr>'})});
+document.getElementById('t').innerHTML=h;
+</script>
+</body></html>

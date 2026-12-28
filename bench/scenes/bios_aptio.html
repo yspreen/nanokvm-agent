@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;font:22px/30px "Courier New",Menlo,monospace;color:#00a}
+.scr{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#a8a8a8}
+.hdr{background:#0000aa;color:#55ffff;height:60px}
+.hdr .t{height:30px;text-align:center;color:#fff}
+.tabs{height:30px;display:flex;padding-left:24px}.tabs span{padding:0 18px;color:#fff}.tabs span.on{background:#a8a8a8;color:#0000aa}
+.body{display:flex;height:960px}
+.left{width:1260px;padding:20px 36px;box-sizing:border-box;border-right:3px double #0000aa}
+.right{flex:1;padding:20px 24px;color:#0000aa}
+.row{display:flex;height:30px}.row .k{width:540px;color:#0000aa}.row .v{color:#fff}
+.row .k.sub{color:#0000aa}
+.hl{background:#fff;color:#0000aa!important}
+.grp{color:#000;height:30px}
+.keys{border-top:3px double #0000aa;margin-top:30px;padding-top:12px;line-height:30px;color:#0000aa}
+.foot{position:absolute;bottom:0;left:0;right:0;height:60px;background:#0000aa;color:#fff;text-align:center;line-height:60px}
+.gry{color:#555!important}
+</style></head><body><div class="scr">
+<div class="hdr"><div class="t">Aptio Setup - Copyright (C) 2026 Firmware Vendor, Inc.</div>
+<div class="tabs"><span data-t="tab_main">Main</span><span data-t="tab_adv">Advanced</span><span data-t="tab_chip">Chipset</span><span data-t="tab_sec">Security</span><span class="on" data-t="tab_boot">Boot</span><span data-t="tab_save">Save &amp; Exit</span></div></div>
+<div class="body">
+<div class="left">
+<div class="grp">Boot Configuration</div>
+<div class="row"><span class="k" data-t="k_timeout">Setup Prompt Timeout</span><span class="v" data-t="v_timeout">1</span></div>
+<div class="row"><span class="k" data-t="k_numlock">Bootup NumLock State</span><span class="v" data-t="v_numlock">[On]</span></div>
+<div class="row"><span class="k" data-t="k_quiet">Quiet Boot</span><span class="v" data-t="v_quiet">[Enabled]</span></div>
+<div class="row"><span class="k" data-t="k_fast">Fast Boot</span><span class="v" data-t="v_fast">[Disabled]</span></div>
+<div class="row"><span class="k gry">Network Stack Driver Support</span><span class="v gry">[Disabled]</span></div>
+<div class="row"></div>
+<div class="grp">Boot Option Priorities</div>
+<div class="row"><span class="k" data-t="k_opt1">Boot Option #1</span><span class="v hl" data-t="v_opt1">[Windows Boot Manager (Samsung SSD 980 PRO 1TB)]</span></div>
+<div class="row"><span class="k" data-t="k_opt2">Boot Option #2</span><span class="v" data-t="v_opt2">[UEFI: SanDisk Cruzer 1.00, Partition 1]</span></div>
+<div class="row"><span class="k" data-t="k_opt3">Boot Option #3</span><span class="v" data-t="v_opt3">[ubuntu (WDC WD20EZAZ-00G)]</span></div>
+<div class="row"><span class="k" data-t="k_opt4">Boot Option #4</span><span class="v" data-t="v_opt4">[UEFI: Built-in EFI Shell]</span></div>
+<div class="row"><span class="k" data-t="k_opt5">Boot Option #5</span><span class="v" data-t="v_opt5">[Disabled]</span></div>
+<div class="row"></div>
+<div class="row"><span class="k" data-t="m_bbs">&#9658; Hard Drive BBS Priorities</span></div>
+<div class="row"><span class="k" data-t="m_csm">&#9658; CSM Configuration</span></div>
+<div class="row"><span class="k" data-t="m_secure">&#9658; Secure Boot</span></div>
+<div class="row"></div>
+<div class="grp">Boot Override</div>
+<div class="row"><span class="k" data-t="o_win" style="width:auto">Windows Boot Manager (Samsung SSD 980 PRO 1TB)</span></div>
+<div class="row"><span class="k" data-t="o_usb" style="width:auto">UEFI: SanDisk Cruzer 1.00, Partition 1</span></div>
+<div class="row"><span class="k" data-t="o_ubuntu" style="width:auto">ubuntu (WDC WD20EZAZ-00G)</span></div>
+<div class="row"><span class="k" data-t="o_shell" style="width:auto">UEFI: Built-in EFI Shell</span></div>
+<div class="row"><span class="k" data-t="o_fs" style="width:auto">Launch EFI Shell from filesystem device</span></div>
+</div>
+<div class="right">
+<div style="height:270px">Sets the system boot order</div>
+<div class="keys">
+&#8594;&#8592;: Select Screen<br>&#8593;&#8595;: Select Item<br>Enter: Select<br>+/-: Change Opt.<br>F1: General Help<br>F2: Previous Values<br>F3: Optimized Defaults<br>F4: Save &amp; Exit<br>ESC: Exit
+</div></div>
+</div>
+<div class="foot">Version 2.22.1287 Copyright (C) 2026 Firmware Vendor, Inc.</div>
+</div></body></html>

@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#300a24;font-family:Ubuntu,"Helvetica Neue",Helvetica,sans-serif;color:#eee}
+svg{display:block}
+.top{height:28px;background:#1d1d1d;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13px}
+.hb{height:40px;background:#2c2c2c;display:flex;align-items:center;gap:6px;padding:0 8px}
+.tab{height:30px;flex:0 0 300px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;position:relative}
+.tab.on{background:#404040;color:#fff}
+.tab .x{position:absolute;right:8px;width:18px;height:18px;display:flex;align-items:center;justify-content:center}
+.hb .b{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.term{position:absolute;top:68px;left:0;right:0;bottom:0;background:#300a24;padding:4px 8px;font:10px/13px "DejaVu Sans Mono","Ubuntu Mono",Menlo,monospace;white-space:pre;color:#ddd}
+.g{color:#8ae234;font-weight:700}.bl{color:#729fcf;font-weight:700}.r{color:#ef2929}.y{color:#fce94f}.u{color:#729fcf;text-decoration:underline}
+</style></head><body>
+<div class="top"><span>Activities</span><span>Dec 20  21:41</span><span>&#9662;</span></div>
+<div class="hb">
+ <span class="b" data-t="newtab"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#ddd" stroke-width="1.500"/></svg></span>
+ <div class="tab" data-t="tab_web">user@web-01: ~<span class="x" data-t="tabx_web"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="#bbb" stroke-width="1.300"/></svg></span></div>
+ <div class="tab on" data-t="tab_db01">user@db-01: /var/log<span class="x" data-t="tabx_db01"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="#fff" stroke-width="1.300"/></svg></span></div>
+ <div class="tab" data-t="tab_db10">user@db-10: ~<span class="x" data-t="tabx_db10"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="#bbb" stroke-width="1.300"/></svg></span></div>
+ <span style="flex:1"></span>
+ <span class="b" data-t="search"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6.500" cy="6.500" r="5" stroke="#ddd" stroke-width="1.500" fill="none"/><path d="M10 10l5 5" stroke="#ddd" stroke-width="1.700"/></svg></span>
+ <span class="b" data-t="menu"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12" stroke="#ddd" stroke-width="1.500"/></svg></span>
+ <span class="b" data-t="w_min"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 9h8" stroke="#ddd" stroke-width="1.500"/></svg></span>
+ <span class="b" data-t="w_max"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" stroke="#ddd" stroke-width="1.300" fill="none"/></svg></span>
+ <span class="b" data-t="w_close" style="background:#444;border-radius:15px;width:24px;height:24px"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="#ddd" stroke-width="1.500"/></svg></span>
+</div>
+<div class="term"><span class="g">user@db-01</span>:<span class="bl">/var/log</span>$ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eno1             UP             <span data-t="ip_eno1">10.20.3.14/24</span> fe80::3eec:efff:fe41:7a10/64
+eno2             DOWN           <span data-t="ip_eno2">10.20.3.41/24</span>
+bond0            UP             <span data-t="ip_bond0">10.20.30.14/24</span> fe80::3eec:efff:fe41:7a11/64
+docker0          DOWN           <span data-t="ip_docker">172.17.0.1/16</span>
+<span class="g">user@db-01</span>:<span class="bl">/var/log</span>$ df -h
+Filesystem                 Size  Used Avail Use% Mounted on
+tmpfs                      3.2G  2.1M  3.2G   1% /run
+/dev/mapper/vg0-root        98G   41G   53G  44% <span data-t="mnt_root">/</span>
+/dev/nvme0n1p2             2.0G  271M  1.6G  15% <span data-t="mnt_boot">/boot</span>
+/dev/nvme0n1p1             1.1G  6.1M  1.1G   1% <span data-t="mnt_efi">/boot/efi</span>
+/dev/mapper/vg1-pgdata     1.8T  1.7T   62G  97% <span data-t="mnt_pg">/var/lib/postgresql</span>
+/dev/mapper/vg1-pgwal      200G  121G   79G  61% <span data-t="mnt_wal">/var/lib/postgresql/wal</span>
+/dev/sdb1                  3.6T  2.9T  745G  80% <span data-t="mnt_backup">/srv/backup</span>
+tmpfs                      3.2G   12K  3.2G   1% /run/user/1000
+<span class="g">user@db-01</span>:<span class="bl">/var/log</span>$ systemctl --failed
+  UNIT                          LOAD   ACTIVE SUB    DESCRIPTION
+<span class="r">&#9679;</span> <span data-t="unit_backup">pgbackrest-incr.service</span>       loaded <span class="r">failed failed</span> pgBackRest incremental backup
+<span class="r">&#9679;</span> <span data-t="unit_smart">smartd.service</span>                loaded <span class="r">failed failed</span> Self Monitoring and Reporting Technology (SMART) Daemon
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+2 loaded units listed.
+<span class="g">user@db-01</span>:<span class="bl">/var/log</span>$ journalctl -u pgbackrest-incr --no-pager -n 6
+Dec 20 21:00:01 db-01 systemd[1]: Starting pgbackrest-incr.service - pgBackRest incremental backup...
+Dec 20 21:00:02 db-01 pgbackrest[48211]: P00   INFO: backup command begin 2.54: --stanza=main --type=incr
+Dec 20 21:03:47 db-01 pgbackrest[48211]: P00  ERROR: [047]: unable to create path '/srv/backup/pgbackrest/main/20261220-210002I': [28] No space left on device
+Dec 20 21:03:47 db-01 pgbackrest[48211]: P00   INFO: see <span class="u" data-t="url_docs">https://pgbackrest.org/user-guide.html#quickstart/perform-backup</span>
+Dec 20 21:03:47 db-01 systemd[1]: <span class="r">pgbackrest-incr.service: Main process exited, code=exited, status=47/n/a</span>
+Dec 20 21:03:47 db-01 systemd[1]: <span class="r">pgbackrest-incr.service: Failed with result 'exit-code'.</span>
+<span class="g">user@db-01</span>:<span class="bl">/var/log</span>$ ps aux --sort=-%cpu | head -12
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+postgres   <span data-t="pid_4711">4711</span> 88.1  4.2 8812340 1384220 ?    Rs   20:12  41:07 postgres: main: analytics reporting 10.20.3.77(51544) SELECT
+postgres   <span data-t="pid_4171">4171</span> 41.6  2.1 8803112 702144 ?     Ss   20:40  12:33 postgres: main: app orders 10.20.3.21(40118) idle in transaction
+postgres   <span data-t="pid_7411">7411</span> 22.4 18.9 9921004 6211096 ?    Ss   19:55  30:02 postgres: main: autovacuum worker main.public.events
+root       <span data-t="pid_1147">1147</span>  9.7  0.3 1451220 98220 ?      Ssl  Dec18 212:41 /usr/bin/dockerd -H fd://
+postgres   <span data-t="pid_4417">4417</span>  6.2  1.1 8800220 361020 ?     Ss   21:30   0:41 postgres: main: app orders 10.20.3.22(40991) idle
+root       <span data-t="pid_812">812</span>   3.1  0.2  80320 61220 ?      Ss   Dec18  71:02 /lib/systemd/systemd-journald
+postgres   <span data-t="pid_2240">2240</span>  2.8  0.9 8790012 290400 ?     Ss   Dec18  88:15 postgres: main: walwriter
+postgres   <span data-t="pid_2241">2241</span>  1.9  0.4 8790012 131100 ?     Ss   Dec18  61:40 postgres: main: checkpointer
+node_ex+   <span data-t="pid_990">990</span>   1.2  0.1 726120 21880 ?      Ssl  Dec18  41:09 /usr/local/bin/node_exporter
+user       <span data-t="pid_51022">51022</span>  0.4  0.0  11220  5420 pts/1    Ss   21:38   0:00 -bash
+root       <span data-t="pid_1">1</span>     0.1  0.1 168120 12900 ?      Ss   Dec18   3:11 /sbin/init
+<span class="g">user@db-01</span>:<span class="bl">/var/log</span>$ ls -la /etc/postgresql/16/main/
+total 64
+drwxr-xr-x 3 postgres postgres  4096 Dec  2 10:14 .
+drwxr-xr-x 3 postgres postgres  4096 Mar 11  2026 ..
+drwxr-xr-x 2 postgres postgres  4096 Dec  2 10:14 conf.d
+-rw-r--r-- 1 postgres postgres   315 Mar 11  2026 environment
+-rw-r--r-- 1 postgres postgres   143 Mar 11  2026 pg_ctl.conf
+-rw-r----- 1 postgres postgres  5924 Dec 19 16:02 <span data-t="f_hba">pg_hba.conf</span>
+-rw-r----- 1 postgres postgres  2640 Mar 11  2026 <span data-t="f_ident">pg_ident.conf</span>
+-rw-r--r-- 1 postgres postgres 30122 Dec 20 09:47 <span data-t="f_conf">postgresql.conf</span>
+-rw-r--r-- 1 postgres postgres 29871 Dec  2 10:14 <span data-t="f_confbak">postgresql.conf.bak</span>
+-rw-r--r-- 1 postgres postgres   317 Mar 11  2026 start.conf
+<span class="g">user@db-01</span>:<span class="bl">/var/log</span>$ <span style="background:#ddd">&nbsp;</span></div>
+</body></html>

@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#ececec;color:#222;font-family:"Segoe UI",-apple-system,Helvetica,sans-serif;font-size:12px}
+svg{display:block}
+.menu{height:24px;display:flex;align-items:center;gap:14px;padding-left:10px;background:#f4f4f4}
+.tb{height:32px;display:flex;align-items:center;gap:2px;padding-left:6px;background:#f4f4f4;border-bottom:1px solid #ccc}
+.ib{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:2px}
+.sep{width:1px;height:20px;background:#ccc;margin:0 5px}
+.combo{height:22px;border:1px solid #bbb;background:#fff;display:flex;align-items:center;padding:0 6px;gap:6px;box-sizing:border-box}
+.nav{position:absolute;left:0;top:57px;width:330px;bottom:22px;background:#fff;border-right:1px solid #bbb}
+.ph{height:26px;display:flex;align-items:center;padding:0 6px;background:#e8eef5;border-bottom:1px solid #ccc;gap:4px}
+.n{height:18px;font-size:11px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.n.sel{background:#cde3f8}
+.ed{position:absolute;left:331px;top:57px;right:0;height:420px;background:#fff;border-bottom:1px solid #bbb}
+.etabs{height:28px;display:flex;background:#e8eef5;border-bottom:1px solid #ccc}
+.etabs div{padding:0 12px;display:flex;align-items:center;gap:6px;border-right:1px solid #ccc}
+.etabs .on{background:#fff}
+.vtb{position:absolute;left:0;top:29px;width:28px;bottom:0;background:#f4f4f4;border-right:1px solid #ddd;display:flex;flex-direction:column;align-items:center;padding-top:4px;gap:2px}
+.vtb span{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.sql{position:absolute;left:29px;top:29px;right:0;bottom:0;font:13px/19px Consolas,Menlo,monospace;white-space:pre;display:flex}
+.sql .ln{width:44px;text-align:right;padding-right:10px;color:#999;background:#fafafa}
+.kw{color:#7f0055;font-weight:700}.st{color:#2a00ff}.nu{color:#09885a}.cm{color:#3f7f5f}
+.res{position:absolute;left:331px;top:478px;right:0;bottom:22px;background:#fff}
+.rtabs{height:26px;display:flex;background:#e8eef5;border-bottom:1px solid #ccc}
+.rtabs div{padding:0 12px;display:flex;align-items:center;gap:6px;border-right:1px solid #ccc}
+.rtabs .on{background:#fff}
+.rbar{height:28px;display:flex;align-items:center;gap:4px;padding:0 4px;border-bottom:1px solid #ddd}
+.grid{position:absolute;left:28px;top:55px;right:0;bottom:30px;overflow-y:auto}
+th{position:sticky;top:0;z-index:1}
+.rvt{position:absolute;left:0;top:55px;width:27px;bottom:30px;background:#f4f4f4;border-right:1px solid #ddd;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:4px}
+.rvt span{width:24px;height:22px;display:flex;align-items:center;justify-content:center}
+table{border-collapse:collapse;font-size:11px}
+th{height:24px;background:#f0f0f0;border:1px solid #d6d6d6;font-weight:400;text-align:left;padding:0 4px;white-space:nowrap}
+th .h{display:flex;align-items:center;gap:4px}
+th .h .ty{color:#888;font-size:10px}
+th .h .s,th .h .f{width:14px;height:14px;display:flex;align-items:center;justify-content:center}
+td{height:17px;border:1px solid #e6e6e6;padding:0 6px;white-space:nowrap}
+td.num{text-align:right;color:#0451a5}
+td.rn{background:#f4f4f4;color:#777;text-align:right}
+.rfoot{position:absolute;left:0;right:0;bottom:0;height:30px;border-top:1px solid #ddd;display:flex;align-items:center;gap:4px;padding:0 6px;background:#f7f7f7}
+.btn{height:22px;padding:0 8px;display:flex;align-items:center;gap:4px;border:1px solid transparent}
+.status{position:absolute;left:0;right:0;bottom:0;height:22px;background:#f4f4f4;border-top:1px solid #ccc;display:flex;align-items:center;gap:20px;padding:0 10px;color:#555}
+</style></head><body>
+<div class="menu"><span>File</span><span>Edit</span><span>Navigate</span><span>Search</span><span>SQL Editor</span><span>Database</span><span>Window</span><span>Help</span></div>
+<div class="tb">
+ <span class="ib" data-t="tb_newconn"><svg width="16" height="16" viewBox="0 0 16 16"><ellipse cx="7" cy="4" rx="5" ry="2" stroke="#666" fill="#f3e3b0"/><path d="M2 4v7c0 1.100 2.200 2 5 2" stroke="#666" fill="none"/><path d="M12 9v6M9 12h6" stroke="#2a8a2a" stroke-width="1.600"/></svg></span>
+ <span class="ib" data-t="tb_sqleditor"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 1h9l3 3v11H2z" stroke="#666" fill="#fff"/><text x="3.500" y="12" font-size="6" font-family="Arial" font-weight="bold" fill="#c47a00">SQL</text></svg></span>
+ <span class="ib" data-t="tb_refresh"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M13 8A5 5 0 1 1 11.500 4.400M12 1.500v3.500H8.500" stroke="#2a7ab5" fill="none" stroke-width="1.300"/></svg></span>
+ <span class="sep"></span>
+ <span class="ib" data-t="tb_commit"><svg width="16" height="16" viewBox="0 0 16 16"><ellipse cx="7" cy="4" rx="5" ry="2" stroke="#666" fill="#eee"/><path d="M2 4v7c0 1.100 2.200 2 5 2" stroke="#666" fill="none"/><path d="M8.500 11.500l2 2 4-4.500" stroke="#2a8a2a" stroke-width="1.700" fill="none"/></svg></span>
+ <span class="ib" data-t="tb_rollback"><svg width="16" height="16" viewBox="0 0 16 16"><ellipse cx="7" cy="4" rx="5" ry="2" stroke="#666" fill="#eee"/><path d="M2 4v7c0 1.100 2.200 2 5 2" stroke="#666" fill="none"/><path d="M15 13a3.500 3.500 0 0 0-6-2.500M9 8.500v2.500h2.500" stroke="#c02" stroke-width="1.500" fill="none"/></svg></span>
+ <span class="combo" data-t="tb_txmode">Manual Commit &#9662;</span>
+ <span class="ib" data-t="tb_txlog"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="1.500" width="12" height="13" stroke="#666" fill="#fff"/><path d="M4.500 5h7M4.500 8h7M4.500 11h4" stroke="#666"/></svg></span>
+ <span style="color:#c47a00;margin-left:4px">3 pending</span>
+ <span class="sep"></span>
+ <span class="combo" style="width:170px" data-t="tb_activeconn">&#128477; prod-postgres</span><span class="combo" style="width:140px" data-t="tb_activedb">shop@public</span>
+ <span style="margin-left:auto" class="ib" data-t="tb_search"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6.500" cy="6.500" r="4.500" stroke="#666" fill="none"/><path d="M10 10l5 5" stroke="#666" stroke-width="1.500"/></svg></span>
+</div>
+<div class="nav"><div class="ph"><b>Database Navigator</b><span style="margin-left:auto" class="ib" data-t="nav_collapse"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="4.500" y="4.500" width="10" height="10" stroke="#555" fill="none"/><path d="M7 9.500h5M2.500 11.500v-9h9" stroke="#555" fill="none"/></svg></span><span class="ib" data-t="nav_link"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 8h12M10 4l4 4-4 4M6 4L2 8l4 4" stroke="#555" fill="none"/></svg></span></div>
+ <div style="height:26px;display:flex;align-items:center;padding:0 6px;border-bottom:1px solid #eee;color:#999">&#128269; Enter a part of object name here</div>
+ <div id="tree"></div></div>
+<div class="ed">
+ <div class="etabs"><div data-t="etab_1">&lt;staging-postgres&gt; Script-1</div><div class="on" data-t="etab_3">&lt;prod-postgres&gt; Script-3 <span data-t="etab_3_close">&#10005;</span></div><div data-t="etab_orders">orders</div></div>
+ <div class="vtb">
+  <span data-t="ed_exec"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#2a8a2a"/></svg></span>
+  <span data-t="ed_execnew"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2l8 5-8 5z" fill="#2a8a2a"/><rect x="9" y="9" width="6" height="6" stroke="#666" fill="#fff"/></svg></span>
+  <span data-t="ed_script"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2l7 4.500-7 4.500z" fill="#2a8a2a"/><path d="M10 9h5M10 11.500h5M10 14h5" stroke="#666"/></svg></span>
+  <span data-t="ed_explain"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="5" height="3" fill="#c47a00"/><path d="M3.500 4v9h4M3.500 8.500h4" stroke="#666" fill="none"/><rect x="8" y="7" width="6" height="3" fill="#2a7ab5"/><rect x="8" y="11.500" width="6" height="3" fill="#2a7ab5"/></svg></span>
+  <span data-t="ed_cancel"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" fill="#bbb"/></svg></span>
+  <span data-t="ed_format"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 3h14M4 6.500h11M4 10h11M1 13.500h14" stroke="#666"/></svg></span>
+  <span data-t="ed_history"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.500" stroke="#666" fill="none"/><path d="M8 4v4l3 2" stroke="#666" fill="none"/></svg></span>
+ </div>
+ <div class="sql"><div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12</div><div><span class="cm">-- open orders with no shipment for more than 3 days</span>
+<span class="kw">SELECT</span> o.id, o.customer_id, o.status, o.total, o.currency, o.created_at, o.shipped_at
+<span class="kw">FROM</span> orders o
+<span class="kw">LEFT JOIN</span> shipments s <span class="kw">ON</span> s.order_id = o.id
+<span class="kw">WHERE</span> o.status <span class="kw">IN</span> (<span class="st">'paid'</span>, <span class="st">'packed'</span>)
+  <span class="kw">AND</span> s.id <span class="kw">IS NULL</span>
+  <span class="kw">AND</span> o.created_at &lt; now() - <span class="kw">interval</span> <span class="st">'3 days'</span>
+<span class="kw">ORDER BY</span> o.created_at
+<span class="kw">LIMIT</span> <span class="nu">200</span>;
+
+<span class="kw">UPDATE</span> orders <span class="kw">SET</span> status = <span class="st">'cancelled'</span> <span class="kw">WHERE</span> id = <span class="nu">10477</span>;</div></div>
+</div>
+<div class="res">
+ <div class="rtabs"><div class="on" data-t="rtab_orders">&#9638; orders 1</div><div data-t="rtab_stats">&#9776; Statistics 1</div><div data-t="rtab_output">Output</div></div>
+ <div class="rbar"><span class="ib" data-t="rb_filterclear"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M1.500 2h13L9.500 8.500v5l-3 1.500V8.500z" stroke="#666" fill="none"/></svg></span><span class="combo" style="flex:1;color:#999" data-t="rb_filter">Enter a SQL expression to filter results (use Ctrl+Space)</span><span class="ib" data-t="rb_apply"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8l3.500 3.500L13 4" stroke="#2a8a2a" stroke-width="1.700" fill="none"/></svg></span><span class="ib" data-t="rb_history">&#9662;</span></div>
+ <div class="rvt"><span data-t="rv_grid"><svg width="14" height="14" viewBox="0 0 14 14"><rect x=".5" y=".5" width="13" height="13" stroke="#666" fill="none"/><path d="M0 5h14M0 9.500h14M5 0v14" stroke="#666"/></svg></span><span data-t="rv_text"><b style="font-size:11px">T</b></span><span data-t="rv_record"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 2h4M1 5h4M1 8h4M1 11h4M7 2h6M7 5h6M7 8h6M7 11h6" stroke="#666"/></svg></span><span data-t="rv_panels"><svg width="14" height="14" viewBox="0 0 14 14"><rect x=".5" y=".5" width="13" height="13" stroke="#666" fill="none"/><path d="M9 0v14" stroke="#666"/></svg></span></div>
+ <div class="grid"><table id="g"></table></div>
+ <div class="rfoot"><span class="btn" data-t="rf_save" style="color:#aaa">&#128190; Save</span><span class="btn" data-t="rf_cancel" style="color:#aaa">&#10005; Cancel</span><span class="btn" data-t="rf_script" style="color:#aaa">Script</span><span class="sep"></span>
+  <span class="ib" data-t="rf_addrow"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="8" stroke="#666" fill="none"/><path d="M8 5.500v5M5.500 8h5" stroke="#2a8a2a" stroke-width="1.500"/></svg></span><span class="ib" data-t="rf_copyrow"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="1" y="2" width="11" height="6" stroke="#666" fill="none"/><rect x="4" y="8" width="11" height="6" stroke="#666" fill="#fff"/></svg></span><span class="ib" data-t="rf_delrow"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="8" stroke="#666" fill="none"/><path d="M5.500 5.500l5 5M10.500 5.500l-5 5" stroke="#c02" stroke-width="1.500"/></svg></span>
+  <span class="sep"></span><span class="ib" data-t="rf_refresh"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M13 8A5 5 0 1 1 11.500 4.400M12 1.500v3.500H8.500" stroke="#2a7ab5" fill="none" stroke-width="1.300"/></svg></span><span class="ib" data-t="rf_next"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 3l5 5-5 5M9 3l5 5-5 5" stroke="#666" fill="none"/></svg></span><span class="ib" data-t="rf_all"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 3l5 5-5 5M8 3l5 5-5 5M14 2v12" stroke="#666" fill="none"/></svg></span>
+  <span class="btn" data-t="rf_export">&#8599; Export data &#9662;</span><span style="margin-left:auto;color:#555">200 row(s) fetched - 41ms, on 2026-12-20 at 21:39:12</span></div>
+</div>
+<div class="status"><span>prod-postgres</span><span>UTC</span><span>en_US</span><span style="margin-left:auto">Writable</span><span>Smart Insert</span><span>9 : 11 [212]</span></div>
+<script>
+const D='<svg width="16" height="16" viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="6" ry="2.300" stroke="#666" fill="#cde"/><path d="M2 4v8c0 1.300 2.700 2.300 6 2.300s6-1 6-2.300V4" stroke="#666" fill="#cde"/></svg>',F='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 3h5l1.500 1.500H15V13H1z" fill="#e8c46a"/></svg>',
+TB='<svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.500" y="2.500" width="13" height="11" stroke="#666" fill="#fff"/><path d="M1.500 6h13M1.500 9.500h13M6 6v7.500" stroke="#666"/><rect x="1.500" y="2.500" width="13" height="3.500" fill="#7aa7d8"/></svg>',
+V='<svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.500" y="2.500" width="13" height="11" stroke="#666" fill="#fff"/><circle cx="8" cy="8" r="2.500" stroke="#2a8a2a" fill="none"/></svg>',
+C='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l6 2.500v4c0 4-3 6.500-6 7.500-3-1-6-3.500-6-7.500v-4z" fill="#336791"/></svg>',CM='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l6 2.500v4c0 4-3 6.500-6 7.500-3-1-6-3.500-6-7.500v-4z" fill="#e48e00"/></svg>';
+const T=[[0,C,'prod-postgres','prod',1],[1,F,'Databases','',1],[2,D,'shop','shop',1],[3,F,'Schemas','',1],[4,F,'public','',1],[5,F,'Tables','',1],[6,TB,'customers','t_customers'],[6,TB,'invoices','t_invoices'],[6,TB,'order_items','t_order_items'],[6,TB,'orders','t_orders',0,1],[6,TB,'products','t_products'],[6,TB,'shipments','t_shipments'],
+[5,F,'Views','',0],[6,V,'v_open_orders','v_open'],[5,F,'Functions','',0],[5,F,'Sequences','',0],[2,D,'postgres','pgdb',0],[0,C,'staging-postgres','staging',0],[0,CM,'analytics-mysql','analytics',1],[1,D,'warehouse','wh',1],[2,F,'Tables','',1],[3,TB,'dim_customer','a_dim_customer'],[3,TB,'fact_orders','a_fact_orders'],[3,TB,'invoices','a_invoices'],[3,TB,'payments','a_payments'],[1,F,'Users','',0],[0,C,'local-dev','local',0]];
+document.getElementById('tree').innerHTML=T.map(([d,ic,n,id,open,sel],i)=>`<div class="n${sel?' sel':''}" style="padding-left:${4+d*16}px" data-t="tree_${id||i}"><span style="width:10px;font-size:8px;color:#777">${ic==TB||ic==V?'':open?'&#9660;':'&#9654;'}</span>${ic}${n}${id=='prod'?' <span style="color:#888">&nbsp;localhost:5433</span>':''}</div>`).join('');
+const cols=[["id","int8"],["customer_id","int8"],["status","varchar"],["total","numeric"],["currency","bpchar"],["created_at","timestamptz"],["shipped_at","timestamptz"]];
+let h='<tr><th></th>'+cols.map(([c,t])=>`<th><div class="h">${c=='id'?'&#128273;':''}${c}<span class="ty">${t}</span><span class="s" data-t="sort_${c}"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.500 1v8M1 7l1.500 2L4 7M7.500 9V1M6 3l1.500-2L9 3" stroke="#777" fill="none"/></svg></span><span class="f" data-t="filt_${c}"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M.5 1h9L6 5v3.500L4 9.500V5z" stroke="#777" fill="none"/></svg></span></div></th>`).join('')+'</tr>';
+const st=['paid','packed','paid','paid','packed'],cur=['EUR','USD','EUR','GBP','USD'];
+for(let i=0;i<60;i++){const id=10471+i*2+(i%3==0?1:0);const tot=((id*7919)%90000/100+12).toFixed(2);
+h+=`<tr><td class="rn">${i+1}</td><td class="num" data-t="cell_id_${id}">${id}</td><td class="num" data-t="cell_cust_${id}">${2000+(id*37)%900}</td><td>${st[i%5]}</td><td class="num" data-t="cell_total_${id}">${tot}</td><td>${cur[i%5]}</td><td>2026-12-${String(1+Math.floor(i/3)).padStart(2,'0')} ${String(8+i%12).padStart(2,'0')}:${String(i*7%60).padStart(2,'0')}:11.${(i*137)%1000}+00</td><td style="color:#aaa">[NULL]</td></tr>`}
+document.getElementById('g').innerHTML=h;
+</script>
+</body></html>

@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:Ubuntu,Cantarell,"Noto Sans",Helvetica,sans-serif;font-size:14px;color:#3d3d3d;background:#2c001e}
+svg{display:block}
+.top{position:absolute;top:0;left:0;right:0;height:28px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.top .r{position:absolute;right:12px;display:flex;gap:12px}
+.win{position:absolute;left:310px;top:110px;width:1300px;height:860px;background:#fafafa;border-radius:10px 10px 0 0;box-shadow:0 10px 40px #000a;display:flex;flex-direction:column}
+.tt{height:42px;display:flex;align-items:center;justify-content:center;font-weight:700;background:#ebebeb;border-radius:10px 10px 0 0;position:relative}
+.tt .x{position:absolute;right:10px;width:24px;height:24px;border-radius:12px;background:#d6d6d6;display:flex;align-items:center;justify-content:center}
+.body{padding:20px 34px;flex:1;display:flex;flex-direction:column}
+h2{font-weight:300;font-size:26px;margin:0 0 18px}
+.bar{display:flex;height:26px;border:1px solid #999;border-radius:3px;overflow:hidden}
+.leg{display:flex;gap:30px;margin:8px 0 16px;font-size:12px}
+.leg div{display:flex;gap:8px;align-items:flex-start}
+.leg i{width:14px;height:14px;display:block;border:1px solid #888;margin-top:2px}
+.tbl{border:1px solid #c8c8c8;background:#fff;height:300px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:11px}
+th{text-align:left;font-weight:400;height:28px;padding-left:10px;border-bottom:1px solid #ccc;border-right:1px solid #e3e3e3;background:#f4f4f4}
+td{height:20px;padding-left:10px}
+tr.sel td{background:#e95420;color:#fff}
+.cb{width:14px;height:14px;border:1px solid #888;border-radius:3px;display:block;box-sizing:border-box;background:#fff}
+.cb.on{background:#e95420;border-color:#e95420;position:relative}.cb.on:after{content:"";position:absolute;left:4px;top:1px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tools{display:flex;align-items:center;gap:0;border:1px solid #c8c8c8;border-top:0;height:30px;background:#f4f4f4}
+.tools span{height:30px;min-width:30px;display:flex;align-items:center;justify-content:center;border-right:1px solid #d8d8d8;padding:0 6px;box-sizing:border-box}
+.btn{height:34px;padding:0 18px;border-radius:5px;border:1px solid #bbb;background:#f1f1f1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.btn.dis{color:#b0b0b0;border-color:#ddd;background:#f6f6f6}
+.dd{height:32px;border:1px solid #bbb;border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px;width:520px;box-sizing:border-box}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:16px}.dots i{width:10px;height:10px;border-radius:5px;background:#ccc}
+</style></head><body>
+<div class="top">Dec 20  21:41<div class="r"><span data-t="top_net"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 14l2.400-2.900a3.700 3.700 0 0 0-4.800 0zM3.200 8.300a7.300 7.300 0 0 1 9.600 0l1.500-1.800a9.700 9.700 0 0 0-12.600 0z" fill="#fff"/></svg></span><span data-t="top_power"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1v7M4.500 3.500a6 6 0 1 0 7 0" stroke="#fff" stroke-width="1.500" fill="none"/></svg></span></div></div>
+<div class="win">
+ <div class="tt">Install<span class="x" data-t="in_close"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2L2 8" stroke="#333" stroke-width="1.500"/></svg></span></div>
+ <div class="body">
+  <h2>Installation type</h2>
+  <div class="bar"><div style="width:1%;background:#7fb069"></div><div style="width:11%;background:#e95420"></div><div style="width:38%;background:#c34113"></div><div style="width:50%;background:#fff"></div></div>
+  <div class="leg"><div><i style="background:#7fb069"></i><span>nvme0n1p1 (fat32)<br>536.9 MB</span></div><div><i style="background:#e95420"></i><span>nvme0n1p2 (ext4)<br>107.4 GB</span></div><div><i style="background:#c34113"></i><span>nvme0n1p3 (ext4)<br>392.2 GB</span></div><div><i style="background:#fff"></i><span>free space<br>500.0 GB</span></div></div>
+  <div class="tbl"><table>
+   <tr><th style="width:230px" data-t="in_h_device">Device</th><th style="width:110px">Type</th><th style="width:140px">Mount point</th><th style="width:80px">Format?</th><th style="width:130px">Size</th><th style="width:120px">Used</th><th>System</th></tr>
+   <tr><td colspan="7" data-t="in_disk_nvme0n1">/dev/nvme0n1</td></tr>
+   <tr><td style="padding-left:26px" data-t="in_p1">/dev/nvme0n1p1</td><td>efi</td><td></td><td><span class="cb" data-t="in_fmt_p1"></span></td><td>536 MB</td><td>6 MB</td><td></td></tr>
+   <tr><td style="padding-left:26px" data-t="in_p2">/dev/nvme0n1p2</td><td>ext4</td><td>/</td><td><span class="cb on" data-t="in_fmt_p2"></span></td><td>107374 MB</td><td>unknown</td><td>Ubuntu 22.04.5 LTS</td></tr>
+   <tr><td style="padding-left:26px" data-t="in_p3">/dev/nvme0n1p3</td><td>ext4</td><td>/home</td><td><span class="cb" data-t="in_fmt_p3"></span></td><td>392196 MB</td><td>210334 MB</td><td></td></tr>
+   <tr class="sel"><td style="padding-left:26px" data-t="in_free">free space</td><td></td><td></td><td></td><td>500000 MB</td><td></td><td></td></tr>
+   <tr><td colspan="7" data-t="in_disk_sda">/dev/sda</td></tr>
+   <tr><td style="padding-left:26px" data-t="in_sda1">/dev/sda1</td><td>fat32</td><td></td><td><span class="cb" data-t="in_fmt_sda1"></span></td><td>104 MB</td><td>31 MB</td><td></td></tr>
+   <tr><td style="padding-left:26px" data-t="in_sda2">/dev/sda2</td><td>ntfs</td><td></td><td><span class="cb" data-t="in_fmt_sda2"></span></td><td>999582 MB</td><td>412004 MB</td><td>Windows 11 Pro</td></tr>
+   <tr><td style="padding-left:26px" data-t="in_sda3">/dev/sda3</td><td>ntfs</td><td></td><td><span class="cb" data-t="in_fmt_sda3"></span></td><td>1000710 MB</td><td>812004 MB</td><td></td></tr>
+   <tr><td colspan="7" data-t="in_disk_sdb">/dev/sdb</td></tr>
+   <tr><td style="padding-left:26px" data-t="in_sdb1">/dev/sdb1</td><td>swap</td><td></td><td><span class="cb" data-t="in_fmt_sdb1"></span></td><td>16384 MB</td><td></td><td></td></tr>
+   <tr><td style="padding-left:26px" data-t="in_sdb2">/dev/sdb2</td><td>ext4</td><td>/srv</td><td><span class="cb" data-t="in_fmt_sdb2"></span></td><td>1983999 MB</td><td>1201555 MB</td><td></td></tr>
+   <tr><td colspan="7" data-t="in_disk_sdc">/dev/sdc</td></tr>
+   <tr><td style="padding-left:26px" data-t="in_sdc1">/dev/sdc1</td><td>fat32</td><td></td><td><span class="cb" data-t="in_fmt_sdc1"></span></td><td>31024 MB</td><td>5893 MB</td><td>Ubuntu 24.04.1 LTS (installer)</td></tr>
+  </table></div>
+  <div class="tools"><span data-t="in_plus"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="#333" stroke-width="1.500"/></svg></span><span data-t="in_minus"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="#333" stroke-width="1.500"/></svg></span><span data-t="in_change" style="font-size:13px">Change…</span>
+   <span style="margin-left:auto;border-left:1px solid #d8d8d8" data-t="in_newtable">New Partition Table…</span><span data-t="in_revert">Revert</span></div>
+  <div style="margin-top:22px">Device for boot loader installation:</div>
+  <div style="margin-top:8px" class="dd" data-t="in_bootloader">/dev/nvme0n1   Samsung SSD 980 PRO 1TB (1.0 TB)<svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#333" fill="none" stroke-width="1.300"/></svg></div>
+  <div style="margin-top:18px;display:flex;align-items:center;gap:8px;font-size:13px"><span class="cb" data-t="in_cb_encrypt"></span>Encrypt the new Ubuntu installation for security<span class="cb" data-t="in_cb_lvm" style="margin-left:24px"></span>Use LVM with the new Ubuntu installation</div>
+  <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:10px"><span class="btn" data-t="in_quit">Quit</span><span class="btn" data-t="in_back">Back</span><span class="btn dis" data-t="in_install">Install Now</span></div>
+  <div class="dots"><i style="background:#e95420"></i><i style="background:#e95420"></i><i style="background:#e95420"></i><i style="background:#e95420"></i><i></i><i></i><i></i></div>
+ </div>
+</div>
+</body></html>

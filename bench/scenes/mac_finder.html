@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;background:linear-gradient(160deg,#2b3a67 0%,#6b4b8a 45%,#d88a6a 100%);font-size:13px;color:#222}
+.mb{position:absolute;top:0;left:0;right:0;height:25px;background:#ffffffcc;display:flex;align-items:center;padding:0 10px;gap:20px;font-size:13.5px}
+.mb b{font-weight:700}.mb .r{margin-left:auto;display:flex;gap:16px;align-items:center}
+.mb svg{display:block}
+.win{position:absolute;left:330px;top:110px;width:1180px;height:700px;background:#fff;border-radius:11px;box-shadow:0 20px 60px #0007,0 0 0 1px #0003;overflow:hidden;display:flex}
+.side{width:200px;background:#e8e6ec;padding:46px 10px 0;box-sizing:border-box}
+.side h6{margin:12px 8px 4px;font-size:11px;color:#8a8890;font-weight:600}
+.side div{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:6px;font-size:13px}
+.side div.sel{background:#d3d1d8}
+.dot{width:10px;height:10px;border-radius:5px;display:inline-block}
+.tl{position:absolute;left:14px;top:14px;display:flex;gap:8px}.tl span{width:12px;height:12px;border-radius:6px;display:block}
+.main{flex:1;display:flex;flex-direction:column}
+.tb{height:52px;display:flex;align-items:center;padding:0 14px;gap:14px;border-bottom:1px solid #e3e3e3}
+.tb .t{font-weight:700;font-size:14px;margin-right:auto}
+.seg{display:flex;border-radius:6px;background:#ececec}.seg span{padding:4px 7px;display:flex}.seg span.on{background:#d6d6d6;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(7,128px);gap:18px 12px;padding:22px 26px;height:560px;overflow-y:auto;align-content:start;box-sizing:border-box;height:600px}
+.f{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center}
+.f .n{padding:1px 4px;border-radius:4px;max-width:118px;word-break:break-all}
+.status{position:absolute;bottom:0;left:200px;right:0;height:24px;border-top:1px solid #e3e3e3;font-size:11px;color:#777;display:flex;align-items:center;justify-content:center;background:#fafafa}
+.dock{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);height:72px;padding:0 8px;background:#ffffff40;border:1px solid #ffffff55;border-radius:20px;display:flex;align-items:center;gap:6px}
+.dock>span{width:56px;height:56px;border-radius:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px #0003}
+.sep{width:1px!important;height:50px!important;background:#fff8;box-shadow:none!important;border-radius:0!important;margin:0 4px}
+</style></head><body>
+<div class="mb">
+ <svg width="14" height="17" viewBox="0 0 14 17"><path d="M11.6 9c0-2 1.6-2.9 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7C3.400 4.400 2.100 5.200 1.400 6.400c-1.500 2.600-.4 6.400 1 8.500.7 1 1.500 2.100 2.600 2.100s1.400-.7 2.600-.7 1.500.7 2.600.7 1.800-1 2.500-2.100c.8-1.200 1.100-2.300 1.100-2.400 0 0-2.200-.8-2.200-3.500zM9.600 3c.6-.7 1-1.700.9-2.700-.9 0-1.900.6-2.500 1.300-.5.600-1 1.600-.9 2.600 1 .1 1.900-.5 2.500-1.200z" fill="#111"/></svg>
+ <b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span>
+ <div class="r">
+  <span data-t="mb_battery"><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#222"/><rect x="2" y="2" width="15" height="9" rx="2" fill="#222"/><path d="M25 4.500v4c.8-.3 1.300-1.100 1.300-2s-.5-1.700-1.300-2z" fill="#222"/></svg></span>
+  <span data-t="mb_wifi"><svg width="17" height="13" viewBox="0 0 17 13"><path d="M8.500 12.500l2.300-2.800a3.500 3.500 0 0 0-4.600 0zM3.800 7.300a7 7 0 0 1 9.400 0l1.500-1.800a9.500 9.500 0 0 0-12.400 0zM.6 3.400a12.200 12.200 0 0 1 15.800 0L18 1.600A14.700 14.700 0 0 0-1 1.600z" fill="#222"/></svg></span>
+  <span data-t="mb_spotlight"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="6" cy="6" r="4.700" fill="none" stroke="#222" stroke-width="1.700"/><path d="M9.500 9.500l4 4" stroke="#222" stroke-width="2" stroke-linecap="round"/></svg></span>
+  <span data-t="mb_control"><svg width="16" height="14" viewBox="0 0 16 14"><rect x=".8" y=".8" width="14.400" height="5" rx="2.500" fill="none" stroke="#222" stroke-width="1.300"/><circle cx="12.600" cy="3.300" r="1.500" fill="#222"/><rect x=".8" y="8.200" width="14.400" height="5" rx="2.500" fill="none" stroke="#222" stroke-width="1.300"/><circle cx="3.400" cy="10.700" r="1.500" fill="#222"/></svg></span>
+  <span data-t="mb_siri"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.500" cy="7.500" r="7" fill="#7a5cf0"/><path d="M2 7.500c2-3 3-3 5.500 0s3.500 3 5.500 0" stroke="#fff" stroke-width="1.400" fill="none"/></svg></span>
+  <span data-t="mb_clock">Sun Dec 20&nbsp;&nbsp;9:41 PM</span>
+ </div>
+</div>
+
+<div class="win">
+ <div class="tl"><span data-t="tl_close" style="background:#ff5f57;border:.5px solid #e0443e"></span><span data-t="tl_min" style="background:#febc2e;border:.5px solid #dea123"></span><span data-t="tl_zoom" style="background:#28c840;border:.5px solid #1aab29"></span></div>
+ <div class="side">
+  <h6>Favorites</h6>
+  <div data-t="sb_airdrop"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2" fill="#1a7cf5"/><path d="M4 12a5.600 5.600 0 1 1 8 0M2 14.200a8.600 8.600 0 1 1 12 0" stroke="#1a7cf5" stroke-width="1.400" fill="none"/></svg>AirDrop</div>
+  <div data-t="sb_recents"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.500" stroke="#1a7cf5" stroke-width="1.400" fill="none"/><path d="M8 4v4.300l3 1.700" stroke="#1a7cf5" stroke-width="1.400" fill="none"/></svg>Recents</div>
+  <div data-t="sb_apps"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.500l-5.500 12M8 1.500l5.500 12M4.300 9.500h7.400" stroke="#1a7cf5" stroke-width="1.500" fill="none"/></svg>Applications</div>
+  <div data-t="sb_desktop"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.500" y="2.500" width="13" height="9" rx="1" stroke="#1a7cf5" stroke-width="1.400" fill="none"/><path d="M5 14h6" stroke="#1a7cf5" stroke-width="1.400"/></svg>Desktop</div>
+  <div data-t="sb_documents"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.500 1.500h6l3 3v10h-9z" stroke="#1a7cf5" stroke-width="1.400" fill="none"/></svg>Documents</div>
+  <div class="sel" data-t="sb_downloads"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.500" stroke="#1a7cf5" stroke-width="1.400" fill="none"/><path d="M8 4v7M5 8.500l3 3 3-3" stroke="#1a7cf5" stroke-width="1.400" fill="none"/></svg>Downloads</div>
+  <h6>iCloud</h6>
+  <div data-t="sb_icloud"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.500 12.500a3 3 0 0 1-.3-6 4 4 0 0 1 7.600-.8 3.400 3.400 0 0 1 .2 6.800z" stroke="#1a7cf5" stroke-width="1.400" fill="none"/></svg>iCloud Drive</div>
+  <div data-t="sb_shared"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1.500 4.500h5l1.500 1.500h6.500v7.500h-13z" stroke="#1a7cf5" stroke-width="1.400" fill="none"/><circle cx="8" cy="9" r="1.500" fill="#1a7cf5"/></svg>Shared</div>
+  <h6>Locations</h6>
+  <div data-t="sb_hd"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.500" y="4.500" width="13" height="7" rx="1.500" stroke="#777" stroke-width="1.400" fill="none"/><circle cx="12" cy="8" r=".9" fill="#777"/></svg>Macintosh HD</div>
+  <div data-t="sb_network"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.500" stroke="#777" stroke-width="1.400" fill="none"/><path d="M1.500 8h13M8 1.500c-3 3.500-3 9.500 0 13M8 1.500c3 3.500 3 9.500 0 13" stroke="#777" stroke-width="1.100" fill="none"/></svg>Network</div>
+  <h6>Tags</h6>
+  <div data-t="tag_red"><span class="dot" style="background:#ff453a"></span>Red</div>
+  <div data-t="tag_orange"><span class="dot" style="background:#ff9f0a"></span>Orange</div>
+  <div data-t="tag_yellow"><span class="dot" style="background:#ffd60a"></span>Yellow</div>
+  <div data-t="tag_green"><span class="dot" style="background:#30d158"></span>Green</div>
+  <div data-t="tag_blue"><span class="dot" style="background:#0a84ff"></span>Blue</div>
+ </div>
+ <div class="main">
+  <div class="tb">
+   <span data-t="nav_back"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10.500 2.500L5 8l5.500 5.500" stroke="#555" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+   <span data-t="nav_fwd"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5.500 2.500L11 8l-5.500 5.500" stroke="#bbb" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+   <span class="t">Downloads</span>
+   <div class="seg">
+    <span class="on" data-t="view_icon"><svg width="16" height="16" viewBox="0 0 16 16"><g fill="#444"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></g></svg></span>
+    <span data-t="view_list"><svg width="16" height="16" viewBox="0 0 16 16"><g fill="#444"><rect x="1" y="2" width="14" height="2" rx="1"/><rect x="1" y="7" width="14" height="2" rx="1"/><rect x="1" y="12" width="14" height="2" rx="1"/></g></svg></span>
+    <span data-t="view_column"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" rx="1.500" stroke="#444" stroke-width="1.400" fill="none"/><path d="M5.700 2v12M10.300 2v12" stroke="#444" stroke-width="1.400"/></svg></span>
+    <span data-t="view_gallery"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1.500" width="14" height="9" rx="1.500" stroke="#444" stroke-width="1.400" fill="none"/><g fill="#444"><rect x="1" y="12.500" width="3" height="2.500"/><rect x="5" y="12.500" width="3" height="2.500"/><rect x="9" y="12.500" width="3" height="2.500"/></g></svg></span>
+   </div>
+   <span data-t="tb_group"><svg width="18" height="16" viewBox="0 0 18 16"><g fill="none" stroke="#444" stroke-width="1.300"><rect x="1" y="1.500" width="7" height="5.500" rx="1"/><rect x="10" y="1.500" width="7" height="5.500" rx="1"/><rect x="1" y="9" width="7" height="5.500" rx="1"/><rect x="10" y="9" width="7" height="5.500" rx="1"/></g></svg></span>
+   <span data-t="tb_share"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M5 6.500H3v10h10v-10h-2M8 1v10M5 4l3-3 3 3" stroke="#444" stroke-width="1.400" fill="none"/></svg></span>
+   <span data-t="tb_tag"><svg width="18" height="16" viewBox="0 0 18 16"><path d="M1.500 2.500v5l7.500 7.500 6-6L7.500 1.500h-5z" stroke="#444" stroke-width="1.400" fill="none"/><circle cx="5" cy="5" r="1.200" fill="#444"/></svg></span>
+   <span data-t="tb_more"><svg width="20" height="16" viewBox="0 0 20 16"><circle cx="10" cy="8" r="7" stroke="#444" stroke-width="1.300" fill="none"/><g fill="#444"><circle cx="6.500" cy="8" r="1.100"/><circle cx="10" cy="8" r="1.100"/><circle cx="13.500" cy="8" r="1.100"/></g></svg></span>
+   <span data-t="tb_search"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6.500" cy="6.500" r="5" fill="none" stroke="#444" stroke-width="1.600"/><path d="M10.200 10.200L15 15" stroke="#444" stroke-width="1.800"/></svg></span>
+  </div>
+  <div class="grid" id="g"></div>
+ </div>
+ <div class="status">56 items, 412.6 GB available</div>
+</div>
+
+<div class="dock">
+ <span data-t="dk_finder" style="background:linear-gradient(90deg,#5ac8fa 50%,#e8f4fd 50%)"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="13" cy="15" r="2" fill="#123"/><circle cx="27" cy="15" r="2" fill="#123"/><path d="M10 27c6 4 14 4 20 0" stroke="#123" stroke-width="2" fill="none"/><path d="M20 4v28" stroke="#123" stroke-width="1.500"/></svg></span>
+ <span data-t="dk_launchpad" style="background:#e9e9ef"><svg width="38" height="38" viewBox="0 0 38 38"><g fill="#e8475f"><rect x="3" y="3" width="8" height="8" rx="2"/></g><rect x="15" y="3" width="8" height="8" rx="2" fill="#f7a234"/><rect x="27" y="3" width="8" height="8" rx="2" fill="#f5d33b"/><rect x="3" y="15" width="8" height="8" rx="2" fill="#4cd964"/><rect x="15" y="15" width="8" height="8" rx="2" fill="#34aadc"/><rect x="27" y="15" width="8" height="8" rx="2" fill="#5856d6"/><rect x="3" y="27" width="8" height="8" rx="2" fill="#ff2d55"/><rect x="15" y="27" width="8" height="8" rx="2" fill="#8e8e93"/><rect x="27" y="27" width="8" height="8" rx="2" fill="#ff9500"/></svg></span>
+ <span data-t="dk_safari" style="background:#fff"><svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#1e8cf0"/><circle cx="23" cy="23" r="17" fill="#fff"/><path d="M23 23l9-9-5 13z" fill="#f33"/><path d="M23 23l-9 9 5-13z" fill="#ccc"/></svg></span>
+ <span data-t="dk_mail" style="background:linear-gradient(#5ac8fa,#1a73e8)"><svg width="38" height="28" viewBox="0 0 38 28"><rect x="1" y="1" width="36" height="26" rx="2" fill="#fff"/><path d="M1 2l18 14L37 2" stroke="#1a73e8" stroke-width="2" fill="none"/></svg></span>
+ <span data-t="dk_messages" style="background:linear-gradient(#65e06b,#28b334)"><svg width="38" height="34" viewBox="0 0 38 34"><ellipse cx="19" cy="15" rx="16" ry="13" fill="#fff"/><path d="M7 24l-3 8 9-5z" fill="#fff"/></svg></span>
+ <span data-t="dk_photos" style="background:#fff"><svg width="44" height="44" viewBox="0 0 44 44"><g opacity=".85"><ellipse cx="22" cy="11" rx="5" ry="9" fill="#f9a825"/><ellipse cx="22" cy="33" rx="5" ry="9" fill="#7e57c2"/><ellipse cx="11" cy="22" rx="9" ry="5" fill="#43a047"/><ellipse cx="33" cy="22" rx="9" ry="5" fill="#e53935"/><ellipse cx="14" cy="14" rx="5" ry="9" transform="rotate(-45 14 14)" fill="#c0ca33"/><ellipse cx="30" cy="30" rx="5" ry="9" transform="rotate(-45 30 30)" fill="#1e88e5"/><ellipse cx="30" cy="14" rx="5" ry="9" transform="rotate(45 30 14)" fill="#fb8c00"/><ellipse cx="14" cy="30" rx="5" ry="9" transform="rotate(45 14 30)" fill="#00acc1"/></g></svg></span>
+ <span data-t="dk_calendar" style="background:#fff;flex-direction:column;justify-content:flex-start;padding-top:4px;box-sizing:border-box"><span style="color:#f33;font-size:10px;font-weight:600">DEC</span><span style="font-size:28px;line-height:30px;font-weight:300">20</span></span>
+ <span data-t="dk_notes" style="background:linear-gradient(#fdd75a 25%,#fff 25%)"><svg width="40" height="30" viewBox="0 0 40 30"><path d="M4 10h32M4 18h32M4 26h32" stroke="#ccc" stroke-width="1.500"/></svg></span>
+ <span data-t="dk_settings" style="background:linear-gradient(#9a9aa0,#5e5e64)"><svg width="42" height="42" viewBox="0 0 42 42"><g fill="#d8d8dc"><circle cx="21" cy="21" r="13"/><g id="tooth"><rect x="18.500" y="3" width="5" height="8" rx="1"/></g><use href="#tooth" transform="rotate(45 21 21)"/><use href="#tooth" transform="rotate(90 21 21)"/><use href="#tooth" transform="rotate(135 21 21)"/><use href="#tooth" transform="rotate(180 21 21)"/><use href="#tooth" transform="rotate(225 21 21)"/><use href="#tooth" transform="rotate(270 21 21)"/><use href="#tooth" transform="rotate(315 21 21)"/></g><circle cx="21" cy="21" r="6" fill="#6e6e74"/></svg></span>
+ <span data-t="dk_terminal" style="background:#1d1d1f;border:1px solid #555;box-sizing:border-box"><span style="color:#eee;font:bold 16px Menlo,monospace;align-self:flex-start;margin:8px 0 0 6px">&gt;_</span></span>
+ <span class="sep"></span>
+ <span data-t="dk_downloads" style="background:#3d8ef0"><svg width="36" height="36" viewBox="0 0 36 36"><path d="M18 4v20M10 16l8 8 8-8" stroke="#fff" stroke-width="3.500" fill="none"/><path d="M6 30h24" stroke="#fff" stroke-width="3"/></svg></span>
+ <span data-t="dk_trash" style="background:transparent;box-shadow:none"><svg width="40" height="50" viewBox="0 0 40 50"><path d="M4 8h32l-3 40H7z" fill="#ffffffaa" stroke="#999"/><path d="M12 14l1 30M20 14v30M28 14l-1 30" stroke="#aaa"/><rect x="3" y="4" width="34" height="5" rx="2" fill="#eee" stroke="#999"/></svg></span>
+</div>
+<script>
+const files=[["Q3-report.pdf","pdf"],["Q3-report (1).pdf","pdf"],["invoice_4471.pdf","pdf"],["invoice_4417.pdf","pdf"],["IMG_2041.HEIC","img"],["IMG_2014.HEIC","img"],["setup-v2.4.1.dmg","dmg"],
+["notes.txt","txt"],["backup","dir"],["Screenshots","dir"],["nanokvm-lite.zip","zip"],["nanokvm-lite (2).zip","zip"],["contract_signed.pdf","pdf"],["budget-2027.xlsx","xls"],
+["setup-v2.4.0.dmg","dmg"],["photos-export","dir"],["readme.md","txt"],["wallpaper.png","img"],["Q4-plan.key","key"],["receipt.pdf","pdf"],["old","dir"],["IMG_2104.HEIC","img"],["IMG_2140.HEIC","img"],["invoice_4741.pdf","pdf"],["invoice_4714.pdf","pdf"],["Q3-report (2).pdf","pdf"],["notes-old.txt","txt"],["fonts","dir"],["kvm-firmware-2.5.0.zip","zip"],["kvm-firmware-2.5.1.zip","zip"],["boarding-pass.pdf","pdf"],["lease-renewal.pdf","pdf"],["budget-2026.xlsx","xls"],["tax-2024","dir"],["diagram.png","img"],["Q4-plan-final.key","key"],["Q4-plan-final-v2.key","key"],["passport-scan.pdf","pdf"],["setup-v2.3.9.dmg","dmg"],["mixtape","dir"],["headshot.png","img"],["todo.txt","txt"],["invoice_4471 (1).pdf","pdf"],["export-2026-12-01.zip","zip"],["export-2026-12-10.zip","zip"],["insurance.pdf","pdf"],["wedding","dir"],["IMG_3001.HEIC","img"],["meeting.txt","txt"],["tax-2025","dir"],["Q4-plan-final-v3.key","key"],["drivers","dir"],["scan_0042.pdf","pdf"],["scan_0024.pdf","pdf"],["budget-2025.xlsx","xls"],["zz-archive-2019.zip","zip"]];
+const ic={pdf:'<rect x="8" y="2" width="40" height="52" rx="2" fill="#fff" stroke="#bbb"/><rect x="8" y="34" width="40" height="12" fill="#e53935"/><text x="28" y="44" font-size="9" fill="#fff" text-anchor="middle" font-family="Helvetica" font-weight="bold">PDF</text>',
+img:'<rect x="4" y="8" width="48" height="40" rx="2" fill="#7fb3e0" stroke="#bbb"/><path d="M4 42l14-14 10 10 8-6 16 12v4H4z" fill="#4a7d3a"/><circle cx="38" cy="18" r="5" fill="#ffe082"/>',
+dmg:'<rect x="8" y="10" width="40" height="36" rx="4" fill="#ddd" stroke="#999"/><rect x="14" y="16" width="28" height="18" rx="2" fill="#fff"/><circle cx="40" cy="40" r="2" fill="#666"/>',
+txt:'<rect x="8" y="2" width="40" height="52" rx="2" fill="#fff" stroke="#bbb"/><path d="M14 14h28M14 20h28M14 26h28M14 32h20" stroke="#aaa" stroke-width="2"/>',
+dir:'<path d="M2 12h20l4 5h28v31H2z" fill="#58b0f0"/><path d="M2 19h52v29H2z" fill="#7cc4f6"/>',
+zip:'<rect x="8" y="2" width="40" height="52" rx="2" fill="#fff" stroke="#bbb"/><path d="M28 2v30" stroke="#555" stroke-width="4" stroke-dasharray="3 3"/><rect x="24" y="32" width="8" height="10" fill="#555"/>',
+xls:'<rect x="8" y="2" width="40" height="52" rx="2" fill="#fff" stroke="#bbb"/><rect x="8" y="34" width="40" height="12" fill="#1e7b45"/><text x="28" y="44" font-size="9" fill="#fff" text-anchor="middle" font-family="Helvetica" font-weight="bold">XLSX</text>',
+key:'<rect x="8" y="2" width="40" height="52" rx="2" fill="#fff" stroke="#bbb"/><rect x="8" y="34" width="40" height="12" fill="#1a73e8"/><text x="28" y="44" font-size="9" fill="#fff" text-anchor="middle" font-family="Helvetica" font-weight="bold">KEY</text>'};
+const g=document.getElementById('g');
+files.forEach(([n,k],i)=>{g.insertAdjacentHTML('beforeend',`<div class="f" data-t="file_${i}"><svg width="56" height="56" viewBox="0 0 56 56">${ic[k]}</svg><span class="n">${n}</span></div>`)});
+</script>
+</body></html>

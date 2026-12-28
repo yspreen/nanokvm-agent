@@ -1,0 +1,76 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;color:#222;background:#eef0f2}
+svg{display:block}
+.head{height:64px;background:#fff;border-bottom:3px solid #d2001e;display:flex;align-items:center;padding:0 28px;gap:16px}
+.head .logo{font-weight:700;font-size:20px;color:#d2001e}
+.head .r{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:13px;color:#444}
+.head .r span{display:flex;align-items:center;gap:6px}
+.side{position:absolute;left:0;top:67px;bottom:0;width:280px;background:#fff;border-right:1px solid #dcdfe3;padding-top:10px}
+.side .m{height:38px;display:flex;align-items:center;gap:12px;padding-left:22px;font-size:14.5px}
+.side .s{height:30px;display:flex;align-items:center;padding-left:56px;font-size:13.5px;color:#444}
+.side .s.on{background:#fbe7ea;color:#b0001a;border-left:4px solid #d2001e;padding-left:52px}
+.main{position:absolute;left:281px;top:67px;right:0;bottom:0;overflow-y:auto;padding:23px 29px 60px;box-sizing:border-box}.main>*{max-width:1300px}
+h1{font-size:24px;font-weight:600;margin:0 0 6px}.lead{color:#555;margin-bottom:18px;line-height:20px}
+.box{background:#fff;border:1px solid #dcdfe3;border-radius:4px;padding:18px 24px;margin-bottom:14px}
+.line{display:flex;align-items:center;min-height:36px;gap:14px}
+.line .l{width:300px;color:#333}
+.in{height:30px;border:1px solid #b9bfc6;border-radius:3px;display:flex;align-items:center;padding:0 10px;width:360px;background:#fff;box-sizing:border-box}
+.in .e{margin-left:auto;display:flex}
+.tog{width:44px;height:22px;border-radius:11px;background:#b9bfc6;position:relative;display:block}.tog:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:8px;background:#fff}
+.cbl{display:flex;align-items:center;gap:9px;min-height:30px}
+.cbl input{margin:0;width:14px;height:14px}
+table{border-collapse:collapse;width:100%;font-size:9.5px}
+th{text-align:left;color:#555;font-weight:600;border-bottom:2px solid #dcdfe3;height:32px;padding:0 8px}
+td{height:20px;border-bottom:1px solid #eceef0;padding:0 8px}
+.ab{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid #b9bfc6;border-radius:3px;font-size:11px;margin-right:6px;background:#fff}
+.btns{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.b{height:34px;padding:0 22px;border-radius:3px;display:flex;align-items:center;border:1px solid #9aa1a9;background:#fff}
+.b.p{background:#d2001e;border-color:#d2001e;color:#fff}
+</style></head><body>
+<div class="head"><span class="logo">&#9670; HomeBox 7690</span><span style="color:#666;font-size:13px">Heimnetz-Router · Firmware 8.02</span>
+<div class="r"><span data-t="top_mesh"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="3" r="2" stroke="#444" fill="none"/><circle cx="3" cy="13" r="2" stroke="#444" fill="none"/><circle cx="13" cy="13" r="2" stroke="#444" fill="none"/><path d="M7 4.800L4 11.200M9 4.800l3 6.400M5 13h6" stroke="#444"/></svg>Mesh</span>
+<span data-t="top_help"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" stroke="#444" fill="none"/><path d="M6 6.300a2 2 0 1 1 2.800 1.800c-.6.300-.8.700-.8 1.400" stroke="#444" fill="none"/><circle cx="8" cy="12" r=".8" fill="#444"/></svg>Hilfe</span>
+<span data-t="top_logout"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 2H2v12h4M10 4l4 4-4 4M14 8H6" stroke="#444" fill="none"/></svg>Abmelden</span>
+<span data-t="top_more"><svg width="16" height="16" viewBox="0 0 16 16"><g fill="#444"><circle cx="8" cy="3" r="1.300"/><circle cx="8" cy="8" r="1.300"/><circle cx="8" cy="13" r="1.300"/></g></svg></span></div></div>
+<div class="side">
+ <div class="m" data-t="nav_overview"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 8l7-6 7 6v8H2z" stroke="#555" fill="none"/></svg>Übersicht</div>
+ <div class="m" data-t="nav_internet"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.500" stroke="#555" fill="none"/><path d="M1.500 9h15M9 1.500c-3.500 4-3.500 11 0 15M9 1.500c3.500 4 3.500 11 0 15" stroke="#555" fill="none"/></svg>Internet</div>
+ <div class="m" data-t="nav_phone"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2h4l1.500 4-2 1.500a10 10 0 0 0 4 4l1.500-2 4 1.500v4C9 16 2 9 4 2z" stroke="#555" fill="none"/></svg>Telefonie</div>
+ <div class="m" data-t="nav_home"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="3" width="14" height="9" rx="1" stroke="#555" fill="none"/><path d="M6 15h6M9 12v3" stroke="#555"/></svg>Heimnetz</div>
+ <div class="m" data-t="nav_wlan"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 15l2.500-3a3.500 3.500 0 0 0-5 0zM4.500 9.500a6.500 6.500 0 0 1 9 0l1.400-1.700a8.700 8.700 0 0 0-11.800 0z" fill="#555"/></svg>WLAN</div>
+ <div class="s" data-t="nav_wlan_net">Funknetz</div><div class="s" data-t="nav_wlan_ch">Funkkanal</div><div class="s" data-t="nav_wlan_sec">Sicherheit</div><div class="s" data-t="nav_wlan_timer">Zeitschaltung</div><div class="s on" data-t="nav_wlan_guest">Gastzugang</div><div class="s" data-t="nav_wlan_repeater">Repeater</div>
+ <div class="m" data-t="nav_smarthome"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 2a5 5 0 0 0-3 9v3h6v-3a5 5 0 0 0-3-9zM7 16h4" stroke="#555" fill="none"/></svg>Smart Home</div>
+ <div class="m" data-t="nav_diag"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M1 9h4l2-5 4 10 2-5h4" stroke="#555" fill="none"/></svg>Diagnose</div>
+ <div class="m" data-t="nav_system"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="2.500" stroke="#555" fill="none"/><path d="M9 1.500v3M9 13.500v3M1.500 9h3M13.500 9h3M3.700 3.700l2.100 2.100M12.200 12.200l2.100 2.100M3.700 14.300l2.100-2.100M12.200 5.800l2.100-2.100" stroke="#555" stroke-width="1.600"/></svg>System</div>
+ <div class="m" data-t="nav_wizard"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 15L13 5M11 3l1-2 1 2 2 1-2 1-1 2-1-2-2-1z" stroke="#555" fill="none"/></svg>Assistenten</div>
+</div>
+<div class="main">
+ <h1>WLAN · Gastzugang</h1>
+ <div class="lead">Mit dem Gastzugang stellen Sie Ihren Besuchern einen Internetzugang zur Verfügung, ohne dass diese Zugriff auf Ihr Heimnetz erhalten.</div>
+ <div class="box">
+  <div class="line"><span class="l">Gastzugang aktiv</span><span class="tog" data-t="tg_guest"></span><span style="color:#777;font-size:13px">deaktiviert</span></div>
+  <div class="line"><span class="l">Name des Gastfunknetzes (SSID)</span><div class="in" data-t="in_ssid">HomeBox Gastzugang</div></div>
+  <div class="line"><span class="l">Verschlüsselung</span><div class="in" data-t="in_enc">WPA2 + WPA3<span class="e">&#9662;</span></div></div>
+  <div class="line"><span class="l">WLAN-Netzwerkschlüssel</span><div class="in" data-t="in_key">••••••••••••••<span class="e" data-t="key_eye"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M1 7c2-4 5-6 8-6s6 2 8 6c-2 4-5 6-8 6S3 11 1 7z" stroke="#555" fill="none"/><circle cx="9" cy="7" r="2.500" stroke="#555" fill="none"/></svg></span></div><span class="ab" data-t="key_gen">Neu erzeugen</span><span class="ab" data-t="key_qr">QR-Code drucken</span></div>
+  <div class="cbl" style="margin-top:8px"><input type="checkbox" checked data-t="cb_autooff">Gastzugang automatisch deaktivieren nach&nbsp;<span class="in" style="width:120px;height:26px">6 Stunden&nbsp;&#9662;</span></div>
+  <div class="cbl"><input type="checkbox" data-t="cb_nouse">&nbsp;nicht deaktivieren, solange Gastgeräte angemeldet sind</div>
+  <div class="cbl"><input type="checkbox" data-t="cb_isolate">Die angezeigten Gastgeräte dürfen untereinander kommunizieren</div>
+  <div class="cbl"><input type="checkbox" checked data-t="cb_restrict">Internetanwendungen beschränken: nur Surfen und Mailen erlaubt</div>
+  <div class="cbl"><input type="checkbox" data-t="cb_portal">Vorschaltseite mit Nutzungsbedingungen anzeigen</div>
+ </div>
+ <div class="box">
+  <div style="font-weight:600;margin-bottom:6px">Verbundene Gastgeräte</div>
+  <table id="dev"><tr><th>Name</th><th>IP-Adresse</th><th>MAC-Adresse</th><th>Status</th><th>Zuletzt aktiv</th><th>Datenrate</th><th style="width:230px"></th></tr></table>
+ </div>
+ <div class="box" style="font-size:13px;line-height:20px;color:#444"><b>Hinweise</b><br>Gastgeräte erhalten Adressen aus dem Bereich 192.168.179.20 – 192.168.179.200. Geräte, die länger als 30 Tage nicht aktiv waren, werden automatisch entfernt. Änderungen an der Verschlüsselung trennen alle verbundenen Gastgeräte.<br>Der Gastzugang ist vom Heimnetz getrennt; Zugriffe auf NAS, Drucker und Smart-Home-Geräte sind nicht möglich.</div>
+ <div class="btns"><span class="b" data-t="btn_cancel">Abbrechen</span><span class="b p" data-t="btn_apply">Übernehmen</span></div>
+</div>
+<script>
+const D=[["iPad-von-Lisa",20,"A4:83:E7:1C:22:9B",1,"jetzt","144 / 72 Mbit/s"],["Pixel-8-Anna",21,"3C:28:6D:90:4F:11",1,"jetzt","433 / 433 Mbit/s"],["Galaxy-S23",22,"F0:5B:7B:22:A1:C4",0,"vor 2 Std.","–"],
+["Pixel-7-Anna",23,"3C:28:6D:11:8E:02",0,"vor 1 Tag","–"],["Laptop-Gast",24,"8C:16:45:70:3D:E8",1,"jetzt","866 / 866 Mbit/s"],["Echo-Dot-Kueche",25,"74:C2:46:0B:91:5D",1,"jetzt","72 / 72 Mbit/s"],
+["MacBook-Air-Jonas",26,"F4:D4:88:6A:10:3B",1,"jetzt","780 / 780 Mbit/s"],["Pixel-6-Anna",27,"3C:28:6D:47:B2:90",0,"vor 6 Tagen","–"],["Switch-Konsole",28,"98:41:5C:E1:07:AA",0,"vor 4 Tagen","–"],
+["iPhone-15-Ben",29,"5E:91:2A:C8:3F:14",1,"jetzt","433 / 286 Mbit/s"],["Galaxy-Tab-A8",30,"F0:5B:7B:9D:62:01",0,"vor 3 Std.","–"],["Laptop-Gast-2",42,"8C:16:45:12:EE:07",0,"vor 2 Tagen","–"],
+["Kindle-Paperwhite",31,"0C:47:C9:55:A0:3E",0,"vor 19 Tagen","–"],["Chromecast-WZ",32,"A4:77:33:F2:19:C6",1,"jetzt","144 / 144 Mbit/s"],["Fire-TV-Stick",82,"F0:5B:7B:9D:26:01",0,"vor 16 Tagen","–"],["Galaxy-Watch",33,"F0:5B:7B:9D:62:10",1,"jetzt","72 / 72 Mbit/s"]];
+document.getElementById('dev').insertAdjacentHTML('beforeend',D.map((d,i)=>`<tr><td>${d[0]}</td><td>192.168.179.${d[1]}</td><td style="font-family:Menlo,monospace;font-size:9px">${d[2]}</td><td><span style="color:${d[3]?'#1a7f37':'#888'}">&#9679;</span> ${d[3]?'aktiv':'offline'}</td><td>${d[4]}</td><td>${d[5]}</td><td><span class="ab" data-t="edit_${i}"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M1 11l1-3 6-6 2 2-6 6z" stroke="#444" fill="none"/></svg>Bearbeiten</span><span class="ab" data-t="del_${i}"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M1.500 3h9M4.500 3V1.500h3V3M2.500 3l.7 8h5.600l.7-8" stroke="#a00" fill="none"/></svg>Löschen</span></td></tr>`).join(''));
+</script>
+</body></html>

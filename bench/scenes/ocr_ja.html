@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:#f5f5f7;color:#1d1d1f;font:14px/22px "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;overflow:hidden}
+.p{position:absolute;overflow:hidden;padding:10px;box-sizing:border-box;background:#fff;border-radius:6px}.p div{white-space:nowrap}
+</style></head><body>
+<div class="p" data-region="medium" style="left:40px;top:40px;width:800px;height:400px"></div>
+<div class="p" data-region="small" style="left:880px;top:40px;width:300px;height:100px"></div>
+<div class="p" style="left:40px;top:470px;width:900px;height:580px"></div>
+<div class="p" style="left:980px;top:170px;width:900px;height:880px;font-size:13px;line-height:20px"></div>
+<script>
+let s=17;const R=()=>(s=s*16807%2147483647)/2147483647,P=a=>a[Math.floor(R()*a.length)];
+const S=["ソフトウェア・アップデートが利用可能です。","Wi-Fi ネットワークに接続しました。","Bluetooth をオンにしてください。","ディスクの空き容量が不足しています（残り 2.4 GB）。","パスワードを入力してください。","設定を保存しますか？","ファイルを削除すると元に戻せません。","システム環境設定を開いています…","バックアップは 3 時間前に完了しました。","プリンタ「Canon TS8330」がオフラインです。","言語と地域：日本語、English (US)","ダウンロード中 45% — 残り約 2 分","セキュリティとプライバシー","キーボードショートカットを変更","表示解像度 1920 × 1080（推奨）","通知センターに 3 件の新着メッセージがあります。","再起動が必要です。今すぐ再起動しますか？","ユーザ名またはパスワードが正しくありません。","東京都千代田区丸の内 1-9-1","会議は午後 3 時から 4 時 30 分まで、Zoom で行います。"];
+const add=(p,t)=>{const e=document.createElement('div');e.textContent=t;p.appendChild(e)};
+const ps=document.querySelectorAll('.p');
+add(ps[1],"バッテリー残量：82%");add(ps[1],"電源アダプタ：接続済み");add(ps[1],"Last charged 10:42");
+for(const p of [ps[0],ps[2],ps[3]])for(let i=0;i<40;i++)add(p,P(S)+(R()<.5?" "+P(S):""));
+document.querySelectorAll('.p').forEach(p=>{const b=p.getBoundingClientRect().bottom-10,r=p.getBoundingClientRect().right-10;[...p.children].reverse().forEach(c=>{const q=c.getBoundingClientRect();if(q.bottom>b||c.scrollWidth>c.clientWidth+1)c.remove()})});
+</script></body></html>

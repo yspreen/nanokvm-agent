@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:#202020;font:14px/20px "Segoe UI",Helvetica,Arial,sans-serif;color:#fff;overflow:hidden}
+#s{position:absolute;left:520px;top:140px;width:880px;height:780px;overflow-y:auto;background:#272727;box-sizing:border-box;padding:0 24px 24px}
+.top{position:sticky;top:0;background:#272727;font-size:26px;line-height:56px;font-weight:600}
+.row{display:flex;align-items:center;background:#2d2d2d;margin:4px 0;padding:10px 16px;border-radius:4px}.row .d{color:#aaa;font-size:12px;line-height:17px}.row .v{margin-left:auto;color:#ddd}
+.nav{position:absolute;left:220px;top:140px;width:260px;line-height:36px;color:#ccc}
+</style></head><body>
+<div class="nav">System<br>Bluetooth &amp; devices<br>Network &amp; internet<br>Personalization<br>Apps<br>Accounts<br>Privacy &amp; security</div>
+<div id="s" data-t="scroll"><div class="top">Privacy &amp; security</div></div>
+<script>
+let s=31;const R=()=>(s=s*16807%2147483647)/2147483647,P=a=>a[Math.floor(R()*a.length)];
+const A="Location,Camera,Microphone,Voice activation,Notifications,Account info,Contacts,Calendar,Phone calls,Call history,Email,Tasks,Messaging,Radios,Other devices,App diagnostics,Automatic file downloads,Documents,Downloads folder,Music library,Pictures,Videos,File system,Screenshot borders,Screenshots and apps,Search permissions,Searching Windows,Activity history,Diagnostics & feedback,Inking & typing,Speech,General,Find my device,Device encryption,Windows Security,For developers,Delivery Optimization,Recovery,Remote Desktop,Clipboard".split(",");
+const D=["Let apps access this when they are running","Choose which apps can use this permission","Send optional data to help improve the product","Allow access on this device","Control what gets shared with the vendor","Manage settings for administrators"];
+const el=document.getElementById('s');let h="";
+for(let i=0;i<88;i++){const a=A[i%A.length]+(i>=A.length?" ("+(1+(i/A.length|0))+")":"");h+=`<div class="row" data-t="r${i}"><div><div>${i==80?"Reset network adapters":a}</div><div class="d">${P(D)}</div></div><div class="v">${P(["On","Off","On","Allowed","Blocked"])}</div></div>`}
+el.insertAdjacentHTML('beforeend',h);
+</script></body></html>

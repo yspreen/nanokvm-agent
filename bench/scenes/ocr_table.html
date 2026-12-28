@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:#fff;color:#202124;font:12px/16px Arial,Helvetica,sans-serif;overflow:hidden}
+.p{position:absolute;overflow:hidden;padding:6px;box-sizing:border-box}
+table{border-collapse:collapse}td,th{border:1px solid #d0d0d0;padding:2px 8px;white-space:nowrap;text-align:left}th{background:#f1f3f4}td.n{text-align:right}
+</style></head><body>
+<div class="p" data-region="medium" style="left:30px;top:30px;width:800px;height:400px"></div>
+<div class="p" data-region="small" style="left:880px;top:30px;width:300px;height:100px;background:#e8f0fe;font-size:13px;line-height:20px"></div>
+<div class="p" style="left:30px;top:450px;width:1860px;height:610px"></div>
+<div class="p" style="left:1220px;top:30px;width:670px;height:400px"></div>
+<script>
+let s=13;const R=()=>(s=s*16807%2147483647)/2147483647,P=a=>a[Math.floor(R()*a.length)];
+const nm="Alice Johnson,Bob Smith,Carlos Diaz,Dana Lee,Erik Larsen,Fatima Khan,George Wu,Hana Sato,Ivan Petrov,Julia Rossi".split(",");
+const reg=["North","South","East","West","Central"],prod=["Widget A","Widget B","Gizmo Pro","Gizmo Lite","Sprocket","Flux Capacitor"];
+const money=()=>"$"+(R()*99999).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,","),dt=()=>`2024-${String(1+(R()*12|0)).padStart(2,0)}-${String(1+(R()*28|0)).padStart(2,0)}`;
+const tbl=(p,cols,n,row)=>{let h="<table><tr>"+cols.map(c=>`<th>${c}</th>`).join("")+"</tr>";for(let i=0;i<n;i++)h+="<tr>"+row(i).map(v=>`<td${/^[\d$%-]/.test(v)?' class=n':''}>${v}</td>`).join("")+"</tr>";p.innerHTML=h};
+const [med,small,low,right]=document.querySelectorAll('.p');
+tbl(med,["Order","Date","Customer","Region","Product","Qty","Total"],30,i=>["#"+(10400+i*7),dt(),P(nm),P(reg),P(prod),String(1+(R()*250|0)),money()]);
+small.innerHTML="<div>Total revenue: $1,284,377.10</div><div>Orders: 3,412 (+8.4%)</div><div>Avg. order value: $376.43</div><div>Refunds: 41 (1.2%)</div>";
+tbl(low,["ID","SKU","Description","Warehouse","On hand","Reserved","Unit cost","Value","Last count","Status","Supplier","Lead time"],40,i=>[String(i+1),"SKU-"+(1e4+(R()*9e4|0)),P(prod)+" "+P(["red","blue","steel","XL","mini"]),P(["AMS-1","BER-2","NYC-3","SFO-1"]),String(R()*5e3|0),String(R()*300|0),money(),money(),dt(),P(["OK","Low stock","Reorder","Discontinued"]),P(nm).split(" ")[1]+" Ltd.",(1+(R()*40|0))+" days"]);
+tbl(right,["Month","Revenue","Cost","Margin","Growth"],30,i=>[["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][i%12]+" "+(2022+(i/12|0)),money(),money(),(R()*60).toFixed(1)+"%",(R()*20-5).toFixed(2)+"%"]);
+document.querySelectorAll('.p').forEach(p=>{const b=p.getBoundingClientRect().bottom-6;const t=p.querySelector('table');[...(t?t.rows:p.children)].reverse().forEach(c=>{if(c.getBoundingClientRect().bottom>b)c.remove()})});
+</script></body></html>

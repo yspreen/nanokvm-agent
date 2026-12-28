@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#004275;font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:#fff}
+svg{display:block}
+.hd{position:absolute;left:250px;top:150px;display:flex;align-items:center;gap:22px;font-size:40px;font-weight:300}
+.back{width:44px;height:44px;border-radius:22px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.grid{position:absolute;left:300px;top:270px;display:grid;grid-template-columns:repeat(2,560px);gap:28px 90px}
+.tile{height:110px;display:flex;align-items:center;gap:22px}
+.tile .ic{width:84px;height:84px;display:flex;align-items:center;justify-content:center;border:2px solid transparent}
+.tile .t{font-size:26px;font-weight:300}.tile .d{font-size:15px;opacity:.85;margin-top:4px;max-width:420px}
+.more{position:absolute;left:300px;top:720px;font-size:18px;text-decoration:underline}
+</style></head><body>
+<div class="hd"><span class="back" data-t="re_back"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M17 10H3M9 4l-6 6 6 6" stroke="#fff" stroke-width="2" fill="none"/></svg></span>Advanced options</div>
+<div class="grid">
+ <div class="tile" data-t="re_repair"><span class="ic"><svg width="64" height="64" viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="38" stroke="#fff" stroke-width="3" fill="none"/><path d="M22 58h20M32 48v10" stroke="#fff" stroke-width="3"/><path d="M38 18a8 8 0 0 0-10 10L18 38l4 4 10-10a8 8 0 0 0 10-10l-5 5-4-4z" fill="#fff"/></svg></span><div><div class="t">Startup Repair</div><div class="d">Fix problems that keep Windows from loading</div></div></div>
+ <div class="tile" data-t="re_startup"><span class="ic"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" stroke="#fff" stroke-width="3" fill="none"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10M13.600 13.600l7 7M43.400 43.400l7 7M13.600 50.400l7-7M43.400 20.600l7-7" stroke="#fff" stroke-width="5"/></svg></span><div><div class="t">Startup Settings</div><div class="d">Change Windows startup behavior</div></div></div>
+ <div class="tile" data-t="re_cmd"><span class="ic"><svg width="64" height="64" viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="44" stroke="#fff" stroke-width="3" fill="none"/><path d="M4 18h56" stroke="#fff" stroke-width="3"/><path d="M14 28l8 6-8 6M26 42h14" stroke="#fff" stroke-width="3" fill="none"/></svg></span><div><div class="t">Command Prompt</div><div class="d">Use the Command Prompt for advanced troubleshooting</div></div></div>
+ <div class="tile" data-t="re_uninst"><span class="ic"><svg width="64" height="64" viewBox="0 0 64 64"><rect x="8" y="6" width="40" height="52" stroke="#fff" stroke-width="3" fill="none"/><path d="M16 18h24M16 26h24M16 34h14" stroke="#fff" stroke-width="3"/><circle cx="46" cy="46" r="13" fill="#004275" stroke="#fff" stroke-width="3"/><path d="M40 40l12 12M52 40L40 52" stroke="#fff" stroke-width="3"/></svg></span><div><div class="t">Uninstall Updates</div><div class="d">Remove recently installed quality or feature updates from Windows</div></div></div>
+ <div class="tile" data-t="re_uefi"><span class="ic"><svg width="64" height="64" viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="36" stroke="#fff" stroke-width="3" fill="none"/><rect x="24" y="24" width="16" height="16" fill="#fff"/><path d="M22 4v10M32 4v10M42 4v10M22 50v10M32 50v10M42 50v10M4 22h10M4 32h10M4 42h10M50 22h10M50 32h10M50 42h10" stroke="#fff" stroke-width="3"/></svg></span><div><div class="t">UEFI Firmware Settings</div><div class="d">Change settings in your PC's UEFI firmware</div></div></div>
+ <div class="tile" data-t="re_restore"><span class="ic"><svg width="64" height="64" viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="38" stroke="#fff" stroke-width="3" fill="none"/><path d="M22 58h20M32 48v10" stroke="#fff" stroke-width="3"/><path d="M42 29a10 10 0 1 1-3-7M40 16v7h-7" stroke="#fff" stroke-width="3" fill="none"/></svg></span><div><div class="t">System Restore</div><div class="d">Use a restore point recorded on your PC to restore Windows</div></div></div>
+</div>
+<div class="more" data-t="re_more">See more recovery options</div>
+</body></html>

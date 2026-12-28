@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#f5f5f5;color:#222;font-family:Helvetica,Arial,sans-serif;font-size:11px}
+svg{display:block}
+.top{height:44px;background:#fff;border-bottom:1px solid #ccc;display:flex;align-items:center;gap:12px;padding:0 10px}
+.top .logo{font-weight:700;font-size:16px;color:#e57000}
+.top .s{width:320px;height:26px;border:1px solid #bbb;display:flex;align-items:center;padding:0 6px;color:#888;box-sizing:border-box}
+.b{height:26px;border:1px solid #bbb;background:linear-gradient(#fff,#eee);display:inline-flex;align-items:center;gap:5px;padding:0 9px;box-sizing:border-box;border-radius:2px}
+.b.dis{color:#aaa}
+.b.blue{background:#3892d4;color:#fff;border-color:#2a7ab5}
+.tree{position:absolute;left:0;top:45px;width:300px;height:720px;background:#fff;border-right:1px solid #ccc;overflow:hidden}
+.tree .vs{height:30px;border-bottom:1px solid #ddd;display:flex;align-items:center;padding:0 8px;gap:6px}
+.n{height:20px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.n.sel{background:#c5dff5}
+.ico{width:16px;height:16px;flex:none;position:relative}
+.mid{position:absolute;left:301px;top:45px;right:0;height:720px}
+.mh{height:36px;display:flex;align-items:center;padding:0 10px;gap:6px;border-bottom:1px solid #ccc;background:#fafafa}
+.mh .t{font-size:14px;margin-right:auto}
+.sub{position:absolute;left:0;top:37px;width:180px;bottom:0;background:#fff;border-right:1px solid #ccc}
+.sub div{height:28px;display:flex;align-items:center;gap:8px;padding-left:12px}
+.sub div.on{background:#c5dff5}
+.content{position:absolute;left:181px;top:37px;right:0;bottom:0;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.panel{background:#fff;border:1px solid #ccc}
+.panel h4{margin:0;height:28px;line-height:28px;padding-left:10px;background:#f0f0f0;border-bottom:1px solid #ccc;font-size:12px}
+.kv{display:flex;height:24px;align-items:center;padding:0 12px}.kv span:first-child{width:160px;color:#555}
+.log{position:absolute;left:0;right:0;top:766px;bottom:0;background:#fff;border-top:1px solid #aaa}
+.log .tabs{height:30px;display:flex;align-items:center;gap:2px;padding-left:6px;background:#f0f0f0;border-bottom:1px solid #ccc}
+.log .tabs span{padding:6px 14px}.log .tabs .on{background:#fff;border:1px solid #ccc;border-bottom:0}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:600;height:24px;padding-left:8px;background:#f7f7f7;border-bottom:1px solid #ddd;border-right:1px solid #e3e3e3}
+td{height:20px;padding-left:8px;border-bottom:1px solid #f0f0f0;white-space:nowrap}
+.err{color:#c00}
+</style></head><body>
+<div class="top"><span class="logo">&#9670; HYPERVISOR</span><span style="color:#666">Virtual Environment 8.3.2</span><span class="s" data-t="search">Search</span>
+<span style="margin-left:auto" class="b" data-t="hdr_docs">&#128214; Documentation</span><span class="b blue" data-t="hdr_createvm">&#128421; Create VM</span><span class="b blue" data-t="hdr_createct">&#128230; Create CT</span><span class="b" data-t="hdr_user">&#128100; root@pam &#9662;</span></div>
+<div class="tree"><div class="vs">Server View &#9662;<span style="margin-left:auto" data-t="tree_gear"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.500" stroke="#555" fill="none"/><path d="M8 1v2.500M8 12.500V15M1 8h2.500M12.500 8H15M3 3l1.800 1.800M11.200 11.200L13 13M3 13l1.800-1.800M11.200 4.800L13 3" stroke="#555" stroke-width="1.500"/></svg></span></div><div id="tree" style="position:absolute;top:31px;left:0;right:0;bottom:0;overflow-y:auto"></div></div>
+<div class="mid">
+ <div class="mh"><span class="t">Virtual Machine 103 (win11-test) on node 'pve01'</span><span style="color:#888;margin-right:10px">No Tags &#9998;</span>
+  <span class="b dis" data-t="tb_start">&#9654; Start</span><span class="b" data-t="tb_shutdown">&#9211; Shutdown &#9662;</span><span class="b" data-t="tb_migrate">&#10148; Migrate</span><span class="b" data-t="tb_console">&gt;_ Console &#9662;</span><span class="b" data-t="tb_more">More &#9662;</span><span class="b" data-t="tb_help">? Help</span></div>
+ <div class="sub" id="sub"></div>
+ <div class="content">
+  <div class="panel"><h4>win11-test (Uptime: 3 days 04:11:52)</h4>
+   <div class="kv"><span>Status</span><span style="color:#2a2">&#9679; running</span></div><div class="kv"><span>HA State</span><span>none</span></div><div class="kv"><span>Node</span><span>pve01</span></div>
+   <div class="kv"><span>CPU usage</span><span>17.42% of 8 CPU(s)</span></div><div class="kv"><span>Memory usage</span><span>71.06% (11.37 GiB of 16.00 GiB)</span></div><div class="kv"><span>Bootdisk size</span><span>128.00 GiB</span></div>
+   <div class="kv"><span>IPs</span><span>10.0.20.103, fe80::be24:11ff:fe3a:7f3e</span></div></div>
+  <div class="panel"><h4>Notes <span style="float:right;margin-right:8px;font-weight:400" data-t="notes_edit">&#9998;</span></h4><div style="padding:10px;line-height:18px;color:#444">Test box for the KVM agent. Snapshot "clean-install" before every run.<br>Owner: platform team. Do not migrate during business hours.</div></div>
+  <div class="panel" style="grid-column:span 2"><h4>CPU usage <span style="float:right;margin-right:8px;font-weight:400" data-t="graph_range">Hour (average) &#9662;</span></h4><svg width="100%" height="150" viewBox="0 0 1400 150" preserveAspectRatio="none" id="g1"></svg></div>
+  <div class="panel" style="grid-column:span 2"><h4>Memory usage</h4><svg width="100%" height="120" viewBox="0 0 1400 120" preserveAspectRatio="none" id="g2"></svg></div>
+ </div>
+</div>
+<div class="log"><div class="tabs"><span class="on" data-t="log_tasks">Tasks</span><span data-t="log_cluster">Cluster log</span></div>
+<table id="lt"><tr><th style="width:170px">Start Time &#8595;</th><th style="width:170px">End Time</th><th style="width:110px">Node</th><th style="width:130px">User name</th><th style="width:520px">Description</th><th>Status</th></tr></table></div>
+<script>
+const I={dc:'<path d="M2 3h12v4H2zM2 9h12v4H2z" stroke="#555" fill="#ddd"/>',node:'<rect x="2" y="2" width="12" height="12" stroke="#555" fill="#eee"/><path d="M4 5h8M4 8h8M4 11h8" stroke="#555"/>',
+vm:'<rect x="1" y="2" width="14" height="10" stroke="#555" fill="#fff"/><path d="M5 14h6" stroke="#555"/>',ct:'<path d="M8 1l6 3.500v7L8 15l-6-3.500v-7z" stroke="#555" fill="#fff"/>',tpl:'<rect x="1" y="2" width="14" height="10" stroke="#555" fill="#ddd" stroke-dasharray="2 1"/>',st:'<ellipse cx="8" cy="4" rx="6" ry="2.500" stroke="#555" fill="#eee"/><path d="M2 4v8c0 1.400 2.700 2.500 6 2.500s6-1.100 6-2.500V4" stroke="#555" fill="#eee"/>',pool:'<path d="M2 6h12v8H2zM5 2h6v4H5z" stroke="#555" fill="#eee"/>'};
+const run='<span style="position:absolute;right:-2px;bottom:-2px;width:8px;height:8px;border-radius:4px;background:#2a2;border:1px solid #fff"></span>',stop='';
+const T=[[0,'dc','Datacenter (homelab)','dc'],[1,'node','pve01','n1',1],[2,'vm','100 (web-01)','100',1],[2,'vm','101 (db-01)','101',1],[2,'vm','102 (build-runner)','102'],[2,'vm','103 (win11-test)','103',1,1],[2,'tpl','104 (ubuntu-2404-tpl)','104'],
+[2,'vm','105 (ci-runner-01)','105',1],[2,'vm','106 (ci-runner-02)','106',1],[2,'vm','120 (k8s-cp-1)','120',1],[2,'vm','121 (k8s-cp-2)','121',1],[2,'vm','122 (k8s-cp-3)','122',1],[2,'vm','140 (gitlab)','140',1],[2,'vm','141 (gitlab-runner)','141'],
+[2,'ct','200 (dns)','200'],[2,'ct','201 (monitoring)','201',1],[2,'ct','202 (grafana)','202',1],[2,'ct','204 (unifi)','204',1],
+[2,'st','local (pve01)','st_local1'],[2,'st','local-lvm (pve01)','st_lvm1'],[2,'st','nas-backup (pve01)','st_nas1'],
+[1,'node','pve02','n2',1],[2,'vm','110 (web-02)','110',1],[2,'vm','111 (db-02)','111'],[2,'vm','113 (win11-test-2)','113',1],[2,'vm','114 (k8s-w-1)','114',1],[2,'vm','115 (k8s-w-2)','115',1],[2,'vm','116 (k8s-w-3)','116',1],[2,'vm','117 (minio-1)','117',1],
+[2,'ct','210 (dns-2)','210',1],[2,'ct','211 (pihole)','211',1],[2,'ct','212 (vaultwarden)','212',1],[2,'st','local (pve02)','st_local2'],[2,'st','local-lvm (pve02)','st_lvm2'],[2,'st','nas-backup (pve02)','st_nas2'],
+[1,'node','pve03','n3',1],[2,'vm','130 (media)','130',1],[2,'vm','131 (nextcloud)','131',1],[2,'vm','132 (home-assistant)','132',1],[2,'vm','134 (win10-legacy)','134'],[2,'vm','143 (k8s-w-4)','143',1],
+[2,'ct','220 (jellyfin)','220',1],[2,'ct','221 (paperless)','221',1],[2,'ct','222 (mqtt)','222'],[2,'ct','223 (zigbee2mqtt)','223',1],[2,'ct','224 (frigate)','224',1],
+[2,'st','local (pve03)','st_local3'],[2,'st','local-lvm (pve03)','st_lvm3'],[2,'st','nas-backup (pve03)','st_nas3'],[2,'st','cephfs','st_ceph'],[1,'pool','Pool: lab','pool'],[1,'pool','Pool: k8s','pool2']];
+document.getElementById('tree').innerHTML=T.map(([d,ic,n,id,on,sel])=>`<div class="n${sel?' sel':''}" style="padding-left:${6+d*18}px" data-t="tree_${id}"><span style="width:10px;font-size:8px;color:#777">${d<2?'&#9660;':''}</span><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16">${I[ic]}</svg>${(ic=='vm'||ic=='ct'||ic=='node')&&on?run:''}</span>${n}</div>`).join('');
+const S=[["Summary","&#9776;"],["Console","&gt;_"],["Hardware","&#128421;"],["Cloud-Init","&#9729;"],["Options","&#9881;"],["Task History","&#9776;"],["Monitor","&#128065;"],["Backup","&#128190;"],["Replication","&#8635;"],["Snapshots","&#9719;"],["Firewall","&#128737;"],["Permissions","&#128273;"]];
+document.getElementById('sub').innerHTML=S.map(([n,i],k)=>`<div class="${k==0?'on':''}" data-t="sub_${n.toLowerCase().replace(/[^a-z]/g,'')}"><span style="width:16px;text-align:center;color:#555">${i}</span>${n}</div>`).join('');
+const pts=(n,f,h)=>Array.from({length:n},(_,i)=>`${i*1400/(n-1)},${h-f(i)}`).join(' ');
+document.getElementById('g1').innerHTML=`<polyline points="${pts(120,i=>20+15*Math.sin(i/5)+((i*37)%11)+(i>80&&i<90?60:0),150)}" fill="none" stroke="#3892d4" stroke-width="2"/>`;
+document.getElementById('g2').innerHTML=`<polyline points="${pts(120,i=>70+((i*13)%7)+(i>95?10:0),120)}" fill="none" stroke="#e57000" stroke-width="2"/>`;
+const L=[["Dec 20 21:38:02","Dec 20 21:38:04","pve01","root@pam","VM 103 - Console","OK"],["Dec 20 21:30:00","Dec 20 21:36:41","pve02","root@pam","Backup Job (vzdump) - VM 110, 111, 113","OK"],
+["Dec 20 21:00:01","Dec 20 21:04:17","pve01","root@pam","Backup Job (vzdump) - VM 100, 101, 103","ERROR: job failed with err -5 - Input/output error"],["Dec 20 20:47:12","Dec 20 20:47:15","pve01","platform@pve","VM 102 - Shutdown","OK"],
+["Dec 20 20:15:40","Dec 20 20:16:02","pve01","platform@pve","VM 103 - Snapshot 'clean-install'","OK"],["Dec 20 14:38:33","Dec 20 14:38:35","pve02","root@pam","CT 210 - Start","OK"],["Dec 20 14:08:09","Dec 20 14:08:10","pve03","root@pam","CT 222 - Stop","OK"],
+["Dec 20 14:03:09","Dec 20 14:03:13","pve02","root@pam","VM 111 - Stop","OK"],["Dec 20 13:08:00","Dec 20 13:09:12","pve01","root@pam","Update package database","OK"],["Dec 20 13:03:41","Dec 20 13:03:44","pve03","root@pam","VM 134 - Shutdown","OK"],["Dec 20 12:40:00","Dec 20 12:41:02","pve02","root@pam","Update package database","OK"]];
+const lt=document.getElementById('lt');L.forEach((r,i)=>lt.insertAdjacentHTML('beforeend',`<tr data-t="task_${i}">${r.map((c,j)=>`<td${j==5&&c!='OK'?' class="err"':''}>${c}</td>`).join('')}</tr>`));
+</script>
+</body></html>

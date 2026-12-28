@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000080;color:#c0c0c0;font:13.33px/16px "DejaVu Sans Mono",Menlo,"Courier New",monospace}
+pre{margin:0;font:inherit;white-space:pre}
+.top{height:16px;background:#c0c0c0;color:#000;padding-left:12px}
+.tabs{height:16px;padding-left:12px;color:#fff}.tabs span{padding:0 10px}.tabs .on{background:#008080;color:#fff}
+.frame{position:absolute;top:40px;left:8px;right:8px;bottom:40px;border:3px double #c0c0c0;display:flex}
+.l{width:1000px;padding:10px 16px;border-right:3px double #c0c0c0;color:#fff}
+.r{flex:1;padding:10px 16px;color:#c0c0c0}
+.y{color:#ff5}.c{color:#5ff}.red{color:#f55}.g{color:#5f5}
+.sel{background:#c0c0c0;color:#000}
+.keys{position:absolute;bottom:20px;left:12px;color:#000;background:#008080;right:12px;height:16px;line-height:16px;padding-left:10px;color:#fff}
+</style></head><body>
+<div class="top">MegaRAID 9361-8i BIOS Configuration Utility 5.19-0603</div>
+<div class="tabs"><span class="on" data-t="rd_tab_vd">VD Mgmt</span><span data-t="rd_tab_pd">PD Mgmt</span><span data-t="rd_tab_ctrl">Ctrl Mgmt</span><span data-t="rd_tab_props">Properties</span></div>
+<div class="frame">
+<pre class="l"><span class="c">Virtual Drive Management</span>
+
+[-] <span data-t="rd_ctrl">MegaRAID 9361-8i (Bus 0x03, Dev 0x00)</span>
+    [-] <span data-t="rd_dg0">Drive Group: 0, RAID 1</span>
+        [-] Virtual Drives
+            <span data-t="rd_vd_0">ID: 0, 446.625 GB, Optimal, "os"</span>
+        [-] Drives
+            <span data-t="rd_pd_00">252:00: Online, 446.625 GB</span>
+            <span data-t="rd_pd_01">252:01: Online, 446.625 GB</span>
+        [+] <span data-t="rd_dg0_free">Available size: 0.000 KB</span>
+        [+] <span data-t="rd_dg0_hs">Hot spare drives</span>
+    [-] <span data-t="rd_dg1">Drive Group: 1, RAID 6</span>
+        [-] Virtual Drives
+            <span class="sel" data-t="rd_vd_1">ID: 1, 72.760 TB, Partially Degraded, "data"</span>
+        [-] Drives
+            <span data-t="rd_pd_02">252:02: Online, 7.276 TB</span>
+            <span data-t="rd_pd_03">252:03: Online, 7.276 TB</span>
+            <span data-t="rd_pd_04">252:04: Online, 7.276 TB</span>
+            <span data-t="rd_pd_05">252:05: Online, 7.276 TB</span>
+            <span data-t="rd_pd_06">252:06: Online, 7.276 TB</span>
+            <span data-t="rd_pd_07">252:07: Online, 7.276 TB</span>
+            <span data-t="rd_pd_08">252:08: Online, 7.276 TB</span>
+            <span data-t="rd_pd_09">252:09: Online, 7.276 TB</span>
+            <span data-t="rd_pd_10">252:10: Online, 7.276 TB</span>
+            <span class="y" data-t="rd_pd_11">252:11: Rebuild (37%), 7.276 TB</span>
+            <span data-t="rd_pd_12">252:12: Online, 7.276 TB</span>
+            <span data-t="rd_pd_13">252:13: Online, 7.276 TB</span>
+            <span class="red" data-t="rd_pd_14">252:14: Failed, 7.276 TB</span>
+        [+] <span data-t="rd_dg1_free">Available size: 0.000 KB</span>
+        [+] <span data-t="rd_dg1_hs">Hot spare drives</span>
+    [-] <span data-t="rd_dg2">Drive Group: 2, RAID 5</span>
+        [-] Virtual Drives
+            <span data-t="rd_vd_2">ID: 2, 21.830 TB, Degraded, "scratch"</span>
+        [-] Drives
+            <span data-t="rd_pd_15">252:15: Online, 7.276 TB</span>
+            <span data-t="rd_pd_16">252:16: Online, 7.276 TB</span>
+            <span data-t="rd_pd_17">252:17: Online, 7.276 TB</span>
+            <span class="red" data-t="rd_pd_18">252:18: Offline, 7.276 TB</span>
+        [+] <span data-t="rd_dg2_hs">Hot spare drives</span>
+    [-] <span data-t="rd_unconf">Unconfigured Drives</span>
+            <span class="g" data-t="rd_pd_19">252:19: Unconfigured Good, 7.276 TB</span>
+            <span class="g" data-t="rd_pd_20">252:20: Unconfigured Good, 14.551 TB</span>
+            <span class="red" data-t="rd_pd_21">252:21: Unconfigured Bad, 7.276 TB</span>
+            <span data-t="rd_pd_22">252:22: JBOD, 1.819 TB</span>
+</pre>
+<pre class="r"><span class="c">Virtual Drive 1:</span>
+State:           <span class="y">Partially Degraded</span>
+RAID Level:      6
+Size:            72.760 TB
+Strip Size:      256 KB
+Write Policy:    Write Back
+Read Policy:     Read Ahead
+Drives:          13
+
+<span class="c">Drive Group 1:</span>
+Virtual Drives:  1
+Drives:          13
+Free Cap.:       0.000 KB
+Free Areas:      0
+
+<span class="c">Rebuild progress:</span>
+Slot 11   [=======.............]  37%
+Est. time left   06:12:44
+</pre>
+</div>
+<div class="keys">F1-Help  F2-Operations  F5-Refresh  Ctrl-N-Next Page  Ctrl-P-Prev Page  F12-Ctlr  ESC-Exit</div>
+</body></html>

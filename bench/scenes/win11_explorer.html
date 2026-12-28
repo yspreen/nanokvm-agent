@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;color:#1b1b1b;background:radial-gradient(ellipse at 70% 40%,#7aa7e8,#24479b 60%,#0d1f4d)}
+svg{display:block}
+.desk{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:18px}
+.desk div{width:76px;color:#fff;text-shadow:0 1px 2px #000;text-align:center;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.win{position:absolute;left:220px;top:70px;width:1380px;height:860px;background:#f9f9f9;border:1px solid #888;border-radius:8px;box-shadow:0 12px 40px #0008;overflow:hidden;display:flex;flex-direction:column}
+.tabs{height:40px;background:#e8ebf0;display:flex;align-items:flex-end;padding-left:8px}
+.tab{background:#f9f9f9;height:32px;width:220px;border-radius:7px 7px 0 0;display:flex;align-items:center;gap:8px;padding:0 10px;box-sizing:border-box}
+.tab .x{margin-left:auto;width:18px;height:18px;display:flex;align-items:center;justify-content:center}
+.ctl{margin-left:auto;display:flex;align-self:flex-start}.ctl span{width:46px;height:32px;display:flex;align-items:center;justify-content:center}
+.addr{height:44px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#f9f9f9}
+.addr .b{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.crumb{flex:1;height:30px;border:1px solid #ddd;border-radius:4px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 10px}
+.srch{width:260px;height:30px;border:1px solid #ddd;border-radius:4px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 10px;color:#777;box-sizing:border-box}
+.cmd{height:46px;display:flex;align-items:center;gap:4px;padding:0 10px;border-bottom:1px solid #e5e5e5;border-top:1px solid #e5e5e5}
+.cmd .i{height:34px;min-width:34px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;padding:0 4px;box-sizing:border-box}
+.cmd .v{width:1px;height:24px;background:#ddd;margin:0 6px}
+.body{flex:1;display:flex;min-height:0}
+.nav{width:230px;border-right:1px solid #e5e5e5;padding:8px 4px;box-sizing:border-box}
+.nav div{height:28px;display:flex;align-items:center;gap:8px;padding-left:12px;border-radius:4px}
+.nav div.sel{background:#dbe7f7}.nav hr{border:0;border-top:1px solid #e5e5e5;margin:6px 8px}
+table{border-collapse:collapse;width:100%}
+th{font-weight:400;color:#555;text-align:left;height:30px;padding-left:10px;border-right:1px solid #e5e5e5}
+td{height:28px;padding-left:10px}td:first-child{display:flex;align-items:center;gap:8px;height:28px}
+tr.sel td{background:#cce4f7}
+.stat{height:26px;display:flex;align-items:center;padding:0 12px;font-size:12px;color:#444;gap:18px}
+.stat .r{margin-left:auto;display:flex;gap:2px}.stat .r span{width:24px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.task{position:absolute;bottom:0;left:0;right:0;height:48px;background:#eef2f8f0;border-top:1px solid #ccd;display:flex;justify-content:center;align-items:center;gap:4px}
+.task>span{width:40px;height:40px;border-radius:5px;display:flex;align-items:center;justify-content:center}
+.tray{position:absolute;right:8px;bottom:0;height:48px;display:flex;align-items:center;gap:2px;font-size:12px}
+.tray>span{height:40px;min-width:28px;display:flex;align-items:center;justify-content:center;border-radius:4px;padding:0 4px}
+</style></head><body>
+<div class="desk">
+ <div data-t="desk_recycle"><svg width="40" height="44" viewBox="0 0 40 44"><path d="M6 8h28l-3 34H9z" fill="#dfe8f5" stroke="#7a8aa5"/><rect x="4" y="4" width="32" height="5" rx="1" fill="#c9d5e8" stroke="#7a8aa5"/><path d="M15 20l5-6 5 6M20 14v14" stroke="#3a7d3a" stroke-width="2" fill="none"/></svg>Recycle Bin</div>
+ <div data-t="desk_thispc"><svg width="44" height="40" viewBox="0 0 44 40"><rect x="3" y="3" width="38" height="26" rx="2" fill="#3b8be0" stroke="#215a9a"/><rect x="16" y="30" width="12" height="4" fill="#888"/><rect x="11" y="34" width="22" height="3" fill="#666"/></svg>This PC</div>
+</div>
+<div class="win">
+ <div class="tabs">
+  <div class="tab"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 3h5l1.500 1.500H15V13H1z" fill="#f4c542"/></svg>Projects<span class="x" data-t="tab_close"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="#333" stroke-width="1.100"/></svg></span></div>
+  <span data-t="tab_new" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0v12M0 6h12" stroke="#333" stroke-width="1.100"/></svg></span>
+  <div class="ctl"><span data-t="win_min"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="#222"/></svg></span><span data-t="win_max"><svg width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" rx="1" stroke="#222" fill="none"/></svg></span><span data-t="win_close"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="#222"/></svg></span></div>
+ </div>
+ <div class="addr">
+  <span class="b" data-t="addr_back"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M14 8H2M7 3L2 8l5 5" stroke="#222" stroke-width="1.200" fill="none"/></svg></span>
+  <span class="b" data-t="addr_fwd"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" stroke="#aaa" stroke-width="1.200" fill="none"/></svg></span>
+  <span class="b" data-t="addr_up"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 14V2M3 7l5-5 5 5" stroke="#222" stroke-width="1.200" fill="none"/></svg></span>
+  <span class="b" data-t="addr_refresh"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M13.500 8A5.500 5.500 0 1 1 11.800 4M12 1v3.300H8.700" stroke="#222" stroke-width="1.200" fill="none"/></svg></span>
+  <div class="crumb"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="2" width="12" height="8" rx="1" fill="#3b8be0"/><rect x="4" y="11" width="6" height="2" fill="#777"/></svg>›&nbsp;This PC&nbsp;›&nbsp;Data (D:)&nbsp;›&nbsp;Clients&nbsp;›&nbsp;Projects</div>
+  <span class="b" data-t="addr_history"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#444" fill="none"/></svg></span>
+  <div class="srch" data-t="search_box"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="8.500" cy="5.500" r="4.500" stroke="#555" fill="none" stroke-width="1.200"/><path d="M5.200 8.800L1 13" stroke="#555" stroke-width="1.200"/></svg>Search Projects</div>
+ </div>
+ <div class="cmd">
+  <span class="i" data-t="cmd_new" style="padding:0 10px"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#2a71c9"/><path d="M8 4v8M4 8h8" stroke="#fff" stroke-width="1.500"/></svg>New<svg width="8" height="8" viewBox="0 0 8 8"><path d="M1 2.500l3 3 3-3" stroke="#444" fill="none"/></svg></span>
+  <span class="v"></span>
+  <span class="i" data-t="cmd_cut"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="4" cy="12.500" r="2.500" stroke="#333" fill="none"/><circle cx="12" cy="12.500" r="2.500" stroke="#333" fill="none"/><path d="M5.500 10.500L12 1M10.500 10.500L4 1" stroke="#333"/></svg></span>
+  <span class="i" data-t="cmd_copy"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="5" y="4.500" width="9" height="11" rx="1.500" stroke="#333" fill="none"/><path d="M3 12V2.500A1.500 1.500 0 0 1 4.500 1H11" stroke="#333" fill="none"/></svg></span>
+  <span class="i" data-t="cmd_paste"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="2.500" width="12" height="13" rx="1.500" stroke="#333" fill="none"/><rect x="5" y="1" width="6" height="3" rx="1" fill="#f9f9f9" stroke="#333"/></svg></span>
+  <span class="i" data-t="cmd_rename"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="4.500" width="14" height="7" rx="1.500" stroke="#333" fill="none"/><path d="M10 2v12M8.500 2h3M8.500 14h3" stroke="#333"/></svg></span>
+  <span class="i" data-t="cmd_share"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 2l4.500 4.500L10 11M14.500 6.500H8a6 6 0 0 0-6 6v1" stroke="#333" fill="none"/></svg></span>
+  <span class="i" data-t="cmd_delete"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3.500h12M6 3.500V2h4v1.500M3.500 3.500l1 11h7l1-11M6.500 6.500v5.500M9.500 6.500v5.500" stroke="#333" fill="none"/></svg></span>
+  <span class="v"></span>
+  <span class="i" data-t="cmd_sort" style="padding:0 8px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2v12M1.500 11.500L4 14l2.500-2.500M12 14V2M9.500 4.500L12 2l2.500 2.500" stroke="#333" fill="none"/></svg>Sort<svg width="8" height="8" viewBox="0 0 8 8"><path d="M1 2.500l3 3 3-3" stroke="#444" fill="none"/></svg></span>
+  <span class="i" data-t="cmd_view" style="padding:0 8px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 3h14M1 8h14M1 13h14" stroke="#333"/></svg>View<svg width="8" height="8" viewBox="0 0 8 8"><path d="M1 2.500l3 3 3-3" stroke="#444" fill="none"/></svg></span>
+  <span class="i" data-t="cmd_filter" style="padding:0 8px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1.500 2h13L9.500 8.500v5l-3 1.500V8.500z" stroke="#333" fill="none"/></svg>Filter<svg width="8" height="8" viewBox="0 0 8 8"><path d="M1 2.500l3 3 3-3" stroke="#444" fill="none"/></svg></span>
+  <span class="i" data-t="cmd_more"><svg width="16" height="16" viewBox="0 0 16 16"><g fill="#333"><circle cx="3" cy="8" r="1.200"/><circle cx="8" cy="8" r="1.200"/><circle cx="13" cy="8" r="1.200"/></g></svg></span>
+  <span class="i" data-t="cmd_details" style="margin-left:auto;padding:0 8px"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" rx="1.500" stroke="#333" fill="none"/><path d="M10 2v12" stroke="#333"/></svg>Details</span>
+ </div>
+ <div class="body">
+  <div class="nav">
+   <div data-t="nav_home"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 7.500L8 2l6 5.500V14H2z" stroke="#555" fill="none"/></svg>Home</div>
+   <div data-t="nav_gallery"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.500" y="3" width="13" height="10" rx="1.500" fill="#6aa9f0"/><path d="M1.500 11l4-4 3 3 2-2 4 4" stroke="#fff" fill="none"/></svg>Gallery</div>
+   <div data-t="nav_onedrive"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 12.500a3 3 0 0 1 0-6 4 4 0 0 1 7.500-.8 3.200 3.200 0 0 1 .5 6.800z" fill="#2a71c9"/></svg>OneDrive - Personal</div>
+   <hr>
+   <div data-t="nav_desktop"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="10" rx="1" fill="#3f8fe0"/></svg>Desktop</div>
+   <div data-t="nav_downloads"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1v10M4 7l4 4 4-4M2 14h12" stroke="#1d8a3d" stroke-width="1.500" fill="none"/></svg>Downloads</div>
+   <div data-t="nav_documents"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#777"/></svg>Documents</div>
+   <div data-t="nav_pictures"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#4aa3df"/><circle cx="11" cy="6" r="1.500" fill="#fff"/></svg>Pictures</div>
+   <div data-t="nav_music"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 12V3l8-2v9" stroke="#e05a2b" stroke-width="1.500" fill="none"/><circle cx="4.500" cy="12.500" r="2" fill="#e05a2b"/><circle cx="12.500" cy="10.500" r="2" fill="#e05a2b"/></svg>Music</div>
+   <div data-t="nav_videos"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="3" width="10" height="10" rx="1" fill="#8a4bd0"/><path d="M11 7l4-2.500v7L11 9z" fill="#8a4bd0"/></svg>Videos</div>
+   <hr>
+   <div data-t="nav_thispc"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="9" rx="1" fill="#3b8be0"/><rect x="5" y="12" width="6" height="2" fill="#777"/></svg>This PC</div>
+   <div data-t="nav_c" style="padding-left:30px"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="5" width="14" height="7" rx="1" fill="#bbb"/><path d="M3 3h4v3H3z" fill="#2a71c9"/><circle cx="12.500" cy="8.500" r="1" fill="#3c3"/></svg>Local Disk (C:)</div>
+   <div class="sel" data-t="nav_d" style="padding-left:30px"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="5" width="14" height="7" rx="1" fill="#bbb"/><circle cx="12.500" cy="8.500" r="1" fill="#3c3"/></svg>Data (D:)</div>
+   <div data-t="nav_e" style="padding-left:30px"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="1" fill="#999"/><rect x="5" y="0" width="6" height="3" fill="#666"/></svg>USB Drive (E:)</div>
+   <div data-t="nav_network"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="5" y="1" width="6" height="5" fill="#3b8be0"/><path d="M8 6v4M2 10h12M2 10v2M14 10v2M8 10v2" stroke="#555"/></svg>Network</div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column">
+   <div style="flex:1;overflow-y:auto;min-height:0"><table id="tbl"><tr><th style="width:420px" data-t="col_name">Name</th><th style="width:220px" data-t="col_date">Date modified</th><th style="width:200px" data-t="col_type">Type</th><th data-t="col_size">Size</th></tr></table></div>
+   <div class="stat"><span>45 items</span><span>1 item selected&nbsp;&nbsp;2.41 MB</span><div class="r"><span data-t="stat_details" style="background:#dde"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M0 2h12M0 6h12M0 10h12" stroke="#333"/></svg></span><span data-t="stat_tiles"><svg width="12" height="12" viewBox="0 0 12 12"><g fill="none" stroke="#333"><rect x=".5" y=".5" width="4.500" height="4.500"/><rect x="7" y=".5" width="4.500" height="4.500"/><rect x=".5" y="7" width="4.500" height="4.500"/><rect x="7" y="7" width="4.500" height="4.500"/></g></svg></span></div></div>
+  </div>
+ </div>
+</div>
+<div class="task">
+ <span data-t="tb_start"><svg width="22" height="22" viewBox="0 0 22 22"><g fill="#1a73d9"><rect width="10" height="10" rx="1"/><rect x="12" width="10" height="10" rx="1"/><rect y="12" width="10" height="10" rx="1"/><rect x="12" y="12" width="10" height="10" rx="1"/></g></svg></span>
+ <span data-t="tb_search"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8.500" cy="8.500" r="6" stroke="#222" stroke-width="1.600" fill="none"/><path d="M13 13l5 5" stroke="#222" stroke-width="1.800"/></svg></span>
+ <span data-t="tb_taskview"><svg width="22" height="20" viewBox="0 0 22 20"><rect x="1" y="3" width="12" height="14" rx="2" fill="#555"/><rect x="9" y="1" width="12" height="14" rx="2" fill="#bbb" stroke="#555"/></svg></span>
+ <span data-t="tb_explorer" style="background:#fff8;border-bottom:3px solid #1a73d9;box-sizing:border-box"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 2h8l2 2.500h12V19H1z" fill="#f4c542"/><path d="M1 7h22v12H1z" fill="#ffd864"/></svg></span>
+ <span data-t="tb_edge"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#1a9be8"/><path d="M5 13c1-6 12-7 12 0-3 2-7 1-8-1" stroke="#7de07d" stroke-width="3" fill="none"/></svg></span>
+ <span data-t="tb_store"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 6h18l-1 14H3z" fill="#444"/><path d="M7 6V4a4 4 0 0 1 8 0v2" stroke="#444" stroke-width="1.500" fill="none"/><g><rect x="7" y="9" width="3.500" height="3.500" fill="#f35325"/><rect x="11.500" y="9" width="3.500" height="3.500" fill="#81bc06"/><rect x="7" y="13.500" width="3.500" height="3.500" fill="#05a6f0"/><rect x="11.500" y="13.500" width="3.500" height="3.500" fill="#ffba08"/></g></svg></span>
+ <span data-t="tb_outlook"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="7" y="3" width="14" height="16" rx="1" fill="#28a8ea"/><rect x="1" y="5" width="11" height="12" rx="1" fill="#0f5fb3"/><text x="6.500" y="14.500" font-size="8" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">O</text></svg></span>
+ <span data-t="tb_terminal"><svg width="22" height="20" viewBox="0 0 22 20"><rect x="1" y="1" width="20" height="18" rx="2" fill="#2d2d2d"/><path d="M5 7l3 3-3 3M10 13h6" stroke="#ddd" stroke-width="1.500" fill="none"/></svg></span>
+</div>
+<div class="tray">
+ <span data-t="tray_chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4" stroke="#222" stroke-width="1.200" fill="none"/></svg></span>
+ <span data-t="tray_net"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M8 13l2-2.400a3 3 0 0 0-4 0zM3.800 8.300a6 6 0 0 1 8.400 0l1.300-1.500a8 8 0 0 0-11 0zM1 5a10.500 10.500 0 0 1 14 0l1.300-1.500a12.500 12.500 0 0 0-16.600 0z" fill="#222"/></svg></span>
+ <span data-t="tray_vol"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M1 5h3l4-4v12L4 9H1z" fill="#222"/><path d="M10.500 4a4 4 0 0 1 0 6M12.500 2a7 7 0 0 1 0 10" stroke="#222" fill="none"/></svg></span>
+ <span data-t="tray_bat"><svg width="20" height="12" viewBox="0 0 20 12"><rect x=".5" y=".5" width="17" height="11" rx="2" stroke="#222" fill="none"/><rect x="2" y="2" width="10" height="8" fill="#222"/><rect x="18" y="4" width="2" height="4" fill="#222"/></svg></span>
+ <span data-t="tray_clock" style="flex-direction:column;align-items:flex-end;line-height:16px;padding:0 6px">9:41 PM<br>12/20/2026</span>
+ <span data-t="tray_notif"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.500a4.500 4.500 0 0 0-4.500 4.500v4L2 12h12l-1.500-2V6A4.500 4.500 0 0 0 8 1.500zM6.500 13.500a1.500 1.500 0 0 0 3 0" stroke="#222" fill="none"/></svg></span>
+</div>
+<script>
+const rows=[["assets", "8/14/2026 10:02 AM", "File folder", ""], ["build", "12/19/2026 6:40 PM", "File folder", ""], ["docs", "11/02/2026 3:15 PM", "File folder", ""], ["drafts", "12/11/2026 4:48 PM", "File folder", ""], ["invoices", "12/01/2026 9:30 AM", "File folder", ""], ["legal", "10/07/2026 2:12 PM", "File folder", ""], ["meeting-recordings", "12/16/2026 6:05 PM", "File folder", ""], ["photos", "09/30/2026 5:40 PM", "File folder", ""], ["scripts", "12/10/2026 11:20 AM", "File folder", ""], ["brief_v1.docx", "10/20/2026 9:41 AM", "Microsoft Word Document", "64 KB"], ["brief_v2.docx", "10/24/2026 3:02 PM", "Microsoft Word Document", "71 KB"], ["budget.xlsx", "11/30/2026 7:15 PM", "Microsoft Excel Worksheet", "318 KB"], ["contract_v3_final.docx", "12/18/2026 4:22 PM", "Microsoft Word Document", "88 KB"], ["contract_v3_final_FINAL.docx", "12/20/2026 8:12 AM", "Microsoft Word Document", "91 KB"], ["deploy.ps1", "12/10/2026 11:47 AM", "Windows PowerShell Script", "4 KB"], ["deploy_old.ps1", "08/02/2026 1:13 PM", "Windows PowerShell Script", "3 KB"], ["estimate_2027.xlsx", "12/03/2026 2:30 PM", "Microsoft Excel Worksheet", "2,471 KB"], ["handover.docx", "12/19/2026 5:52 PM", "Microsoft Word Document", "45 KB"], ["kickoff-notes.txt", "10/21/2026 9:12 AM", "Text Document", "3 KB"], ["logo.svg", "09/30/2026 5:55 PM", "SVG Document", "12 KB"], ["logo@2x.png", "09/30/2026 5:56 PM", "PNG File", "148 KB"], ["logo@3x.png", "09/30/2026 5:56 PM", "PNG File", "301 KB"], ["minutes_2026-11-04.docx", "11/04/2026 4:30 PM", "Microsoft Word Document", "22 KB"], ["minutes_2026-11-18.docx", "11/18/2026 4:41 PM", "Microsoft Word Document", "25 KB"], ["minutes_2026-12-02.docx", "12/02/2026 4:28 PM", "Microsoft Word Document", "24 KB"], ["minutes_2026-12-16.docx", "12/16/2026 4:52 PM", "Microsoft Word Document", "27 KB"], ["nda_signed.pdf", "07/14/2026 10:10 AM", "Microsoft Edge PDF Document", "402 KB"], ["proposal.pdf", "12/12/2026 1:05 PM", "Microsoft Edge PDF Document", "1,204 KB"], ["proposal (old).pdf", "11/28/2026 8:44 AM", "Microsoft Edge PDF Document", "1,190 KB"], ["quote_acme.pdf", "12/05/2026 3:33 PM", "Microsoft Edge PDF Document", "211 KB"], ["quote_globex.pdf", "12/06/2026 10:02 AM", "Microsoft Edge PDF Document", "198 KB"], ["readme.txt", "06/01/2026 8:00 AM", "Text Document", "2 KB"], ["roadmap.pptx", "12/09/2026 6:18 PM", "Microsoft PowerPoint Presentation", "5,880 KB"], ["setup.exe", "12/01/2026 7:18 PM", "Application", "54,302 KB"], ["site-backup.zip", "12/15/2026 11:59 PM", "Compressed (zipped) Folder", "812,044 KB"], ["site-backup-nov.zip", "11/15/2026 11:59 PM", "Compressed (zipped) Folder", "798,310 KB"], ["sow_2027.docx", "12/17/2026 2:44 PM", "Microsoft Word Document", "58 KB"], ["styleguide.pdf", "10/02/2026 12:00 PM", "Microsoft Edge PDF Document", "8,410 KB"], ["timesheet_nov.csv", "12/01/2026 9:00 AM", "Microsoft Excel Comma Separated Values File", "22 KB"], ["timesheet_dec.csv", "12/19/2026 5:30 PM", "Microsoft Excel Comma Separated Values File", "19 KB"], ["travel.xlsx", "11/22/2026 8:08 PM", "Microsoft Excel Worksheet", "41 KB"], ["vendor-list.xlsx", "09/12/2026 1:37 PM", "Microsoft Excel Worksheet", "77 KB"], ["wireframes.fig", "12/16/2026 3:33 PM", "FIG File", "2,410 KB"], ["wireframes_v2.fig", "12/18/2026 9:57 AM", "FIG File", "2,655 KB"], ["zz_handover_notes.docx", "12/19/2026 7:02 PM", "Microsoft Word Document", "19 KB"]];
+const ic=t=>t=="File folder"?'<path d="M1 3h5l1.500 1.500H15V13H1z" fill="#f4c542"/>':'<path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#888"/>';
+const tb=document.getElementById('tbl');
+rows.forEach((r,i)=>tb.insertAdjacentHTML('beforeend',`<tr${i==16?' class="sel"':''} data-t="row_${i}"><td><svg width="16" height="16" viewBox="0 0 16 16">${ic(r[2])}</svg>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:right;padding-right:30px">${r[3]}</td></tr>`));
+</script>
+</body></html>

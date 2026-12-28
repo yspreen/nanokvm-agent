@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#e5e5e5;color:#333;font-family:Inter,-apple-system,"Segoe UI",Helvetica,sans-serif;font-size:11px}
+svg{display:block}
+.top{height:48px;background:#2c2c2c;display:flex;align-items:center;color:#fff}
+.top .t{width:44px;height:48px;display:flex;align-items:center;justify-content:center}
+.top .t.on{background:#0d99ff}
+.top .mid{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;color:#ddd}
+.top .r{margin-left:auto;display:flex;align-items:center;gap:12px;padding-right:12px}
+.av{width:26px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;border:2px solid #2c2c2c}
+.share{background:#0d99ff;color:#fff;border-radius:5px;padding:6px 12px;font-size:12px;font-weight:500}
+.left{position:absolute;left:0;top:48px;bottom:0;width:240px;background:#fff;border-right:1px solid #e6e6e6}
+.ltabs{height:40px;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid #e6e6e6;font-weight:600}
+.ltabs span:nth-child(2){color:#999}
+.sect{height:32px;display:flex;align-items:center;padding:0 16px;font-weight:600;justify-content:space-between}
+.pg{height:26px;display:flex;align-items:center;padding-left:28px}
+.pg.on{font-weight:600}
+.ly{height:20px;font-size:10.5px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ly.sel{background:#daebf7}
+.canvas{position:absolute;left:241px;top:48px;right:241px;bottom:0;overflow:hidden}
+.frame{position:absolute;background:#fff;box-shadow:0 1px 3px #0002}
+.flabel{position:absolute;font-size:11px;color:#888}
+.right{position:absolute;right:0;top:48px;bottom:0;width:240px;background:#fff;border-left:1px solid #e6e6e6}
+.rtabs{height:40px;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid #e6e6e6;font-weight:600}
+.rtabs span:nth-child(2){color:#999}
+.row{display:flex;align-items:center;gap:4px;padding:0 12px;height:32px}
+.ic{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.fld{height:28px;width:96px;display:flex;align-items:center;gap:8px;padding-left:8px;border-radius:3px;box-sizing:border-box}
+.fld i{color:#999;font-style:normal;width:10px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;height:36px;font-weight:600;border-top:1px solid #e6e6e6}
+.sel_box{position:absolute;border:1px solid #0d99ff;pointer-events:none}
+</style></head><body>
+<div class="top">
+ <span class="t" data-t="tb_menu"><svg width="18" height="18" viewBox="0 0 18 18"><g fill="#fff"><circle cx="6" cy="4" r="3"/><circle cx="12" cy="4" r="3"/><circle cx="6" cy="9" r="3"/><circle cx="12" cy="9" r="3" fill="#aaa"/><circle cx="6" cy="14" r="3"/></g></svg></span>
+ <span class="t on" data-t="tb_move"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2l10 5-4.500 1.500L7 13z" fill="#fff"/></svg></span>
+ <span class="t" data-t="tb_frame"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.500 1v14M11.500 1v14M1 4.500h14M1 11.500h14" stroke="#fff"/></svg></span>
+ <span class="t" data-t="tb_rect"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2.500" y="2.500" width="11" height="11" stroke="#fff" fill="none"/></svg></span>
+ <span class="t" data-t="tb_pen"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l5 8-5 6-5-6zM8 1v7" stroke="#fff" fill="none"/><circle cx="8" cy="9" r="1" fill="#fff"/></svg></span>
+ <span class="t" data-t="tb_text"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.500 3h11M8 3v11" stroke="#fff" stroke-width="1.500"/></svg></span>
+ <span class="t" data-t="tb_hand"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 9V4a1 1 0 0 1 2 0v3.500V2.500a1 1 0 0 1 2 0V7.500V3.500a1 1 0 0 1 2 0V8V6a1 1 0 0 1 2 0v4c0 2.500-1.500 5-4.500 5-2 0-3-1-4-3L3 9a1 1 0 0 1 2-1z" stroke="#fff" fill="none"/></svg></span>
+ <span class="t" data-t="tb_comment"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8a6 6 0 1 1 3 5.200L2 14l.8-3A6 6 0 0 1 2 8z" stroke="#fff" fill="none"/></svg></span>
+ <span class="t" data-t="tb_devmode"><svg width="18" height="16" viewBox="0 0 18 16"><path d="M5 4L1 8l4 4M13 4l4 4-4 4" stroke="#fff" fill="none"/></svg></span>
+ <div class="mid">Drafts / <b style="color:#fff">Marketing site v4</b> &#9662;</div>
+ <div class="r"><span style="display:flex"><span class="av" style="background:#f24e1e">AK</span><span class="av" style="background:#a259ff;margin-left:-6px">LM</span><span class="av" style="background:#1abcfe;margin-left:-6px">+3</span></span>
+ <span class="share" data-t="tb_share">Share</span>
+ <span class="t" data-t="tb_present" style="width:28px"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.500l9 5.500-9 5.500z" stroke="#fff" fill="none"/></svg></span>
+ <span data-t="tb_zoom" style="color:#ddd">50% &#9662;</span></div>
+</div>
+<div class="left">
+ <div class="ltabs"><span>Layers</span><span data-t="lt_assets">Assets</span></div>
+ <div class="sect">Pages<span data-t="pg_add" style="font-size:16px;font-weight:400">+</span></div>
+ <div class="pg on" data-t="pg_0">&#10003;&nbsp; Website</div><div class="pg" data-t="pg_1">Components</div><div class="pg" data-t="pg_2">Archive</div>
+ <div style="position:absolute;left:0;right:0;top:186px;bottom:0;overflow-y:auto;border-top:1px solid #e6e6e6;padding-top:4px" id="tree"></div>
+</div>
+<div class="canvas">
+ <div class="flabel" style="left:60px;top:36px">Home — Desktop</div>
+ <div class="frame" style="left:60px;top:54px;width:720px;height:820px">
+  <div style="height:44px;display:flex;align-items:center;padding:0 24px;gap:24px;font-size:10px;border-bottom:1px solid #eee"><b style="font-size:13px">Nimbus</b><span style="margin-left:auto">Product</span><span>Pricing</span><span>Docs</span><span style="background:#111;color:#fff;padding:5px 10px;border-radius:4px">Sign up</span></div>
+  <div style="padding:70px 60px 0;font-size:34px;font-weight:700;line-height:40px;width:420px">Ship dashboards your team will actually read</div>
+  <div style="padding:16px 60px;font-size:12px;color:#666;width:420px">Connect any database and get beautiful, shareable reports in minutes.</div>
+  <div style="margin:10px 60px;display:inline-block;background:#5b5bd6;color:#fff;padding:10px 18px;border-radius:6px;font-size:12px">Start free trial</div>
+  <div style="position:absolute;left:60px;top:400px;width:600px;height:300px;background:linear-gradient(135deg,#eef,#dde);border-radius:8px"></div>
+ </div>
+ <div class="sel_box" style="left:120px;top:309px;width:110px;height:36px"></div>
+ <div class="flabel" style="left:840px;top:36px">Home — Mobile</div>
+ <div class="frame" style="left:840px;top:54px;width:200px;height:420px"><div style="padding:30px 16px;font-size:16px;font-weight:700">Ship dashboards your team will actually read</div><div style="margin:0 16px;background:#5b5bd6;color:#fff;padding:8px;border-radius:5px;font-size:10px;text-align:center">Start free trial</div></div>
+ <div class="flabel" style="left:1100px;top:36px">Pricing</div>
+ <div class="frame" style="left:1100px;top:54px;width:300px;height:520px"><div style="display:flex;gap:8px;padding:60px 12px"><div style="flex:1;height:240px;border:1px solid #ddd;border-radius:6px"></div><div style="flex:1;height:240px;border:2px solid #5b5bd6;border-radius:6px"></div><div style="flex:1;height:240px;border:1px solid #ddd;border-radius:6px"></div></div></div>
+</div>
+<div class="right">
+ <div class="rtabs"><span>Design</span><span data-t="rt_proto">Prototype</span><span style="margin-left:auto;font-weight:400">50%</span></div>
+ <div class="row" style="height:40px">
+  <span class="ic" data-t="al_left"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1.500 1v14" stroke="#333"/><rect x="3.500" y="3" width="10" height="3.500" fill="#333"/><rect x="3.500" y="9.500" width="6" height="3.500" fill="#333"/></svg></span>
+  <span class="ic" data-t="al_hcenter"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1v14" stroke="#333"/><rect x="3" y="3" width="10" height="3.500" fill="#333"/><rect x="5" y="9.500" width="6" height="3.500" fill="#333"/></svg></span>
+  <span class="ic" data-t="al_right"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M14.500 1v14" stroke="#333"/><rect x="2.500" y="3" width="10" height="3.500" fill="#333"/><rect x="6.500" y="9.500" width="6" height="3.500" fill="#333"/></svg></span>
+  <span class="ic" data-t="al_top"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 1.500h14" stroke="#333"/><rect x="3" y="3.500" width="3.500" height="10" fill="#333"/><rect x="9.500" y="3.500" width="3.500" height="6" fill="#333"/></svg></span>
+  <span class="ic" data-t="al_vcenter"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 8h14" stroke="#333"/><rect x="3" y="3" width="3.500" height="10" fill="#333"/><rect x="9.500" y="5" width="3.500" height="6" fill="#333"/></svg></span>
+  <span class="ic" data-t="al_bottom"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 14.500h14" stroke="#333"/><rect x="3" y="2.500" width="3.500" height="10" fill="#333"/><rect x="9.500" y="6.500" width="3.500" height="6" fill="#333"/></svg></span>
+  <span class="ic" data-t="al_dist" style="margin-left:auto"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 3h14M1 13h14" stroke="#333"/><rect x="4" y="6.500" width="8" height="3" fill="#333"/></svg></span>
+ </div>
+ <div class="hd" style="border-top:1px solid #e6e6e6">Frame<span style="font-weight:400">Button / Primary &#9662;</span></div>
+ <div class="row"><span class="fld" data-t="f_x"><i>X</i>60</span><span class="fld" data-t="f_y"><i>Y</i>255</span></div>
+ <div class="row"><span class="fld" data-t="f_w"><i>W</i>110</span><span class="fld" data-t="f_h"><i>H</i>36</span><span class="ic" data-t="f_ratio"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M5.500 8.500l3-3M4.500 6L3 7.500a2 2 0 0 0 3 3L7.500 9M9.500 8L11 6.500a2 2 0 0 0-3-3L6.500 5" stroke="#333" fill="none"/></svg></span></div>
+ <div class="row"><span class="fld" data-t="f_rot"><i>&#8635;</i>0°</span><span class="fld" data-t="f_radius"><i>&#9692;</i>6</span><span class="ic" data-t="f_corners"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 4V1h3M10 1h3v3M13 10v3h-3M4 13H1v-3" stroke="#333" fill="none"/></svg></span></div>
+ <div class="row"><input type="checkbox" checked data-t="f_clip" style="margin:0;width:12px;height:12px">&nbsp;Clip content</div>
+ <div class="hd">Constraints</div>
+ <div class="row" style="height:76px;gap:12px">
+  <div style="position:relative;width:64px;height:64px;background:#f5f5f5;border-radius:3px">
+   <div style="position:absolute;left:20px;top:20px;width:24px;height:24px;border:1px solid #bbb;box-sizing:border-box"></div>
+   <span data-t="con_top" style="position:absolute;left:26px;top:4px;width:12px;height:14px;display:flex;justify-content:center"><i style="width:2px;background:#0d99ff;display:block"></i></span>
+   <span data-t="con_bottom" style="position:absolute;left:26px;top:46px;width:12px;height:14px;display:flex;justify-content:center"><i style="width:1px;background:#bbb;display:block"></i></span>
+   <span data-t="con_left" style="position:absolute;left:4px;top:26px;width:14px;height:12px;display:flex;align-items:center"><i style="height:2px;width:14px;background:#0d99ff;display:block"></i></span>
+   <span data-t="con_right" style="position:absolute;left:46px;top:26px;width:14px;height:12px;display:flex;align-items:center"><i style="height:1px;width:14px;background:#bbb;display:block"></i></span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px"><span class="fld" data-t="con_h" style="width:120px;border:1px solid #e6e6e6">&#8596;&nbsp; Left &#9662;</span><span class="fld" data-t="con_v" style="width:120px;border:1px solid #e6e6e6">&#8597;&nbsp; Top &#9662;</span></div>
+ </div>
+ <div class="hd">Layer<span class="ic" data-t="layer_blend"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="5" cy="7" r="4" stroke="#333" fill="none"/><circle cx="9" cy="7" r="4" stroke="#333" fill="none"/></svg></span></div>
+ <div class="row"><span class="fld" style="width:120px">Pass through</span><span class="fld" data-t="layer_opacity" style="width:70px">100%</span><span class="ic" data-t="layer_eye"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 6c2-3.500 4.500-5 7-5s5 1.500 7 5c-2 3.500-4.500 5-7 5S3 9.500 1 6z" stroke="#333" fill="none"/><circle cx="8" cy="6" r="2" fill="#333"/></svg></span></div>
+ <div class="hd">Fill<span style="display:flex;gap:2px"><span class="ic" data-t="fill_styles"><svg width="14" height="14" viewBox="0 0 14 14"><g fill="#333"><circle cx="3.500" cy="3.500" r="2"/><circle cx="10.500" cy="3.500" r="2"/><circle cx="3.500" cy="10.500" r="2"/><circle cx="10.500" cy="10.500" r="2"/></g></svg></span><span class="ic" data-t="fill_add"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="#333"/></svg></span></span></div>
+ <div class="row"><span style="width:14px;height:14px;background:#5b5bd6;border-radius:2px;display:block" data-t="fill_swatch"></span><span style="width:80px">5B5BD6</span><span style="width:40px">100%</span><span class="ic" data-t="fill_eye"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 6c2-3.500 4.500-5 7-5s5 1.500 7 5c-2 3.500-4.500 5-7 5S3 9.500 1 6z" stroke="#333" fill="none"/><circle cx="8" cy="6" r="2" fill="#333"/></svg></span><span class="ic" data-t="fill_remove"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="#333"/></svg></span></div>
+ <div class="hd">Stroke<span class="ic" data-t="stroke_add"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="#333"/></svg></span></div>
+ <div class="hd">Effects<span class="ic" data-t="effects_add"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="#333"/></svg></span></div>
+ <div class="hd">Export<span class="ic" data-t="export_add"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="#333"/></svg></span></div>
+</div>
+<script>
+const F='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M3.500 0v12M8.500 0v12M0 3.500h12M0 8.500h12" stroke="#888"/></svg>',G='<svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" stroke="#888" fill="none" stroke-dasharray="2 1"/></svg>',
+R='<svg width="12" height="12" viewBox="0 0 12 12"><rect x="1.500" y="2.500" width="9" height="7" stroke="#888" fill="none"/></svg>',T='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2h8M6 2v9" stroke="#888" stroke-width="1.300"/></svg>',
+C='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="#9747ff"/></svg>';
+const L=[[0,F,"Home — Desktop"],[1,G,"Nav"],[2,T,"Logo"],[2,C,"Nav links"],[2,C,"Sign up"],[1,G,"Hero"],[2,T,"Headline"],[2,T,"Subhead"],[2,C,"CTA button",1],[2,R,"Hero image"],[1,G,"Features"],[2,G,"Card 1"],[3,R,"Icon"],[3,T,"Title"],[3,T,"Body"],[2,G,"Card 2"],[3,R,"Icon"],[3,T,"Title"],[3,T,"Body"],[2,G,"Card 3"],[3,R,"Icon"],[3,T,"Title"],[3,T,"Body"],[1,G,"Testimonials"],[2,T,"Quote"],[2,R,"Avatar"],[2,T,"Name"],[1,G,"Footer"],[2,C,"Links"],[2,C,"CTA button"],[2,T,"Legal"],[0,F,"Home — Mobile"],[1,G,"Nav"],[2,T,"Logo"],[2,C,"Menu"],[1,G,"Hero"],[2,T,"Headline"],[2,C,"CTA button"],[2,R,"Hero image"],[1,G,"Footer"],[2,T,"Legal"],[0,F,"Pricing"],[1,G,"Header"],[2,T,"Title"],[2,C,"Toggle"],[1,G,"Plans"],[2,G,"Starter"],[3,T,"Price"],[3,C,"CTA button"],[2,G,"Pro"],[3,T,"Price"],[3,C,"CTA button"],[2,G,"Team"],[3,T,"Price"],[3,C,"CTA button"],[1,G,"FAQ"],[2,T,"Q1"],[2,T,"Q2"],[2,T,"Q3"],[0,F,"Blog"],[1,G,"Post card 1"],[1,G,"Post card 2"]];
+document.getElementById('tree').innerHTML=L.map(([d,ic,n,sel],i)=>`<div class="ly${sel?' sel':''}" style="padding-left:${10+d*16}px" data-t="ly_${i}"><span style="width:8px;color:#999;font-size:8px">${ic!=T&&ic!=R&&ic!=C?'&#9660;':''}</span>${ic}<span${sel?' style="font-weight:600"':''}>${n}</span></div>`).join('');
+</script>
+</body></html>

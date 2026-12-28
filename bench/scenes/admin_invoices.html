@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:Inter,-apple-system,"Segoe UI",Helvetica,sans-serif;font-size:13px;color:#1f2937;background:#f3f4f6;display:flex}
+svg{display:block}
+.nav{width:232px;background:#111827;color:#9ca3af;padding:18px 12px;box-sizing:border-box}
+.nav .logo{color:#fff;font-weight:700;font-size:17px;padding:0 10px 22px}
+.nav div.i{height:36px;display:flex;align-items:center;gap:10px;padding:0 10px;border-radius:6px}
+.nav div.on{background:#1f2937;color:#fff}
+.main{flex:1;display:flex;flex-direction:column}
+.top{height:60px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 24px;gap:16px}
+.top .s{width:380px;height:34px;border:1px solid #d1d5db;border-radius:6px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#9ca3af;box-sizing:border-box}
+.top .r{margin-left:auto;display:flex;gap:18px;align-items:center}
+.pg{padding:20px 28px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#6b7280;margin-bottom:16px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.btn{height:32px;padding:0 12px;border-radius:6px;border:1px solid #d1d5db;background:#fff;display:inline-flex;align-items:center;gap:6px;font-size:13px;box-sizing:border-box}
+.btn.p{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.btn.dis{color:#c4c7cc;border-color:#e5e7eb;background:#f9fafb}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:8px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#6b7280;background:#f9fafb;height:36px;padding:0 12px;font-weight:600;border-bottom:1px solid #e5e7eb}
+td{height:33px;padding:0 12px;border-bottom:1px solid #f0f1f3;font-size:12px}
+.cb{width:14px;height:14px;border:1px solid #9ca3af;border-radius:3px;display:block;box-sizing:border-box;background:#fff}
+.st{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600}
+.Paid{background:#dcfce7;color:#166534}.Overdue{background:#fee2e2;color:#991b1b}.Draft{background:#f3f4f6;color:#4b5563}.Sent{background:#dbeafe;color:#1e40af}
+.act{display:flex;gap:6px;align-items:center}
+.a{font-size:12px;padding:3px 9px;border-radius:5px;border:1px solid #d1d5db;background:#fff}
+.a.d{color:#b91c1c;border-color:#fca5a5}
+.kb{width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.foot{display:flex;align-items:center;padding:10px 14px;color:#6b7280;gap:8px}
+.foot .pgs{margin-left:auto;display:flex;gap:4px}.foot .pgs span{min-width:28px;height:28px;border:1px solid #d1d5db;border-radius:5px;display:flex;align-items:center;justify-content:center;background:#fff;color:#374151}
+.foot .pgs span.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+</style></head><body>
+<div class="nav"><div class="logo">&#9650; Ledgerly</div>
+<div class="i" data-t="nav_dash"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h5v6H2zM9 2h5v3H9zM9 7h5v7H9zM2 10h5v4H2z" fill="currentColor"/></svg>Dashboard</div>
+<div class="i on" data-t="nav_inv"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 1h10v14l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500z" stroke="currentColor" fill="none"/><path d="M5.500 5h5M5.500 8h5" stroke="currentColor"/></svg>Invoices</div>
+<div class="i" data-t="nav_cust"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3" stroke="currentColor" fill="none"/><path d="M2 15c0-4 3-5.500 6-5.500s6 1.500 6 5.500" stroke="currentColor" fill="none"/></svg>Customers</div>
+<div class="i" data-t="nav_prod"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l6 3.500v7L8 15l-6-3.500v-7z" stroke="currentColor" fill="none"/></svg>Products</div>
+<div class="i" data-t="nav_rep"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 14V8M6 14V4M10 14V9M14 14V2" stroke="currentColor" stroke-width="2"/></svg>Reports</div>
+<div class="i" data-t="nav_set"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.500" stroke="currentColor" fill="none"/><path d="M8 1v2.500M8 12.500V15M1 8h2.500M12.500 8H15M3 3l1.800 1.800M11.200 11.200L13 13M3 13l1.800-1.800M11.200 4.800L13 3" stroke="currentColor" stroke-width="1.600"/></svg>Settings</div>
+</div>
+<div class="main">
+<div class="top"><div class="s"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.500" stroke="#9ca3af" fill="none"/><path d="M9.500 9.500L13 13" stroke="#9ca3af"/></svg>Search invoices, customers…</div>
+<div class="r"><span data-t="top_help"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.500" stroke="#6b7280" fill="none"/><path d="M6.800 7a2.300 2.300 0 1 1 3.200 2.100c-.7.300-1 .8-1 1.500" stroke="#6b7280" fill="none"/><circle cx="9" cy="13" r=".8" fill="#6b7280"/></svg></span>
+<span data-t="top_bell" style="position:relative"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 2a5 5 0 0 0-5 5v4l-1.500 2h13L14 11V7a5 5 0 0 0-5-5zM7.300 15a1.800 1.800 0 0 0 3.400 0" stroke="#6b7280" fill="none" stroke-width="1.300"/></svg><i style="position:absolute;right:-2px;top:-2px;width:7px;height:7px;border-radius:4px;background:#ef4444"></i></span>
+<span data-t="top_avatar" style="width:30px;height:30px;border-radius:15px;background:#6366f1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px">JM</span></div></div>
+<div class="pg">
+<h1>Invoices</h1><div class="sub">Manage, send and reconcile customer invoices.</div>
+<div class="bar"><span class="btn" data-t="bar_filter"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 2h12L8.500 7.500v4L5.500 13V7.500z" stroke="#374151" fill="none"/></svg>Filter</span><span class="btn" data-t="bar_export">Export CSV</span><span class="btn dis" data-t="bar_bulkdel">Delete selected</span>
+<span class="btn p" data-t="bar_new" style="margin-left:auto">+ New invoice</span></div>
+<div class="card"><div style="height:790px;overflow-y:auto"><table id="t"><tr><th style="width:20px"><span class="cb" data-t="cb_all"></span></th><th data-t="h_inv">Invoice</th><th data-t="h_cust">Customer</th><th data-t="h_issued">Issued</th><th data-t="h_due">Due</th><th data-t="h_amount">Amount</th><th data-t="h_status">Status</th><th style="width:170px">Actions</th></tr></table></div>
+<div class="foot">Showing 41–73 of 233<span style="margin-left:24px">Rows per page</span><span class="btn" data-t="rows_pp" style="height:28px">20 &#9662;</span>
+<div class="pgs"><span data-t="pg_prev">&#8249;</span><span data-t="pg_1">1</span><span data-t="pg_2">2</span><span class="on" data-t="pg_3">3</span><span data-t="pg_4">4</span><span data-t="pg_5">5</span><span style="border:0;background:none">…</span><span data-t="pg_12">12</span><span data-t="pg_next">&#8250;</span></div></div>
+</div></div></div>
+<script>
+const R=[["INV-4466","Acme Robotics","Nov 28","Dec 28","$1,240.00","Paid"],["INV-4467","Northwind Traders","Nov 29","Dec 29","$3,980.50","Overdue"],["INV-4417","Blue Fern Studio","Nov 30","Dec 30","$615.00","Sent"],
+["INV-4469","Contoso Ltd","Dec 1","Dec 31","$12,400.00","Draft"],["INV-4470","Globex Corp","Dec 1","Dec 31","$2,075.25","Paid"],["INV-4471","Initech","Dec 2","Jan 1","$899.99","Sent"],
+["INV-4472","Northwind Traders","Dec 3","Jan 2","$1,120.00","Paid"],["INV-4714","Hooli","Dec 3","Jan 2","$7,300.00","Sent"],["INV-4474","Umbrella Health","Dec 4","Jan 3","$450.00","Overdue"],
+["INV-4475","Stark Logistics","Dec 5","Jan 4","$2,980.00","Draft"],["INV-4741","Wayne Ventures","Dec 6","Jan 5","$18,250.00","Sent"],["INV-4477","Initech","Dec 7","Jan 6","$899.99","Paid"],
+["INV-4478","Soylent Foods","Dec 8","Jan 7","$3,410.75","Sent"],["INV-4479","Acme Robotics","Dec 9","Jan 8","$1,240.00","Draft"],["INV-4480","Vandelay Imports","Dec 10","Jan 9","$5,600.00","Overdue"],
+["INV-4481","Blue Fern Studio","Dec 11","Jan 10","$615.00","Paid"],["INV-4482","Globex Corp","Dec 12","Jan 11","$990.00","Sent"],["INV-4483","Contoso Ltd","Dec 13","Jan 12","$4,400.00","Paid"],["INV-4484","Hooli","Dec 13","Jan 12","$730.00","Sent"],["INV-4485","Initech","Dec 14","Jan 13","$899.99","Draft"],["INV-4486","Northwind Traders","Dec 14","Jan 13","$2,210.00","Sent"],["INV-4487","Wayne Ventures","Dec 15","Jan 14","$1,800.00","Paid"],["INV-4488","Acme Robotics","Dec 15","Jan 14","$1,240.00","Sent"],["INV-4489","Soylent Foods","Dec 16","Jan 15","$660.40","Draft"],["INV-4490","Globex Corp","Dec 16","Jan 15","$3,075.00","Sent"],["INV-4491","Stark Logistics","Dec 17","Jan 16","$940.00","Paid"],["INV-4492","Blue Fern Studio","Dec 17","Jan 16","$615.00","Draft"],["INV-4493","Vandelay Imports","Dec 18","Jan 17","$2,600.00","Sent"],["INV-4494","Umbrella Health","Dec 18","Jan 17","$450.00","Paid"],["INV-4495","Contoso Ltd","Dec 19","Jan 18","$7,700.00","Draft"],["INV-4496","Hooli","Dec 19","Jan 18","$1,050.00","Sent"],["INV-4497","Initech","Dec 20","Jan 19","$899.99","Draft"],["INV-4498","Acme Robotics","Dec 20","Jan 19","$1,240.00","Draft"]];
+const t=document.getElementById('t');
+R.forEach((r,i)=>t.insertAdjacentHTML('beforeend',`<tr><td><span class="cb" data-t="cb_${r[0]}"></span></td><td style="font-weight:600;color:#4338ca">${r[0]}</td><td>${r[1]}</td><td>${r[2]}, 2026</td><td>${r[3]}, 202${r[3].startsWith('Dec')?6:7}</td><td>${r[4]}</td><td><span class="st ${r[5]}">${r[5]}</span></td>
+<td><div class="act"><span class="a" data-t="edit_${r[0]}">Edit</span><span class="a d" data-t="del_${r[0]}">Delete</span><span class="kb" data-t="more_${r[0]}"><svg width="14" height="14" viewBox="0 0 14 14"><g fill="#6b7280"><circle cx="7" cy="2.500" r="1.200"/><circle cx="7" cy="7" r="1.200"/><circle cx="7" cy="11.500" r="1.200"/></g></svg></span></div></td></tr>`));
+</script>
+</body></html>

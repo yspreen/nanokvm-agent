@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:linear-gradient(135deg,#1f4e79,#3a7bd5);font-family:"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+.win{position:absolute;left:260px;top:90px;width:1300px;height:820px;background:#f3f3f3;border-radius:8px;box-shadow:0 10px 40px #0006;display:flex;flex-direction:column}
+.title{height:36px;display:flex;align-items:center;padding-left:14px;font-size:13px;color:#333}
+.title .ctl{margin-left:auto;display:flex}.title .ctl div{width:46px;height:36px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.body{flex:1;display:flex}.side{width:290px;padding:10px}.side div{padding:9px 14px;border-radius:5px;font-size:14px;color:#222;display:flex;gap:12px;align-items:center}
+.side div.sel{background:#e5e5e5}.main{flex:1;padding:20px 40px}.main h1{font-weight:600;font-size:28px;margin:6px 0 22px}
+.card{background:#fff;border-radius:6px;padding:16px 20px;margin-bottom:6px;display:flex;align-items:center;font-size:14px}
+.card .sub{color:#666;font-size:12px}.card .r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.tog{width:40px;height:20px;border-radius:10px;border:1px solid #666;position:relative}.tog:after{content:"";position:absolute;left:4px;top:4px;width:12px;height:12px;border-radius:6px;background:#444}
+.btn{border:1px solid #ccc;border-radius:4px;padding:5px 14px;background:#fbfbfb}
+.task{position:absolute;bottom:0;left:0;right:0;height:48px;background:#202020ee;display:flex;justify-content:center;gap:8px;align-items:center}
+.task div{width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.tray{position:absolute;right:12px;bottom:0;height:48px;color:#fff;font-size:12px;display:flex;align-items:center;gap:14px}
+</style></head><body>
+<div class="win"><div class="title">Settings<div class="ctl"><div data-t="minimize">&#8212;</div><div data-t="maximize">&#9744;</div><div data-t="close">&#10005;</div></div></div>
+<div class="body"><div class="side">
+<div>&#128269; Find a setting</div><div>&#128187; System</div><div class="sel" data-t="nav_bt">&#128246; Bluetooth &amp; devices</div><div data-t="nav_network">&#127760; Network &amp; internet</div>
+<div>&#127912; Personalization</div><div>&#128230; Apps</div><div data-t="nav_accounts">&#128100; Accounts</div><div>&#128337; Time &amp; language</div><div>&#127918; Gaming</div><div>&#9855; Accessibility</div><div data-t="nav_privacy">&#128737; Privacy &amp; security</div><div data-t="nav_update">&#128260; Windows Update</div></div>
+<div class="main"><h1>Bluetooth &amp; devices</h1>
+<div class="card"><div>&#128246;&nbsp;&nbsp;</div><div><div>Bluetooth</div><div class="sub">Discoverable as "DESKTOP-7Q2"</div></div><div class="r">Off <div class="tog" data-t="bt_toggle"></div></div></div>
+<div class="card"><div>&#128424;&nbsp;&nbsp;</div><div><div>Printers &amp; scanners</div><div class="sub">Preferences, troubleshoot</div></div><div class="r"><span class="btn" data-t="add_printer">Add device</span> &#8250;</div></div>
+<div class="card"><div>&#128433;&nbsp;&nbsp;</div><div><div>Mouse</div><div class="sub">Buttons, mouse pointer speed, scrolling</div></div><div class="r" data-t="mouse_chev">&#8250;</div></div>
+<div class="card"><div>&#9000;&nbsp;&nbsp;</div><div><div>Touchpad</div><div class="sub">Taps, gestures, scrolling, zooming</div></div><div class="r" data-t="touchpad_chev">&#8250;</div></div>
+<div class="card"><div>&#128247;&nbsp;&nbsp;</div><div><div>Cameras</div><div class="sub">Connected cameras, default image settings</div></div><div class="r">&#8250;</div></div>
+</div></div></div>
+<div class="task"><div data-t="start" style="color:#4cc2ff">&#8862;</div><div data-t="search">&#128269;</div><div data-t="explorer">&#128193;</div><div data-t="edge" style="color:#3cf">&#127744;</div><div data-t="terminal" style="font-size:15px;color:#ccc">&gt;_</div></div>
+<div class="tray"><span data-t="wifi">&#128246;</span><span data-t="volume">&#128266;</span><span data-t="clock">14:32<br>2026/12/20</span></div>
+</body></html>

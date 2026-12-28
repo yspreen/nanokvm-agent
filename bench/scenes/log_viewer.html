@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#111217;color:#ccccdc;font-family:Inter,-apple-system,Helvetica,sans-serif;font-size:13px}
+svg{display:block}
+.top{height:48px;background:#181b1f;border-bottom:1px solid #2c3235;display:flex;align-items:center;gap:12px;padding:0 16px}
+.top .q{flex:1;height:30px;background:#0b0c0e;border:1px solid #34383e;border-radius:3px;display:flex;align-items:center;padding:0 10px;font-family:Menlo,monospace;font-size:12px;color:#9fa7b3}
+.btn{height:30px;padding:0 12px;border:1px solid #34383e;border-radius:3px;display:flex;align-items:center;gap:6px;background:#22252b;box-sizing:border-box}
+.btn.p{background:#3d71d9;border-color:#3d71d9;color:#fff}
+.bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #2c3235}
+.chip{height:24px;padding:0 10px;border-radius:12px;display:flex;align-items:center;gap:6px;font-size:12px;border:1px solid #34383e}
+.chip i{width:8px;height:8px;border-radius:4px;display:block}
+.wrap{display:flex;height:987px}
+.fields{width:260px;border-right:1px solid #2c3235;padding:12px;box-sizing:border-box;font-size:12px;color:#9fa7b3}
+.fields div{height:24px;display:flex;align-items:center;justify-content:space-between}
+.logs{flex:1;overflow-y:scroll;font:11px/18px Menlo,Monaco,monospace}
+.l{display:flex;height:18px;white-space:nowrap;border-left:3px solid transparent}
+.l:nth-child(odd){background:#15171c}
+.l .x{width:22px;display:flex;align-items:center;justify-content:center}
+.l .ts{width:190px;color:#8e8e8e}.l .lv{width:56px;font-weight:700}.l .sv{width:150px;color:#6e9fff}.l .m{flex:1;overflow:hidden;text-overflow:ellipsis}
+.l .cp{width:26px;display:flex;align-items:center;justify-content:center;opacity:.6}
+.E{border-left-color:#f2495c}.E .lv{color:#f2495c}.W{border-left-color:#ff9830}.W .lv{color:#ff9830}.I .lv{color:#73bf69}.D .lv{color:#8e8e8e}
+</style></head><body>
+<div class="top"><span style="font-weight:600;color:#fff">Explore</span><span class="btn" data-t="ds_pick">&#9679; loki-prod &#9662;</span>
+<div class="q" data-t="query">{cluster="eu-west-1", app=~"api|worker|billing"} |= ""</div>
+<span class="btn" data-t="time_range"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" stroke="#ccc" fill="none"/><path d="M7 3.500V7l2.500 1.500" stroke="#ccc" fill="none"/></svg>Last 1 hour &#9662;</span>
+<span class="btn" data-t="zoom_out"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.500" stroke="#ccc" fill="none"/><path d="M9.500 9.500L13 13M4 6h4" stroke="#ccc"/></svg></span>
+<span class="btn" data-t="live"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.500l7 4.500-7 4.500z" fill="#ccc"/></svg>Live</span>
+<span class="btn p" data-t="run_query">Run query</span></div>
+<div class="bar"><span style="color:#9fa7b3">Levels:</span>
+<span class="chip" data-t="lv_debug"><i style="background:#8e8e8e"></i>debug</span><span class="chip" data-t="lv_info"><i style="background:#73bf69"></i>info</span><span class="chip" data-t="lv_warn"><i style="background:#ff9830"></i>warn</span><span class="chip" data-t="lv_error"><i style="background:#f2495c"></i>error</span>
+<span style="margin-left:24px;color:#9fa7b3">3,412 lines · showing newest first</span>
+<span style="margin-left:auto" class="btn" data-t="wrap_lines">Wrap lines</span><span class="btn" data-t="dedup">Dedup: none &#9662;</span><span class="btn" data-t="download"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v8M3.500 6L7 9.500 10.500 6M1.500 12.500h11" stroke="#ccc" fill="none"/></svg></span></div>
+<div class="wrap"><div class="fields"><div style="color:#ccc;font-weight:600">Fields</div><div>app<span>3</span></div><div>cluster<span>1</span></div><div>level<span>4</span></div><div>pod<span>17</span></div><div>trace_id<span>912</span></div><div>user_id<span>288</span></div><div>route<span>41</span></div><div>status<span>9</span></div></div>
+<div class="logs" id="logs"></div></div>
+<script>
+const S=["api","worker","billing","api","api","worker"],lv=["I","I","D","I","W","I","I","D","I","I","I","E","I","D"];
+const msg=i=>{const id=(i*7919%65536).toString(16).padStart(4,'0');const r=["GET /v1/orders/"+(10000+i*37%9000)+" 200 "+(12+i*13%180)+"ms req-"+id,"job sync_inventory batch="+(i%40)+" done in "+(i*17%900)+"ms","cache miss key=user:"+(i*31%5000)+":profile","POST /v1/checkout 201 "+(80+i*7%300)+"ms req-"+id,"slow query on orders_by_customer took "+(900+i*11%2000)+"ms","GET /healthz 200 1ms","GET /v1/users/me 200 "+(8+i%40)+"ms req-"+id,"retrying webhook delivery attempt="+(1+i%3),"invoice.created id=in_"+id,"rate limiter tokens="+(i*3%100),"POST /v1/login 200 "+(40+i%90)+"ms req-"+id,"upstream connect error or disconnect/reset before headers (payment-gw) req-"+id,"GET /v1/products?page="+(i%12)+" 200 "+(20+i%60)+"ms req-"+id,"gc pause "+(i%9)+"ms"];return r[i%14]};
+const special={7:["E","billing","stripe webhook signature verification failed for evt_3QhX"],19:["W","api","TLS certificate for api.internal expires in 6 days"],23:["E","api","upstream connect error or disconnect/reset before headers (payment-gw) req-7f3a"],
+24:["E","api","upstream connect error or disconnect/reset before headers (payment-gw) req-7f3e"],31:["I","worker","nightly backup completed: 41.2 GB in 13m07s"],
+212:["E","worker","write /var/lib/worker/spool/batch-2291.tmp: disk quota exceeded"],230:["W","billing","currency rate feed stale for 4h12m (EUR/JPY)"],261:["E","api","panic: runtime error: index out of range [3] with length 3 (handler=/v1/export)"]};
+let h='';for(let i=0;i<320;i++){let [l,s,m]=special[i]||[lv[i%14],S[i%6],msg(i)];const t=new Date(Date.UTC(2026,11,20,21,40,59)-i*1370);
+const ts=t.toISOString().replace('T',' ').replace('Z','');
+h+=`<div class="l ${l}" data-t="ln_${i}"><span class="x" data-t="ex_${i}"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 1.500L7 5 3 8.500" stroke="#888" fill="none"/></svg></span><span class="ts">${ts}</span><span class="lv">${{I:'info',W:'warn',E:'error',D:'debug'}[l]}</span><span class="sv">${s}</span><span class="m">${m}</span><span class="cp" data-t="cp_${i}"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="3.500" y="3.500" width="7" height="7" rx="1" stroke="#aaa" fill="none"/><path d="M1.500 8V1.500H8" stroke="#aaa" fill="none"/></svg></span></div>`}
+document.getElementById('logs').innerHTML=h;
+</script>
+</body></html>

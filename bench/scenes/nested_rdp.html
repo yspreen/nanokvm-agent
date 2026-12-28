@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;color:#1b1b1b;background:radial-gradient(ellipse at 30% 30%,#5d8fd6,#1d3f80 70%)}
+svg{display:block}
+.di{position:absolute;width:76px;color:#fff;text-shadow:0 1px 2px #000;text-align:center;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.task{position:absolute;left:0;right:0;bottom:0;height:48px;background:#eef2f8f0;display:flex;justify-content:center;align-items:center;gap:4px}
+.task>span{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:5px}
+.tray{position:absolute;right:8px;bottom:0;height:48px;display:flex;align-items:center;gap:4px;font-size:12px}
+.tray>span{height:40px;min-width:26px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.np{position:absolute;background:#fff;border:1px solid #888;border-radius:7px;box-shadow:0 8px 30px #0006;overflow:hidden}
+.np .t{height:32px;display:flex;align-items:center;padding-left:10px;gap:8px;background:#f3f3f3}
+.np .t .c{margin-left:auto;display:flex}.np .t .c span{width:44px;height:32px;display:flex;align-items:center;justify-content:center}
+.np .m{height:26px;display:flex;align-items:center;gap:16px;padding-left:12px;border-bottom:1px solid #e3e3e3}
+.np .ed{padding:8px 12px;font:14px/20px Consolas,Menlo,monospace;white-space:pre}
+.rdp{position:absolute;left:150px;top:40px;width:1500px;height:900px;background:#000;border:1px solid #333;box-shadow:0 14px 50px #000a}
+.rdp>.t{height:32px;background:#fff;display:flex;align-items:center;padding-left:10px;gap:8px}
+.rdp>.t .c{margin-left:auto;display:flex}.rdp>.t .c span{width:46px;height:32px;display:flex;align-items:center;justify-content:center}
+.inner{position:absolute;left:0;top:32px;width:1500px;height:868px;background:linear-gradient(160deg,#0f5d4f,#2e9a7f 55%,#a6d6c2);overflow:hidden}
+.cbar{position:absolute;left:470px;top:0;width:560px;height:30px;background:#e3e8f0;border:1px solid #8aa;border-top:0;border-radius:0 0 6px 6px;display:flex;align-items:center;font-size:13px}
+.cbar span{width:34px;height:30px;display:flex;align-items:center;justify-content:center}
+.cbar .n{flex:1;justify-content:center;width:auto;font-weight:600}
+</style></head><body>
+<!-- outer (local) desktop -->
+<div class="di" style="left:14px;top:12px" data-t="out_recycle"><svg width="40" height="44" viewBox="0 0 40 44"><path d="M6 8h28l-3 34H9z" fill="#dfe8f5" stroke="#7a8aa5"/><rect x="4" y="4" width="32" height="5" rx="1" fill="#c9d5e8" stroke="#7a8aa5"/></svg>Recycle Bin</div>
+<div class="di" style="left:14px;top:100px" data-t="out_rdpicon"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="24" rx="2" fill="#3b8be0"/><rect x="10" y="12" width="20" height="12" fill="#bfe0ff"/><path d="M14 34h12" stroke="#ddd" stroke-width="3"/></svg>Remote Desktop</div>
+<div class="np" style="left:1500px;top:330px;width:400px;height:420px">
+ <div class="t"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="13" rx="1" fill="#3b8de0"/></svg>todo.txt - Notepad<div class="c"><span data-t="out_np_min">&#8212;</span><span data-t="out_np_max">&#9744;</span><span data-t="out_np_close">&#10005;</span></div></div>
+ <div class="m"><span data-t="out_np_file">File</span><span data-t="out_np_edit">Edit</span><span data-t="out_np_view">View</span></div>
+ <div class="ed">- renew TLS cert on srv-files-01
+- check backup job (D:\Backups)
+- call Jonas re: VPN</div>
+</div>
+<div class="task">
+ <span data-t="out_start"><svg width="22" height="22" viewBox="0 0 22 22"><g fill="#1a73d9"><rect width="10" height="10" rx="1"/><rect x="12" width="10" height="10" rx="1"/><rect y="12" width="10" height="10" rx="1"/><rect x="12" y="12" width="10" height="10" rx="1"/></g></svg></span>
+ <span data-t="out_search"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8.500" cy="8.500" r="6" stroke="#222" stroke-width="1.600" fill="none"/><path d="M13 13l5 5" stroke="#222" stroke-width="1.800"/></svg></span>
+ <span data-t="out_explorer"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 2h8l2 2.500h12V19H1z" fill="#f4c542"/><path d="M1 7h22v12H1z" fill="#ffd864"/></svg></span>
+ <span data-t="out_tb_rdp" style="background:#fff8;border-bottom:3px solid #1a73d9;box-sizing:border-box"><svg width="22" height="20" viewBox="0 0 22 20"><rect x="1" y="2" width="20" height="13" rx="1" fill="#3b8be0"/><rect x="5" y="5" width="12" height="7" fill="#bfe0ff"/></svg></span>
+ <span data-t="out_tb_np" style="border-bottom:3px solid #999;box-sizing:border-box"><svg width="18" height="20" viewBox="0 0 18 20"><rect x="1" y="1" width="16" height="18" rx="1" fill="#3b8de0"/><path d="M4 6h10M4 10h10M4 14h6" stroke="#fff"/></svg></span>
+</div>
+<div class="tray"><span data-t="out_tray_net"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M8 13l2-2.400a3 3 0 0 0-4 0zM3.800 8.300a6 6 0 0 1 8.400 0l1.300-1.500a8 8 0 0 0-11 0zM1 5a10.500 10.500 0 0 1 14 0l1.300-1.500a12.500 12.500 0 0 0-16.600 0z" fill="#222"/></svg></span><span data-t="out_tray_vol"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M1 5h3l4-4v12L4 9H1z" fill="#222"/><path d="M10.500 4a4 4 0 0 1 0 6" stroke="#222" fill="none"/></svg></span><span data-t="out_clock" style="flex-direction:column;align-items:flex-end;line-height:16px">9:41 PM<br>12/20/2026</span></div>
+
+<!-- remote desktop client window -->
+<div class="rdp">
+ <div class="t"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="10" rx="1" fill="#3b8be0"/></svg>srv-files-01 - Remote Desktop Connection<div class="c"><span data-t="rdpw_min">&#8212;</span><span data-t="rdpw_max">&#9744;</span><span data-t="rdpw_close">&#10005;</span></div></div>
+ <div class="inner">
+  <div class="cbar"><span data-t="cbar_pin"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M9 1l4 4-2.500.8L8 8.300l.8 3.200-.8.800-3-3-3.500 3.500v-.8L5 8.500 2 5.500l.8-.8L6 5.500 8.200 3z" stroke="#234" fill="none"/></svg></span><span data-t="cbar_signal"><svg width="16" height="12" viewBox="0 0 16 12"><g fill="#2a7"><rect x="1" y="8" width="2.500" height="4"/><rect x="5" y="6" width="2.500" height="6"/><rect x="9" y="3" width="2.500" height="9"/><rect x="13" y="0" width="2.500" height="12" fill="#aaa"/></g></svg></span><span class="n">srv-files-01</span><span data-t="cbar_min"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 8h10" stroke="#234"/></svg></span><span data-t="cbar_restore"><svg width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y="2.500" width="7" height="7" stroke="#234" fill="none"/><path d="M2.500 2.500v-2h7v7h-2" stroke="#234" fill="none"/></svg></span><span data-t="cbar_close"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="#234"/></svg></span></div>
+  <div class="di" style="left:12px;top:40px" data-t="in_recycle"><svg width="36" height="40" viewBox="0 0 40 44"><path d="M6 8h28l-3 34H9z" fill="#dfe8f5" stroke="#7a8aa5"/><rect x="4" y="4" width="32" height="5" rx="1" fill="#c9d5e8" stroke="#7a8aa5"/></svg>Recycle Bin</div>
+  <div class="di" style="left:12px;top:122px" data-t="in_shares"><svg width="36" height="32" viewBox="0 0 24 20"><path d="M1 2h8l2 2.500h12V19H1z" fill="#f4c542"/><circle cx="17" cy="14" r="4" fill="#2a71c9"/></svg>Shares</div>
+  <div class="di" style="left:12px;top:196px" data-t="in_servermgr"><svg width="36" height="36" viewBox="0 0 36 36"><rect x="4" y="4" width="28" height="10" rx="1" fill="#555"/><rect x="4" y="18" width="28" height="10" rx="1" fill="#555"/><circle cx="27" cy="9" r="1.500" fill="#3c3"/><circle cx="27" cy="23" r="1.500" fill="#3c3"/></svg>Server Manager</div>
+  <div class="np" style="left:520px;top:150px;width:620px;height:440px">
+   <div class="t"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="13" rx="1" fill="#3b8de0"/></svg>notes.txt - Notepad<div class="c"><span data-t="in_np_min">&#8212;</span><span data-t="in_np_max">&#9744;</span><span data-t="in_np_close">&#10005;</span></div></div>
+   <div class="m"><span data-t="in_np_file">File</span><span data-t="in_np_edit">Edit</span><span data-t="in_np_view">View</span></div>
+   <div class="ed">srv-files-01 maintenance 2026-12-20
+- robocopy D:\Shares\Finance -> \\nas02\finance
+- cert expires 2026-12-26, renew via certlm.msc
+- reboot window: Sun 02:00-03:00</div>
+  </div>
+  <div class="task" style="height:40px">
+   <span data-t="in_start" style="width:34px;height:34px"><svg width="18" height="18" viewBox="0 0 22 22"><g fill="#1a73d9"><rect width="10" height="10" rx="1"/><rect x="12" width="10" height="10" rx="1"/><rect y="12" width="10" height="10" rx="1"/><rect x="12" y="12" width="10" height="10" rx="1"/></g></svg></span>
+   <span data-t="in_search" style="width:34px;height:34px"><svg width="16" height="16" viewBox="0 0 20 20"><circle cx="8.500" cy="8.500" r="6" stroke="#222" stroke-width="1.600" fill="none"/><path d="M13 13l5 5" stroke="#222" stroke-width="1.800"/></svg></span>
+   <span data-t="in_explorer" style="width:34px;height:34px"><svg width="20" height="17" viewBox="0 0 24 20"><path d="M1 2h8l2 2.500h12V19H1z" fill="#f4c542"/><path d="M1 7h22v12H1z" fill="#ffd864"/></svg></span>
+   <span data-t="in_tb_np" style="width:34px;height:34px;border-bottom:3px solid #1a73d9;box-sizing:border-box"><svg width="15" height="17" viewBox="0 0 18 20"><rect x="1" y="1" width="16" height="18" rx="1" fill="#3b8de0"/><path d="M4 6h10M4 10h10M4 14h6" stroke="#fff"/></svg></span>
+   <span data-t="in_terminal" style="width:34px;height:34px"><svg width="18" height="16" viewBox="0 0 22 20"><rect x="1" y="1" width="20" height="18" rx="2" fill="#2d2d2d"/><path d="M5 7l3 3-3 3M10 13h6" stroke="#ddd" stroke-width="1.500" fill="none"/></svg></span>
+  </div>
+  <div class="tray" style="height:40px"><span data-t="in_tray_net"><svg width="14" height="12" viewBox="0 0 16 14"><rect x="1" y="2" width="14" height="9" rx="1" stroke="#222" fill="none"/><path d="M5 13h6" stroke="#222"/></svg></span><span data-t="in_clock" style="flex-direction:column;align-items:flex-end;line-height:14px;font-size:11px">8:41 PM<br>12/20/2026</span></div>
+ </div>
+</div>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;color:#1f1f1f;background:#f8fafd}
+svg{display:block}
+.chrome{height:78px;background:#dfe3eb}
+.tabs{height:38px;display:flex;align-items:flex-end;padding-left:12px;gap:2px}.tabs div{height:32px;width:230px;border-radius:8px 8px 0 0;display:flex;align-items:center;padding:0 12px;box-sizing:border-box;gap:8px}
+.tabs .on{background:#f8fafd}
+.url{height:40px;background:#f8fafd;display:flex;align-items:center;gap:12px;padding:0 14px}.url .u{flex:1;height:30px;background:#e9edf4;border-radius:15px;display:flex;align-items:center;padding:0 14px}
+.top{position:absolute;top:78px;left:0;right:0;height:56px;display:flex;align-items:center;padding-left:24px;gap:16px}
+.top .s{margin-left:150px;width:680px;height:40px;background:#e9edf4;border-radius:20px;display:flex;align-items:center;padding:0 16px;gap:10px;color:#555}
+.nav{position:absolute;left:0;top:134px;width:290px;font-size:14px}
+.nav div{height:40px;display:flex;align-items:center;gap:18px;padding-left:28px;border-radius:0 20px 20px 0;margin-right:16px}
+.nav .on{background:#d3e3fd;color:#041e49;font-weight:600}
+.main{position:absolute;left:300px;top:134px;width:1320px;bottom:0;overflow-y:auto}
+.col{width:860px;margin:0 auto;padding-bottom:60px}
+h2{font-size:16px;font-weight:500;margin:24px 0 10px;color:#1f1f1f}
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 2px #0002}
+.row{min-height:52px;display:flex;align-items:center;padding:6px 20px;border-top:1px solid #e3e3e3;box-sizing:border-box;gap:16px}
+.row:first-child{border-top:0}
+.row .t{font-size:14px}.row .d{font-size:12.5px;color:#5e5e5e;margin-top:2px}
+.row .c{margin-left:auto;display:flex;align-items:center;gap:10px}
+.tog{width:36px;height:14px;border-radius:7px;background:#bdc1c6;position:relative;display:block}.tog:after{content:"";position:absolute;left:-2px;top:-3px;width:20px;height:20px;border-radius:10px;background:#fff;box-shadow:0 1px 3px #0005}
+.tog.on{background:#8ab4f8}.tog.on:after{left:18px;background:#1a73e8}
+.sel{height:32px;border:1px solid #c4c7c5;border-radius:4px;padding:0 10px;display:flex;align-items:center;gap:16px;background:#fff;min-width:150px;justify-content:space-between}
+.bt{height:32px;border:1px solid #c4c7c5;border-radius:16px;padding:0 16px;display:flex;align-items:center;color:#0b57d0;font-weight:500}
+.chev{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#444;font-size:18px}
+.rad{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 20px}
+.rad i{width:14px;height:14px;border-radius:8px;border:2px solid #5e5e5e;display:block;box-sizing:border-box}.rad i.on{border-color:#0b57d0;box-shadow:inset 0 0 0 3px #fff;background:#0b57d0}
+</style></head><body>
+<div class="chrome"><div class="tabs"><div>Inbox (3) – Mail</div><div class="on">&#9881; Settings</div></div><div class="url"><span>&#8592;</span><span style="color:#999">&#8594;</span><span>&#8635;</span><div class="u">&#9881;&nbsp; Browser&nbsp; |&nbsp; browser://settings</div><span>&#9734;</span><span>&#8942;</span></div></div>
+<div class="top"><span style="font-size:22px">&#9776;</span><span style="font-size:20px">Settings</span><div class="s">&#128269; Search settings</div></div>
+<div class="nav" id="nav"></div>
+<div class="main" id="main"><div class="col" id="col"></div></div>
+<script>
+const nav=["You and Browser","Autofill and passwords","Privacy and security","Performance","Appearance","Search engine","Default browser","On startup","Languages","Downloads","Accessibility","System","Reset settings"];
+document.getElementById('nav').innerHTML=nav.map((n,i)=>`<div class="${i==0?'on':''}" data-t="nav_${i}">${['&#128100;','&#128273;','&#128737;','&#9889;','&#127912;','&#128269;','&#127760;','&#9211;','&#127760;','&#11015;','&#9855;','&#128295;','&#8634;'][i]} ${n}</div>`).join('');
+// [section, [[id,title,desc,control]]] control: T/t toggle on/off, S:value select, B:label button, C chevron
+const S=[["You and Browser",[["sync","Sync and services","Sync is on for k.ito@example.com","C"],["profile","Customize your profile","","C"],["import","Import bookmarks and settings","","C"]]],
+["Autofill and passwords",[["pw","Password Manager","","C"],["pay","Payment methods","","C"],["addr","Addresses and more","","C"]]],
+["Privacy and security",[["clear","Delete browsing data","Delete history, cookies, cache, and more","C"],["cookies","Third-party cookies","Third-party cookies are blocked in Incognito mode","C"],["adpriv","Ad privacy","Customize info used by sites to show you ads","C"],["security","Security","Safe Browsing (protection from dangerous sites) and other security settings","C"],["site","Site settings","Controls what information sites can use and show","C"]]],
+["Performance",[["memsaver","Memory Saver","Frees up memory from inactive tabs","T"],["energy","Energy Saver","Limits background activity when battery is low","t"],["preload","Preload pages","Fetches pages you might visit for faster browsing","T"],["tabwarn","Show tab memory usage","","T"]]],
+["Appearance",[["theme","Theme","Classic","B:Reset to default"],["home","Show home button","Disabled","t"],["bookmarks","Show bookmarks bar","","T"],["sidepanel","Side panel","Show on the right","S:Right"],["fontsize","Font size","","S:Medium (Recommended)"],["fonts","Customize fonts","","C"],["zoom","Page zoom","","S:100%"]]],
+["Search engine",[["engine","Search engine used in the address bar","","S:DuckDuckGo"],["manage","Manage search engines and site search","","C"]]],
+["Default browser",[["default","Default browser","Make Browser the default browser","B:Make default"]]],
+["On startup",[["R:newtab","Open the New Tab page","",""],["R:continue","Continue where you left off","",""],["R:pages","Open a specific page or set of pages","",""]]],
+["Languages",[["lang","Preferred languages","English (United States), 日本語","C"],["translate","Use Translate","Offer to translate pages in other languages","T"],["spell","Spell check","Check for spelling errors when you type text on web pages","T"]]],
+["Downloads",[["dlloc","Location","/Users/kito/Downloads","B:Change"],["dlask","Ask where to save each file before downloading","","t"],["dlbubble","Show downloads when they're done","","T"]]],
+["Accessibility",[["caption","Live Caption","Automatically creates captions for English audio and video","t"],["focus","Show a quick highlight on the focused object","","t"],["caret","Navigate pages with a text cursor","To turn caret browsing on or off, use the shortcut F7","t"],["acc_more","Add accessibility features","Open web store","C"]]],
+["System",[["bg","Continue running background apps when Browser is closed","","T"],["gpu","Use graphics acceleration when available","","T"],["proxy","Open your computer's proxy settings","","C"]]],
+["Reset settings",[["reset","Restore settings to their original defaults","","C"]]]];
+let h='';S.forEach(([sec,rows],si)=>{h+=`<h2>${sec}</h2><div class="card">`;rows.forEach(([id,t,d,c])=>{
+ if(id.startsWith('R:')){h+=`<div class="rad" data-t="r_${id.slice(2)}"><i class="${id=='R:continue'?'on':''}"></i>${t}</div>`;return}
+ let ctl=c=='T'||c=='t'?`<span class="tog${c=='T'?' on':''}" data-t="tog_${id}"></span>`:c=='C'?`<span class="chev" data-t="chev_${id}">&#8250;</span>`:c.startsWith('S:')?`<span class="sel" data-t="sel_${id}">${c.slice(2)}<span>&#9662;</span></span>`:`<span class="bt" data-t="btn_${id}">${c.slice(2)}</span>`;
+ h+=`<div class="row"><div><div class="t">${t}</div>${d?`<div class="d">${d}</div>`:''}</div><div class="c">${ctl}</div></div>`});h+='</div>'});
+document.getElementById('col').innerHTML=h;
+</script>
+</body></html>

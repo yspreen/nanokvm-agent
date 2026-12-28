@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:#ececec;color:#1d1d1d;font:11px/16px "Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+.p{position:absolute;overflow:hidden;padding:6px 8px;box-sizing:border-box}.p div{white-space:nowrap}
+.row{display:flex}.row span{overflow:hidden}.c1{width:300px}.c2{width:90px;text-align:right;padding-right:20px}.c3{width:150px}.c4{width:200px}
+</style></head><body>
+<div class="p" style="left:0;top:0;width:1920px;height:28px;background:#f8f8f8"><div>File&nbsp;&nbsp;&nbsp; Edit&nbsp;&nbsp;&nbsp; View&nbsp;&nbsp;&nbsp; Go&nbsp;&nbsp;&nbsp; Tools&nbsp;&nbsp;&nbsp; Window&nbsp;&nbsp;&nbsp; Help</div></div>
+<div class="p" style="left:0;top:30px;width:260px;height:1020px;background:#e3e6ea"></div>
+<div class="p" data-region="medium" style="left:280px;top:40px;width:800px;height:400px;background:#fff"></div>
+<div class="p" data-region="small" style="left:1110px;top:40px;width:300px;height:100px;background:#fff;border:1px solid #bbb"></div>
+<div class="p" style="left:280px;top:460px;width:800px;height:590px;background:#fff"></div>
+<div class="p" style="left:1110px;top:160px;width:790px;height:890px;background:#fafafa"></div>
+<div class="p" style="left:0;top:1052px;width:1920px;height:28px;background:#dde"><div>Ready &nbsp; | &nbsp; 1,284 items, 37 selected (412.6 MB) &nbsp; | &nbsp; Free space: 118.3 GB of 476.9 GB &nbsp; | &nbsp; UTF-8 &nbsp; | &nbsp; Ln 214, Col 37</div></div>
+<script>
+let s=11;const R=()=>(s=s*16807%2147483647)/2147483647,P=a=>a[Math.floor(R()*a.length)];
+const W="report invoice backup setup driver config notes budget draft final archive photo scan export import release build debug test data cache index template".split(" ");
+const X=["pdf","docx","xlsx","png","zip","exe","log","json","txt","msi"],TY={pdf:"PDF Document",docx:"Word Document",xlsx:"Excel Worksheet",png:"PNG Image",zip:"Compressed Folder",exe:"Application",log:"Text Log",json:"JSON File",txt:"Text Document",msi:"Windows Installer"};
+const d=()=>`${2019+(R()*7|0)}-${String(1+(R()*12|0)).padStart(2,0)}-${String(1+(R()*28|0)).padStart(2,0)} ${String(R()*24|0).padStart(2,0)}:${String(R()*60|0).padStart(2,0)}`;
+const file=()=>{const x=P(X);return [P(W)+"_"+P(W)+(R()<.5?"_v"+(1+(R()*9|0)):"")+"."+x,(R()*9e4|0).toLocaleString()+" KB",d(),TY[x]]};
+const add=(p,html)=>{const e=document.createElement('div');e.innerHTML=html;p.appendChild(e)};
+const [side,med,small,low,right]=[...document.querySelectorAll('.p')].slice(1,6);
+["Quick access","Desktop","Downloads","Documents","Pictures","This PC","Local Disk (C:)","Data (D:)","Network","Recycle Bin"].forEach(t=>add(side,t));
+for(let i=0;i<60;i++)add(side,"&nbsp;&nbsp;&nbsp;"+P(W)+" "+P(W)+" "+(R()*300|0));
+for(const p of [med,low]){add(p,'<div class="row"><span class="c1">Name</span><span class="c2">Size</span><span class="c3">Date modified</span><span class="c4">Type</span></div>');for(let i=0;i<40;i++){const f=file();add(p,`<div class="row"><span class="c1">${f[0]}</span><span class="c2">${f[1]}</span><span class="c3">${f[2]}</span><span class="c4">${f[3]}</span></div>`)}}
+["Location: C:\\Users\\admin\\Documents\\Reports","Size: 412 MB (432,013,312 bytes)","Created: Tuesday, March 4, 2025, 9:41 AM","Attributes: Read-only, Archive, Hidden"].forEach(t=>add(small,t));
+for(let i=0;i<60;i++)add(right,`${P(["Option","Setting","Policy","Feature"])} ${P(W)} ${P(W)}: ${P(["Enabled","Disabled","Not configured","Automatic","Manual"])} (${P(W)}.${P(X)}, rev ${R()*999|0})`);
+document.querySelectorAll('.p').forEach(p=>{const b=p.getBoundingClientRect().bottom-6;[...p.children].reverse().forEach(c=>{if(c.getBoundingClientRect().bottom>b)c.remove()})});
+</script></body></html>

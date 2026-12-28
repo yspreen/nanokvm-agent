@@ -1,0 +1,9 @@
+[
+ {"scene":"seed_settings.html","target":"bt_toggle","instruction":"the Bluetooth on/off toggle switch","kind":"icon"},
+ {"scene":"seed_settings.html","target":"close","instruction":"the close (X) button of the Settings window","kind":"icon"},
+ {"scene":"seed_settings.html","target":"nav_update","instruction":"Windows Update in the left sidebar","kind":"text"},
+ {"scene":"seed_settings.html","target":"add_printer","instruction":"the 'Add device' button next to Printers & scanners","kind":"text"},
+ {"scene":"seed_settings.html","target":"terminal","instruction":"the terminal icon in the taskbar","kind":"icon"},
+ {"scene":"seed_settings.html","target":"volume","instruction":"the speaker/volume icon in the system tray","kind":"icon"},
+ {"scene":"seed_settings.html","target":"touchpad_chev","instruction":"the arrow to open Touchpad settings","kind":"icon"}
+]

@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:#2d2d2d;font:13px/18px Menlo,"DejaVu Sans Mono",monospace;color:#ccc;overflow:hidden}
+#s{position:absolute;left:100px;top:180px;width:1300px;height:640px;overflow-y:auto;background:#141414;padding:6px 10px;box-sizing:border-box}
+#s div{white-space:pre}.w{color:#e5c07b}.e{color:#e06c75}
+.hdr{position:absolute;left:100px;top:140px;color:#fff;font-size:14px}
+</style></head><body>
+<div class="hdr">Event Viewer — Application log (live)</div>
+<div id="s" data-t="scroll"></div>
+<script>
+let s=29;const R=()=>(s=s*16807%2147483647)/2147483647,P=a=>a[Math.floor(R()*a.length)];
+const svc="auth api-gateway billing scheduler mailer indexer thumbnailer webhook".split(" ");
+const msg=["request id=%h completed in %d ms","user %d logged in from 172.16.%d.%d","job %h queued (priority %d)","retrying upstream call (attempt %d/5)","cache miss for key session:%h","wrote %d rows to table events_%d","slow query detected: %d ms","TLS handshake failed: unknown CA (peer 10.2.%d.%d)"];
+const f=m=>m.replace(/%d/g,()=>R()*9999|0).replace(/%h/g,()=>(R()*1e9|0).toString(16));
+const el=document.getElementById('s');let h="",t=36000;
+for(let i=0;i<360;i++){t+=1+(R()*20|0);const ts=`2024-12-20 ${String(t/3600|0).padStart(2,0)}:${String((t/60|0)%60).padStart(2,0)}:${String(t%60).padStart(2,0)}`;
+ if(R()<.04){for(let k=0;k<4;k++)h+=`<div>${ts} INFO  [scheduler] heartbeat ok</div>`;i+=3;continue}
+ const l=P(["INFO ","INFO ","INFO ","WARN ","ERROR"]);h+=`<div class="${l[0]=='W'?'w':l[0]=='E'?'e':''}"${i==300?' data-t="needle"':''}>${ts} ${l} [${P(svc)}] ${i==300?"FATAL: license server unreachable, entering grace period":f(P(msg))}</div>`}
+el.innerHTML=h;
+</script></body></html>

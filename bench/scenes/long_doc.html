@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;color:#1f2328;background:#fff}
+svg{display:block}
+.hdr{height:56px;border-bottom:1px solid #d0d7de;display:flex;align-items:center;padding:0 24px;gap:22px;background:#f6f8fa}
+.hdr .s{margin-left:auto;width:320px;height:32px;border:1px solid #d0d7de;border-radius:6px;background:#fff;display:flex;align-items:center;padding:0 10px;color:#777;box-sizing:border-box}
+.toc{position:absolute;left:0;top:57px;bottom:0;width:290px;border-right:1px solid #d0d7de;padding:16px 10px;box-sizing:border-box;font-size:14px;overflow:hidden}
+.toc .g{font-size:12px;font-weight:600;color:#656d76;margin:14px 10px 4px;text-transform:uppercase}
+.toc div.i{height:28px;display:flex;align-items:center;padding-left:14px;border-radius:6px}
+.toc div.on{background:#ddf4ff;color:#0969da;font-weight:600}
+.art{position:absolute;left:290px;top:57px;width:1270px;bottom:0;overflow-y:auto}
+.in{padding:28px 60px 80px;line-height:24px}
+h1{font-size:32px;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+.meta{color:#656d76;font-size:13px;margin-bottom:20px;display:flex;gap:14px;align-items:center}
+h2{font-size:24px;border-bottom:1px solid #d0d7de;padding-bottom:6px;margin:36px 0 12px;display:flex;align-items:center;gap:8px}
+h2 .an{width:18px;height:18px;display:flex;align-items:center;justify-content:center;color:#8c959f;font-size:15px}
+pre{background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:14px 16px;font:13px/20px Menlo,Consolas,monospace;position:relative;margin:12px 0}
+pre .cp{position:absolute;right:8px;top:8px;width:28px;height:28px;border:1px solid #d0d7de;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center}
+table{border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #d0d7de;padding:6px 13px;text-align:left}th{background:#f6f8fa}
+.note{border-left:4px solid #0969da;background:#f0f7ff;padding:10px 14px;margin:12px 0}
+.warn{border-left:4px solid #bf8700;background:#fff8c5;padding:10px 14px;margin:12px 0}
+.rail{position:absolute;left:1580px;top:80px;width:320px;font-size:13px}
+.rail .h{font-weight:600;margin-bottom:8px}
+.rail div.i{height:26px;display:flex;align-items:center;color:#656d76;padding-left:10px;border-left:2px solid #d0d7de}
+.rail div.on{color:#0969da;border-left-color:#0969da}
+.fb{display:flex;gap:10px;align-items:center;margin-top:40px;padding-top:20px;border-top:1px solid #d0d7de}
+.b{height:32px;padding:0 14px;border:1px solid #d0d7de;border-radius:6px;display:flex;align-items:center;background:#f6f8fa}
+</style></head><body>
+<div class="hdr"><b style="font-size:17px">&#9638; Ops Handbook</b><span>Runbooks</span><span>Architecture</span><span>On-call</span><span>Postmortems</span><div class="s">&#128269;&nbsp; Search docs  <span style="margin-left:auto;border:1px solid #ccc;border-radius:4px;padding:0 5px;font-size:11px">/</span></div></div>
+<div class="toc" id="toc"></div>
+<div class="art" id="art"><div class="in" id="in"></div></div>
+<div class="rail" id="rail"></div>
+<script>
+const toc=[["g","Getting started"],["Introduction"],["Access & accounts"],["g","Runbooks"],["Office network"],["NanoKVM deployment",1],["Backup & restore"],["Certificate renewal"],["Printer fleet"],["g","Reference"],["Troubleshooting"],["Glossary"],["Contact & escalation"]];
+document.getElementById('toc').innerHTML=toc.map(t=>t[0]=="g"?`<div class="g">${t[1]}</div>`:`<div class="i${t[1]?' on':''}" data-t="toc_${t[0].toLowerCase().replace(/[^a-z]+/g,'_')}">${t[0]}</div>`).join('');
+const P=["The NanoKVM Lite is a small IP-KVM that captures the HDMI output of a target machine and presents itself as a USB keyboard and mouse. Because it works below the operating system, it can be used to reach BIOS setup, boot menus and recovery consoles that remote-desktop tools cannot see.",
+"Every device in the fleet is registered in the inventory with its serial number, the hostname of the machine it controls, the switch port it is patched into and the person responsible for it. Do not move a device between machines without updating the inventory first.",
+"All management traffic stays on the out-of-band VLAN. The KVM itself must never be exposed to the internet; remote access goes through the Tailscale tailnet, and the web UI is only reachable from tagged admin devices.",
+"If a step fails, stop and record the exact error message in the ticket before retrying. Most failures in the field are caused by a loose HDMI cable or a USB port that does not provide enough power, so check both before escalating."];
+const code=(id,t)=>`<pre>${t}<span class="cp" data-t="copy_${id}"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.500" stroke="#57606a" fill="none"/><path d="M3 11V3.500A1.500 1.500 0 0 1 4.500 2H11" stroke="#57606a" fill="none"/></svg></span></pre>`;
+const secs=[["overview","Overview",P[0]+'</p><p>'+P[1]+'</p>'+code("quick","$ curl -fsSL https://kvm.internal/install.sh | sudo bash\n$ kvmctl enroll --site hq --rack R12")],
+["hardware","Hardware checklist",'<ul><li>NanoKVM Lite with the latest firmware (2.5.0 or newer)</li><li>HDMI cable, max 2 m, no adapters if possible</li><li>USB-C data cable to the target machine</li><li>PoE splitter or 5 V / 2 A power supply</li></ul><p>'+P[3]+'</p>'],
+["network","Network setup",'<p>'+P[2]+'</p><table><tr><th>Service</th><th>Port</th><th>Protocol</th><th>Exposed to</th></tr><tr><td>Web UI</td><td>443</td><td>TCP</td><td>Admin tag</td></tr><tr><td>SSH</td><td data-t="port_ssh">22</td><td>TCP</td><td>Admin tag</td></tr><tr><td>MCP API</td><td>443 (/api/mcp)</td><td>TCP</td><td>Agent hosts</td></tr><tr><td>mDNS</td><td>5353</td><td>UDP</td><td>Local VLAN</td></tr><tr><td>Tailscale</td><td>41641</td><td>UDP</td><td>Internet (outbound)</td></tr></table><div class="note">Note: the SSH service is disabled by default. Enable it only for firmware debugging and turn it off again afterwards.</div>'],
+["install","Installing the agent",'<p>'+P[1]+'</p>'+code("install","$ sudo apt install ./kvm-agent_1.8.2_arm64.deb\n$ sudo systemctl enable --now kvm-agent\n$ kvm-agent status")+'<p>'+P[3]+'</p>'],
+["config","Configuration",'<p>The agent reads <code>/etc/kvm-agent/config.toml</code>. Unknown keys are ignored with a warning.</p><table><tr><th>Key</th><th>Default</th><th>Description</th></tr><tr><td>jpeg_quality</td><td>55</td><td>Screenshot quality, clamped to 51-60 by the device</td></tr><tr><td>hid_mode</td><td>absolute</td><td>Mouse mode; use relative only for old BIOSes</td></tr><tr><td>idle_timeout</td><td>900</td><td>Seconds before the session is closed</td></tr><tr><td>log_level</td><td>info</td><td>One of debug, info, warn, error</td></tr><tr><td>tailnet_tag</td><td>tag:kvm</td><td>ACL tag announced by the device</td></tr></table><p>'+P[0]+'</p>'],
+["backups","Backups",'<p>'+P[2]+'</p>'+code("backup","$ kvmctl backup --all --out /srv/backups/kvm-$(date +%F).tar.zst\n$ rclone copy /srv/backups b2:ops-kvm-backups")+'<div class="warn">Warning: backups contain the device API keys. Store them encrypted.</div><p>'+P[1]+'</p>'],
+["restore","Restore from backup",'<p>'+P[3]+'</p>'+code("restore","$ kvmctl restore --file /srv/backups/kvm-2026-12-01.tar.zst --device kvm-r12-04\n$ kvmctl reboot kvm-r12-04")+'<p>'+P[0]+'</p>'],
+["upgrade","Upgrading firmware",'<p>'+P[1]+'</p><ol><li>Open the web UI and go to Settings &rarr; Update.</li><li>Download the release and verify its SHA-256.</li><li>Upload the image; do not power off the device during the update.</li></ol><p>'+P[2]+'</p>'],
+["trouble","Troubleshooting",'<table><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr><tr><td>Black screen</td><td>EDID not accepted</td><td>Re-seat HDMI, force 1080p60</td></tr><tr><td>Mouse lags</td><td>Relative HID mode</td><td>Switch to absolute</td></tr><tr><td>Keyboard dead in BIOS</td><td>Boot keyboard protocol off</td><td>Enable legacy USB in firmware</td></tr><tr><td>Web UI 502</td><td>Service crashed</td><td>systemctl restart nanokvm</td></tr></table><p>'+P[3]+'</p><p>'+P[0]+'</p>'],
+["faq","FAQ",'<p><b>Can I use the KVM over Wi-Fi?</b> Yes, but wired is strongly preferred for latency.</p><p>'+P[2]+'</p><p><b>Who owns the fleet?</b> The infrastructure team; escalate via the on-call rotation.</p><p>'+P[1]+'</p>']];
+let h=`<h1>NanoKVM deployment runbook<span data-t="edit_page" style="width:24px;height:24px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 14l1-4 8-8 3 3-8 8z" stroke="#57606a" fill="none"/><path d="M9.500 3.500l3 3" stroke="#57606a"/></svg></span></h1><div class="meta">Last edited Dec 18, 2026 by M. Okafor · 12 min read<span data-t="meta_history" style="color:#0969da">View history</span><span data-t="meta_print"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="4" y="1.500" width="8" height="4" stroke="#57606a" fill="none"/><rect x="1.500" y="5.500" width="13" height="6" stroke="#57606a" fill="none"/><rect x="4" y="9.500" width="8" height="5" stroke="#57606a" fill="#fff"/></svg></span></div>`;
+secs.forEach(([id,t,b],i)=>{h+=`<h2>${t}<span class="an" data-t="anchor_${id}">#</span></h2><p>${b}</p><p>${P[(i+2)%4]}</p>`});
+h+=`<div class="fb">Was this page helpful?<span class="b" data-t="helpful_yes">&#128077; Yes</span><span class="b" data-t="helpful_no">&#128078; No</span><span style="margin-left:auto" class="b" data-t="edit_bottom">Edit this page</span></div>`;
+document.getElementById('in').innerHTML=h;
+document.getElementById('rail').innerHTML='<div class="h">On this page</div>'+secs.map((s,i)=>`<div class="i${i==0?' on':''}" data-t="rail_${s[0]}">${s[1]}</div>`).join('');
+</script>
+</body></html>

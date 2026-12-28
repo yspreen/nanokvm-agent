@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#535353;color:#ddd;font-family:-apple-system,"Segoe UI",Helvetica,sans-serif;font-size:12px}
+svg{display:block}
+.menu{height:26px;background:#323232;display:flex;align-items:center;gap:16px;padding-left:12px;font-size:12.5px}
+.opts{height:38px;background:#3c3c3c;border-bottom:1px solid #2a2a2a;display:flex;align-items:center;gap:10px;padding:0 10px}
+.opts .f{height:22px;background:#2a2a2a;border:1px solid #1f1f1f;padding:0 6px;display:flex;align-items:center;gap:4px;border-radius:2px}
+.opts .ib{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:2px}
+.tools{position:absolute;left:0;top:65px;width:40px;bottom:0;background:#3c3c3c;border-right:1px solid #2a2a2a;display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.tools span{width:30px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:2px;position:relative}
+.tools span.on{background:#1f1f1f}
+.tools span.tri:after{content:"";position:absolute;right:2px;bottom:2px;border:2px solid transparent;border-right-color:#bbb;border-bottom-color:#bbb}
+.tabs{position:absolute;left:41px;top:65px;right:330px;height:28px;background:#323232;display:flex}
+.tabs div{padding:0 12px;display:flex;align-items:center;gap:10px;border-right:1px solid #222;color:#aaa}
+.tabs div.on{background:#535353;color:#eee}
+.canvas{position:absolute;left:200px;top:140px;width:1240px;height:810px;box-shadow:0 0 0 1px #222}
+.stat{position:absolute;left:41px;right:330px;bottom:0;height:22px;background:#3c3c3c;display:flex;align-items:center;padding:0 10px;gap:20px;color:#aaa;font-size:11px}
+.right{position:absolute;right:0;top:65px;width:329px;bottom:0;background:#3c3c3c;border-left:1px solid #2a2a2a;display:flex;flex-direction:column}
+#layers{flex:1;min-height:0;overflow-y:auto;font-size:11px}
+.ph{height:26px;background:#323232;display:flex;align-items:center;gap:14px;padding:0 10px;font-size:11.5px;color:#999}
+.ph .on{color:#eee;font-weight:600}
+.sw{display:grid;grid-template-columns:repeat(16,16px);gap:2px;padding:8px 10px}
+.sw i{width:16px;height:16px;display:block}
+.lrow{height:34px;flex:none;display:flex;align-items:center;border-bottom:1px solid #2e2e2e;gap:6px;padding-right:8px}
+.lrow.sel{background:#4b4f55}
+.lrow .eye{width:28px;height:34px;display:flex;align-items:center;justify-content:center;border-right:1px solid #2e2e2e}
+.lrow .th{width:26px;height:26px;border:1px solid #222;flex:none}
+.lrow .nm{flex:1}
+.lrow .lk{width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.lbot{flex:none;height:30px;background:#323232;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding-right:10px}
+.lbot span{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.lopt{display:flex;gap:8px;padding:6px 8px;align-items:center;border-bottom:1px solid #2e2e2e}
+.lopt .f{height:20px;background:#2a2a2a;border:1px solid #1f1f1f;padding:0 6px;display:flex;align-items:center}
+</style></head><body>
+<div class="menu"><b>Ps</b><span>File</span><span>Edit</span><span>Image</span><span>Layer</span><span>Type</span><span>Select</span><span>Filter</span><span>3D</span><span>View</span><span>Plugins</span><span>Window</span><span>Help</span></div>
+<div class="opts">
+ <span class="ib" data-t="o_home"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 7.500L8 2l6 5.500V14H2z" stroke="#ddd" fill="none"/></svg></span>
+ <span class="ib" data-t="o_preset"><svg width="22" height="16" viewBox="0 0 22 16"><circle cx="8" cy="8" r="5" fill="#ddd"/><path d="M16 6l3 3 3-3" stroke="#ddd" fill="none"/></svg></span>
+ <span class="f">Size: 45 px</span><span class="f" data-t="o_mode">Mode: Normal &#9662;</span><span class="f">Opacity: 100%</span>
+ <span class="ib" data-t="o_pressure_op"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" stroke="#ddd" fill="none"/><path d="M8 2v12" stroke="#ddd"/><path d="M8 2a6 6 0 0 1 0 12z" fill="#ddd"/></svg></span>
+ <span class="f">Flow: 82%</span>
+ <span class="ib" data-t="o_airbrush"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 14l7-7 2 2-7 7zM11 2l3 3-2 2-3-3z" stroke="#ddd" fill="none"/><g fill="#ddd"><circle cx="13" cy="10" r=".8"/><circle cx="14.500" cy="12" r=".8"/><circle cx="12" cy="12.500" r=".8"/></g></svg></span>
+ <span class="f">Smoothing: 10%</span>
+ <span class="ib" data-t="o_settings"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.500" stroke="#ddd" fill="none"/><path d="M8 1v2.500M8 12.500V15M1 8h2.500M12.500 8H15M3 3l1.800 1.800M11.200 11.200L13 13M3 13l1.800-1.800M11.200 4.800L13 3" stroke="#ddd" stroke-width="1.600"/></svg></span>
+ <span class="ib" data-t="o_pressure_size"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" stroke="#ddd" fill="none"/><circle cx="8" cy="8" r="2.500" fill="#ddd"/></svg></span>
+ <span class="ib" data-t="o_symmetry"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1v14" stroke="#ddd" stroke-dasharray="2 1.500"/><path d="M6 4L2 8l4 4zM10 4l4 4-4 4z" fill="#ddd"/></svg></span>
+ <span style="margin-left:auto" class="ib" data-t="o_search"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6.500" cy="6.500" r="4.500" stroke="#ddd" fill="none"/><path d="M10 10l5 5" stroke="#ddd" stroke-width="1.500"/></svg></span>
+ <span class="ib" data-t="o_share"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 6.500H3v8h10v-8h-2M8 1v9M5 4l3-3 3 3" stroke="#ddd" fill="none"/></svg></span>
+</div>
+<div class="tools" id="tools"></div>
+<div class="tabs"><div class="on">harbor_sunset.psd @ 66.7% (Boats, RGB/8) *<span data-t="doc_close">&#10005;</span></div><div>logo-final.psd @ 100%<span data-t="doc2_close">&#10005;</span></div></div>
+<svg class="canvas" viewBox="0 0 1240 810"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d6b"/><stop offset=".55" stop-color="#f08a4b"/><stop offset="1" stop-color="#f7c873"/></linearGradient></defs>
+<rect width="1240" height="520" fill="url(#sky)"/><circle cx="820" cy="470" r="70" fill="#ffd27a"/><rect y="500" width="1240" height="310" fill="#1e3550"/>
+<path d="M0 520 L180 430 L330 500 L520 410 L700 520z" fill="#24304a"/><g fill="#0d1726"><path d="M200 640h220l-30 40H230z"/><path d="M300 640V520l70 110z" fill="#e8e1d2"/><path d="M640 700h160l-20 30H660z"/><path d="M720 700v-90l50 85z" fill="#e8e1d2"/></g>
+<g stroke="#ffd27a" stroke-width="3" opacity=".6"><path d="M760 560h120M780 590h80M800 620h40"/></g><text x="80" y="120" fill="#fff" font-size="64" font-family="Georgia" opacity=".9">Harbor Nights</text></svg>
+<div class="stat"><span>66.67%</span><span>1920 px x 1255 px (300 ppi)</span><span style="margin-left:auto">Scratch: 2.1G/8.4G</span></div>
+<div class="right">
+ <div class="ph"><span class="on">Color</span><span>Swatches</span><span>Gradients</span><span>Patterns</span></div>
+ <div class="sw" id="sw"></div>
+ <div class="ph"><span>Properties</span><span class="on">Adjustments</span><span>Libraries</span></div>
+ <div style="display:grid;grid-template-columns:repeat(8,30px);gap:6px;padding:10px" id="adj"></div>
+ <div class="ph"><span class="on">Layers</span><span>Channels</span><span>Paths</span></div>
+ <div class="lopt"><span class="f" style="width:60px">&#9906; Kind &#9662;</span><span class="f" style="width:80px">Normal &#9662;</span><span>Opacity: 100%</span></div>
+ <div class="lopt">Lock: <span data-t="lk_pixels">&#9638;</span><span data-t="lk_paint">&#9998;</span><span data-t="lk_move">&#10021;</span><span data-t="lk_artboard">&#9635;</span><span data-t="lk_all">&#128274;</span><span style="margin-left:auto">Fill: 100%</span></div>
+ <div id="layers"></div>
+ <div class="lbot">
+  <span data-t="lb_link"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6.500 9.500l3-3M5 7L3.500 8.500a2.500 2.500 0 0 0 3.500 3.500L8.500 10.500M11 9l1.500-1.500A2.500 2.500 0 0 0 9 4L7.500 5.500" stroke="#ddd" fill="none"/></svg></span>
+  <span data-t="lb_fx"><i style="font-family:Georgia;font-size:13px;color:#ddd">fx</i></span>
+  <span data-t="lb_mask"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.500" y="2.500" width="13" height="11" stroke="#ddd" fill="none"/><circle cx="8" cy="8" r="3.500" fill="#ddd"/></svg></span>
+  <span data-t="lb_adj"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" stroke="#ddd" fill="none"/><path d="M8 2a6 6 0 0 0 0 12z" fill="#ddd"/></svg></span>
+  <span data-t="lb_group"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1.500 3.500h4.500l1.500 1.500h7v8h-13z" stroke="#ddd" fill="none"/></svg></span>
+  <span data-t="lb_new"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2.500" y="2.500" width="11" height="11" stroke="#ddd" fill="none"/><path d="M8 5v6M5 8h6" stroke="#ddd"/></svg></span>
+  <span data-t="lb_trash"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3.500h12M6 3.500V2h4v1.500M3.500 3.500l1 11h7l1-11" stroke="#ddd" fill="none"/></svg></span>
+ </div>
+</div>
+<script>
+const P='stroke="#ddd" fill="none" stroke-width="1.300"';
+const tools=[["move",`<path d="M2 2l6 14 2-6 6-2z" ${P}/><path d="M13 13l4 4" ${P}/>`],["artboard",`<path d="M5 2v16M15 2v16M2 5h16M2 15h16" ${P}/>`,1],
+["marquee",`<rect x="3" y="4" width="14" height="12" ${P} stroke-dasharray="2.500 1.500"/>`],["lasso",`<path d="M10 4c5 0 7 2 7 4.500S14 13 9.500 13 3 11 3 8.500 5 4 10 4zM6 12.500c-1 2 0 4 2 4.500" ${P}/>`],
+["wand",`<path d="M3 17L13 7" stroke="#ddd" stroke-width="2"/><path d="M14 2v3M14 9v2M10 5h2M16.500 5H19M11.500 2.500l1.500 1.500M17 3l-1.500 1.500" ${P}/>`],["crop",`<path d="M5 1v14h14M1 5h14v14" ${P}/>`],
+["eyedrop",`<path d="M3 17l1-4 8-8 3 3-8 8zM12 5l2-2a2 2 0 0 1 3 3l-2 2" ${P}/>`],["heal",`<rect x="2" y="7" width="16" height="6" rx="3" transform="rotate(-45 10 10)" ${P}/><g fill="#ddd"><circle cx="9" cy="9" r=".8"/><circle cx="11" cy="11" r=".8"/><circle cx="11" cy="9" r=".8"/><circle cx="9" cy="11" r=".8"/></g>`],
+["brush",`<path d="M17 2L8 11l1.500 1.500L18 3.500zM8 11c-3 0-4 2-4 4s-1 2-2 2c4 1 8 0 7.500-4.500" ${P}/>`],["stamp",`<path d="M7 9h6l-1-4a2 2 0 1 0-4 0zM4 12h12v3H4zM6 17h8" ${P}/>`],
+["history",`<path d="M15 3l2 2-8 8-3 1 1-3zM4 17c3-2 5 0 8-1" ${P}/><path d="M3 4a3 3 0 1 1 0 .1" ${P}/>`],["eraser",`<path d="M8 17l-5-5 9-9 6 6-7 8zM3 17h14M6 9l6 6" ${P}/>`],
+["gradient",`<rect x="3" y="3" width="14" height="14" ${P}/><rect x="3" y="3" width="7" height="14" fill="#ddd"/>`],["blur",`<path d="M10 2c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z" ${P}/>`],
+["dodge",`<circle cx="7" cy="7" r="4.500" ${P}/><path d="M10 10l7 7" stroke="#ddd" stroke-width="2"/>`],["pen",`<path d="M10 2l5 9-5 7-5-7zM10 2v8" ${P}/><circle cx="10" cy="11" r="1.200" fill="#ddd"/>`],
+["text",`<path d="M4 4h12M10 4v13M7 17h6" stroke="#ddd" stroke-width="1.800" fill="none"/>`],["pathsel",`<path d="M4 2l11 8-5 1 3 6-2 1-3-6-4 3z" fill="#ddd"/>`],
+["shape",`<rect x="3" y="5" width="14" height="10" rx="1" fill="#ddd"/>`],["hand",`<path d="M6 11V5a1.200 1.200 0 0 1 2.400 0v4V3.500a1.200 1.200 0 0 1 2.400 0V9V4.500a1.200 1.200 0 0 1 2.400 0V10V7a1.200 1.200 0 0 1 2.400 0v5c0 3-2 6-5.500 6-2.500 0-3.500-1-5-3.500L3.500 11a1.200 1.200 0 0 1 2-1.300z" ${P}/>`],
+["zoom",`<circle cx="8" cy="8" r="5.500" ${P}/><path d="M12 12l5.500 5.500" stroke="#ddd" stroke-width="2"/><path d="M5.500 8h5M8 5.500v5" ${P}/>`],["more",`<g fill="#ddd"><circle cx="4" cy="10" r="1.500"/><circle cx="10" cy="10" r="1.500"/><circle cx="16" cy="10" r="1.500"/></g>`]];
+let h='';tools.forEach(([n,s,notri],i)=>{h+=`<span class="${n=='brush'?'on ':''}${notri||n=='more'||n=='zoom'||n=='hand'?'':'tri'}" data-t="t_${n}"><svg width="20" height="20" viewBox="0 0 20 20">${s}</svg></span>`;if(i==1||i==5||i==14||i==18)h+='<hr style="width:24px;border:0;border-top:1px solid #555;margin:3px 0">'});
+h+=`<div style="position:relative;width:34px;height:40px;margin-top:10px"><span data-t="t_default" style="position:absolute;left:0;top:0;width:12px;height:12px"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="0" y="0" width="7" height="7" fill="#000" stroke="#ddd" stroke-width=".7"/><rect x="4" y="4" width="7" height="7" fill="#fff" stroke="#888" stroke-width=".7"/></svg></span>
+<span data-t="t_swap" style="position:absolute;right:0;top:0;width:12px;height:12px"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 3h6a2 2 0 0 1 2 2v5M0 3l2-2v4zM10 12l-2-2h4z" stroke="#ddd" fill="#ddd" stroke-width=".8"/></svg></span>
+<span data-t="t_fg" style="position:absolute;left:4px;top:10px;width:18px;height:18px;background:#1e3550;border:1px solid #ddd;box-sizing:border-box;z-index:2"></span><span data-t="t_bg" style="position:absolute;left:13px;top:19px;width:18px;height:18px;background:#f7c873;border:1px solid #ddd;box-sizing:border-box"></span></div>
+<span data-t="t_quickmask" style="margin-top:8px"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="1.500" y="2.500" width="15" height="13" stroke="#ddd" fill="none"/><circle cx="9" cy="9" r="4" stroke="#ddd" fill="none" stroke-dasharray="2 1"/></svg></span>
+<span data-t="t_screenmode"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="1.500" y="2.500" width="15" height="13" stroke="#ddd" fill="none"/><rect x="4" y="5" width="10" height="8" fill="#ddd"/></svg></span>`;
+document.getElementById('tools').innerHTML=h;
+const cols=['#000','#333','#666','#999','#ccc','#fff','#e53935','#fb8c00','#fdd835','#43a047','#00acc1','#1e88e5','#5e35b1','#d81b60','#6d4c41','#f7c873','#ffcdd2','#ffe0b2','#fff9c4','#c8e6c9','#b2ebf2','#bbdefb','#d1c4e9','#f8bbd0','#d7ccc8','#2b3d6b','#f08a4b','#1e3550','#24304a','#0d1726','#e8e1d2','#ffd27a'];
+document.getElementById('sw').innerHTML=cols.map((c,i)=>`<i data-t="sw_${i}" style="background:${c}"></i>`).join('');
+const adj=[["brightness",'<circle cx="9" cy="9" r="4" fill="#ddd"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.300 3.300l1.400 1.400M13.300 13.300l1.400 1.400M3.300 14.700l1.400-1.400M13.300 4.700l1.400-1.400" stroke="#ddd"/>'],["levels",'<path d="M1 16l4-9 3 5 3-8 3 6 3-3v9z" fill="#ddd"/>'],["curves",'<rect x="1.500" y="1.500" width="15" height="15" stroke="#ddd" fill="none"/><path d="M2 16C8 14 10 4 16 2" stroke="#ddd" fill="none"/>'],["exposure",'<rect x="1.500" y="1.500" width="15" height="15" stroke="#ddd" fill="none"/><path d="M2 16L16 2" stroke="#ddd"/><path d="M4 5h4M6 3v4M10 13h4" stroke="#ddd"/>'],
+["vibrance",'<path d="M2 3h14L9 16z" stroke="#ddd" fill="none"/><path d="M5 6h8L9 13z" fill="#ddd"/>'],["huesat",'<rect x="1" y="4" width="16" height="10" fill="#ddd"/><path d="M1 14L17 4" stroke="#3c3c3c" stroke-width="2"/>'],["colorbal",'<path d="M9 2v14M3 6h12M3 6l-2 5h4zM15 6l-2 5h4z" stroke="#ddd" fill="none"/>'],["bw",'<rect x="1.500" y="1.500" width="15" height="15" stroke="#ddd" fill="none"/><path d="M1.500 16.500L16.500 1.500V16.500z" fill="#ddd"/>']];
+document.getElementById('adj').innerHTML=adj.map(([n,s])=>`<span data-t="adj_${n}" style="width:30px;height:26px;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18">${s}</svg></span>`).join('');
+const L=[["Title text","T",1,0],["Subtitle","T",1,0],["Watermark","T",1,0],["Boat 1","b",1,0],["Boat 1 shadow","b",1,0],["Boat 2","b",1,0,1],["Boat 2 shadow","b",1,0],["Sail highlights","g",1,0],["Reflections","w",1,0],["Sun glow","g",1,0],["Sun","g",1,0],["Haze","s",1,0],["Mountains front","B",1,0],["Mountains back","B",1,0],["Sky gradient","s",1,0],["Stars","T",1,0],["Water texture","w",0,0],["Water base","w",1,0],["Color Fill 1","s",1,0],["Curves 1","g",1,0],["Levels 1","g",1,0],["Noise","w",1,0],["Background","B",1,1]];
+const thumb={T:'<rect width="34" height="34" fill="#666"/><text x="17" y="24" font-size="18" fill="#fff" text-anchor="middle">T</text>',b:'<rect width="34" height="34" fill="#ccc"/><path d="M6 20h22l-4 6H10z" fill="#0d1726"/>',g:'<rect width="34" height="34" fill="#ccc"/><circle cx="17" cy="17" r="8" fill="#ffd27a"/>',s:'<rect width="34" height="34" fill="url(#sky2)"/>',w:'<rect width="34" height="34" fill="#1e3550"/>',B:'<rect width="34" height="34" fill="#888"/><rect y="20" width="34" height="14" fill="#1e3550"/>'};
+document.getElementById('layers').innerHTML='<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d6b"/><stop offset="1" stop-color="#f7c873"/></linearGradient></defs></svg>'+L.map(([n,k,vis,lock,sel],i)=>`<div class="lrow${sel?' sel':''}"><span class="eye" data-t="eye_${i}">${vis?'<svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 6c2-3.500 4.500-5 7-5s5 1.500 7 5c-2 3.500-4.500 5-7 5S3 9.500 1 6z" stroke="#ddd" fill="none"/><circle cx="8" cy="6" r="2.200" fill="#ddd"/></svg>':''}</span><svg class="th" viewBox="0 0 34 34">${thumb[k]}</svg><span class="nm" data-t="ln_${i}"${k=='B'?' style="font-style:italic"':''}>${n}</span>${i==0?'<span class="lk" data-t="fx_0"><i style="font-family:Georgia;font-size:11px">fx</i></span>':''}${lock?`<span class="lk" data-t="lock_${i}"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6.500" fill="#ddd"/><path d="M2.500 5V3.500a2.500 2.500 0 0 1 5 0V5" stroke="#ddd" fill="none"/></svg></span>`:''}</div>`).join('');
+</script>
+</body></html>

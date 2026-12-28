@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:#0000aa;color:#c0c0c0;font:18px/26px "Courier New",Menlo,monospace;overflow:hidden}
+.p{position:absolute;overflow:hidden;padding:8px 12px;box-sizing:border-box}.p div{white-space:pre}
+.w{color:#fff}.y{color:#ffff55}.k{background:#c0c0c0;color:#0000aa}
+</style></head><body>
+<div class="p k" style="left:0;top:0;width:1920px;height:44px;text-align:center"><div>Aptio Setup Utility - Copyright (C) 2024 American Megatrends, Inc.</div></div>
+<div class="p k" style="left:0;top:46px;width:1920px;height:44px"><div>  Main    Advanced    Chipset    Security    Boot    Save &amp; Exit</div></div>
+<div class="p" data-region="medium" style="left:60px;top:120px;width:800px;height:400px;border:2px solid #c0c0c0"></div>
+<div class="p" data-region="small" style="left:1300px;top:120px;width:300px;height:100px;border:2px solid #c0c0c0"></div>
+<div class="p" style="left:60px;top:540px;width:1180px;height:480px;border:2px solid #c0c0c0"></div>
+<div class="p" style="left:1300px;top:240px;width:560px;height:780px;border:2px solid #c0c0c0"></div>
+<div class="p" style="left:0;top:1030px;width:1920px;height:50px;color:#fff"><div>Version 2.22.1286  Copyright (C) 2024 AMI</div></div>
+<script>
+let s=3;const R=()=>(s=s*16807%2147483647)/2147483647,P=a=>a[Math.floor(R()*a.length)];
+const add=(p,t,c="")=>{const e=document.createElement('div');e.textContent=t;if(c)e.className=c;p.appendChild(e)};
+const [med,small,low,right]=[...document.querySelectorAll('.p')].slice(2,6);
+const kv=[["BIOS Vendor","American Megatrends"],["Core Version","5.27"],["Compliancy","UEFI 2.8; PI 1.7"],["Project Version","1AQQW 0.22 x64"],["Build Date and Time","09/14/2024 11:02:37"],["Access Level","Administrator"],["Processor Type","Intel(R) Core(TM) i7-12700"],["Processor Speed","2100 MHz"],["Total Memory","32768 MB"],["Memory Frequency","3200 MHz"],["System Language","[English]"],["System Date","[Fri 12/20/2024]"],["System Time","[14:32:07]"]];
+kv.forEach(([k,v],i)=>add(med,k.padEnd(28)+v,i==11||i==12?"w":""));
+add(small,"Set the Date. Use Tab",'');add(small,"to switch between Date",'');add(small,"elements.",'');
+const opt=["Intel Virtualization Technology","Hyper-Threading","Secure Boot","Fast Boot","CSM Support","Wake on LAN","SATA Mode Selection","Above 4G Decoding","Re-Size BAR Support","USB Legacy Support","Network Stack","IPv4 PXE Support","IPv6 PXE Support","TPM Device","ErP Ready","Restore AC Power Loss","Boot NumLock State","Quiet Boot","Fan Control Mode","CPU C-States"];
+opt.forEach(o=>add(low,o.padEnd(40)+P(["[Enabled]","[Disabled]","[Auto]","[AHCI]","[Power Off]"]),R()<.15?"w":""));
+["><: Select Screen","^v: Select Item","Enter: Select","+/-: Change Opt.","F1: General Help","F2: Previous Values","F3: Optimized Defaults","F4: Save & Exit","ESC: Exit"].forEach(t=>add(right,t,"y"));
+document.querySelectorAll('.p').forEach(p=>{const b=p.getBoundingClientRect().bottom-8;[...p.children].reverse().forEach(c=>{if(c.getBoundingClientRect().bottom>b)c.remove()})});
+</script></body></html>

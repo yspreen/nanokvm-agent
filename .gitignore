@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.ruff_cache/
+bench/results/*
+!bench/results/postfix/
+*.jpg
+.env
+web-login.json
+video-session

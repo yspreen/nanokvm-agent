@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;color:#aaa;font:13.33px/16px "DejaVu Sans Mono",Menlo,"Courier New",monospace}
+pre{margin:0;font:inherit;white-space:pre}
+.tty{position:absolute;left:0;top:0;padding:0 4px}
+.ok{color:#5f5}.fail{color:#f55}.w{color:#fff}
+.dlg{position:absolute;left:760px;top:330px;width:580px;background:#aaa;color:#000;box-shadow:16px 16px 0 #333;outline:2px solid #000;border:2px solid #000;outline-offset:-6px}
+.dlg .tt{text-align:center;height:14px;color:#000}
+.dlg pre{padding:0 16px}
+.b{color:#000}
+.hi{background:#00a;color:#fff}
+.fld{background:#00a;color:#fff}
+.sec{color:#000}
+.shadow{position:absolute;left:616px;top:264px;width:840px;height:744px;background:#222;pointer-events:none}
+</style></head><body>
+<pre class="tty" id="tty"></pre>
+<div class="dlg">
+<div class="tt"><span style="background:#aaa;padding:0 8px;position:relative;top:-10px">Edit Connection</span></div>
+<pre>
+    Profile name  <span class="fld">Wired connection 1                    </span>
+          Device  <span class="fld">enp3s0 (00:1A:2B:3C:4D:5E)            </span>
+
+ ═ ETHERNET                                            <span data-t="nm_eth_show">&lt;Show&gt;</span>
+
+ ╤ IPv4 CONFIGURATION  <span data-t="nm_ipv4_mode">&lt;Manual&gt;</span>                        <span data-t="nm_ipv4_hide">&lt;Hide&gt;</span>
+ │          Addresses  <span class="fld">192.168.1.50/24____________</span> <span data-t="nm_addr_remove">&lt;Remove&gt;</span>
+ │                     <span data-t="nm_addr_add">&lt;Add...&gt;</span>
+ │            Gateway  <span class="fld">192.168.1.1________________</span>
+ │        DNS servers  <span class="fld">1.1.1.1____________________</span> <span data-t="nm_dns_remove">&lt;Remove&gt;</span>
+ │                     <span data-t="nm_dns_add">&lt;Add...&gt;</span>
+ │     Search domains  <span data-t="nm_search_add">&lt;Add...&gt;</span>
+ │
+ │            Routing  (No custom routes) <span data-t="nm_routing_edit">&lt;Edit...&gt;</span>
+ │ <span data-t="nm_cb_never">[ ] Never use this network for default route</span>
+ │ <span data-t="nm_cb_ignroutes">[ ] Ignore automatically obtained routes</span>
+ │ <span data-t="nm_cb_igndns">[ ] Ignore automatically obtained DNS parameters</span>
+ │
+ │ <span data-t="nm_cb_require4">[X] Require IPv4 addressing for this connection</span>
+ └
+
+ ═ IPv6 CONFIGURATION  <span data-t="nm_ipv6_mode">&lt;Automatic&gt;</span>                     <span data-t="nm_ipv6_show">&lt;Show&gt;</span>
+
+ <span data-t="nm_cb_autoconnect">[X] Automatically connect</span>
+ <span data-t="nm_cb_allusers">[X] Available to all users</span>
+
+                                                <span data-t="nm_cancel">&lt;Cancel&gt;</span> <span class="hi" data-t="nm_ok">&lt;OK&gt;</span>
+</pre>
+<div style="height:14px"></div>
+</div>
+<script>
+const L=[
+"[    2.418211] nvme nvme0: 16/0/0 default/read/poll queues",
+"[    2.431007]  nvme0n1: p1 p2 p3",
+"[    3.002114] EXT4-fs (nvme0n1p2): mounted filesystem 3c1f0e8a-77d2-4f0b-9b51-2d6c0b0d7e41 ro with ordered data mode.",
+"[  <span class=ok>OK</span>  ] Finished <span class=w>systemd-fsck-root.service</span> - File System Check on Root Device.",
+"[  <span class=ok>OK</span>  ] Mounted <span class=w>boot-efi.mount</span> - /boot/efi.",
+"[  <span class=ok>OK</span>  ] Reached target <span class=w>local-fs.target</span> - Local File Systems.",
+"         Starting <span class=w>systemd-networkd.service</span> - Network Configuration...",
+"[  <span class=ok>OK</span>  ] Started <span class=w>systemd-networkd.service</span> - Network Configuration.",
+"         Starting <span class=w>systemd-networkd-wait-online.service</span> - Wait for Network to be Configured...",
+"[  <span class=ok>OK</span>  ] Started <span class=w>NetworkManager.service</span> - Network Manager.",
+"<span data-t=tty_failed2>[<span class=fail>FAILED</span>] Failed to start <span class=w>systemd-networkd-wait-online.service</span> - Wait for Network to be Configured.</span>",
+"See 'systemctl status systemd-networkd-wait-online.service' for details.",
+"[  <span class=ok>OK</span>  ] Started <span class=w>rsyslog.service</span> - System Logging Service.",
+"[  <span class=ok>OK</span>  ] Started <span class=w>snapd.service</span> - Snap Daemon.",
+"[  <span class=ok>OK</span>  ] Started <span class=w>systemd-resolved.service</span> - Network Name Resolution.",
+"[  <span class=ok>OK</span>  ] Reached target <span class=w>network.target</span> - Network.",
+"         Starting <span class=w>NetworkManager-wait-online.service</span> - Network Manager Wait Online...",
+"[  <span class=ok>OK</span>  ] Started <span class=w>ssh.service</span> - OpenBSD Secure Shell server.",
+"[  <span class=ok>OK</span>  ] Started <span class=w>cron.service</span> - Regular background program processing daemon.",
+"<span data-t=tty_failed>[<span class=fail>FAILED</span>] Failed to start <span class=w>NetworkManager-wait-online.service</span> - Network Manager Wait Online.</span>",
+"See 'systemctl status NetworkManager-wait-online.service' for details.",
+"[  <span class=ok>OK</span>  ] Reached target <span class=w>network-online.target</span> - Network is Online.",
+"[  <span class=ok>OK</span>  ] Started <span class=w>docker.service</span> - Docker Application Container Engine.",
+"[  <span class=ok>OK</span>  ] Reached target <span class=w>multi-user.target</span> - Multi-User System.",
+"",
+"<span data-t=tty_banner>Ubuntu 24.04.1 LTS kvm-host tty1</span>",
+"",
+"<span data-t=tty_prompt>kvm-host login:</span> admin",
+"Password:",
+"Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-51-generic x86_64)",
+"",
+" * Documentation:  https://help.ubuntu.com",
+" * Management:     https://landscape.canonical.com",
+"",
+"  System load:  0.08               Processes:             187",
+"  Usage of /:   41.7% of 97.87GB   Users logged in:       0",
+"  Memory usage: 12%                IPv4 address for enp3s0: (none)",
+"  Swap usage:   0%",
+"",
+"<span data-t=tty_updates>12 updates can be applied immediately.</span>",
+"To see these additional updates run: apt list --upgradable",
+"",
+"admin@kvm-host:~$ ip -br a",
+"lo               UNKNOWN        127.0.0.1/8 ::1/128",
+"enp3s0           DOWN",
+"admin@kvm-host:~$ sudo nmtui edit 'Wired connection 1'",
+"[sudo] password for admin:",
+"[ 4127.660512] e1000e 0000:03:00.0 enp3s0: NIC Link is Up 1000 Mbps Full Duplex",
+];
+document.getElementById('tty').innerHTML=L.map((l,i)=>l.includes('data-t')||!l?l:`<span data-t="tty_l${i}">${l}</span>`).join('\n');
+</script>
+</body></html>

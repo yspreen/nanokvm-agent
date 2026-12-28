@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:#fff;color:#222;font:12px/15px Helvetica,Arial,sans-serif;overflow:hidden}
+.p{position:absolute;overflow:hidden;padding:8px;box-sizing:border-box}.p p{margin:0 0 6px}
+h2{font-size:15px;margin:0 0 6px}
+</style></head><body>
+<div class="p" data-region="medium" style="left:40px;top:40px;width:800px;height:400px;background:#fafafa"></div>
+<div class="p" data-region="small" style="left:900px;top:40px;width:300px;height:100px;background:#fff8dc;font-size:11px;line-height:14px"></div>
+<div class="p" style="left:40px;top:480px;width:600px;height:580px"></div>
+<div class="p" style="left:680px;top:480px;width:600px;height:580px"></div>
+<div class="p" style="left:1320px;top:40px;width:560px;height:1020px;font-size:11px;line-height:14px"></div>
+<script>
+let s=7;const R=()=>(s=s*16807%2147483647)/2147483647,P=a=>a[Math.floor(R()*a.length)];
+const W="the system will restart after the update is installed please save your work before continuing network driver service kernel memory display device error warning status configuration server client backup security account password storage volume partition firmware version module process thread queue cache socket port address gateway domain certificate session timeout license printer keyboard monitor resolution battery adapter wireless enabled disabled available download complete failed retry".split(" ");
+const T=()=>P([()=>"v"+(R()*9|0)+"."+(R()*20|0)+"."+(R()*99|0),()=>"0x"+(R()*1e8|0).toString(16),()=>"192.168."+(R()*255|0)+"."+(R()*255|0),()=>"/var/log/"+P(W)+".log",()=>(R()*9999|0)+" MB",()=>"KB"+(5e6+R()*1e5|0)])();
+const sent=()=>{let n=6+R()*12|0,a=[];for(let i=0;i<n;i++)a.push(R()<.15?T():P(W));a[0]=a[0][0].toUpperCase()+a[0].slice(1);return a.join(" ")+P([".",".",".",":",";"])};
+document.querySelectorAll('.p').forEach(p=>{for(let k=0;k<40;k++){const e=document.createElement(R()<.12?'h2':'p');e.textContent=e.tagName=='H2'?sent().slice(0,40):Array.from({length:2+R()*4|0},sent).join(" ");p.appendChild(e)}});
+function fit(){document.querySelectorAll('.p').forEach(p=>{const b=p.getBoundingClientRect().bottom-8;[...p.children].reverse().forEach(c=>{if(c.getBoundingClientRect().bottom>b)c.remove()})})}fit();
+</script></body></html>

@@ -1,0 +1,199 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#1e1e1e;color:#ccc;font-family:-apple-system,"Segoe UI",Helvetica,sans-serif;font-size:13px}
+svg{display:block}
+.title{height:30px;background:#323233;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:12px;position:relative}
+.title .menu{position:absolute;left:10px;display:flex;gap:14px}
+.title .cmdc{width:520px;height:22px;background:#3c3c3c;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#aaa}
+.main{display:flex;height:1028px}
+.act{width:48px;background:#333;display:flex;flex-direction:column;align-items:center}
+.act span{width:48px;height:48px;display:flex;align-items:center;justify-content:center;position:relative}
+.act .on{border-left:2px solid #fff;box-sizing:border-box}
+.badge{position:absolute;right:8px;bottom:8px;background:#0e639c;color:#fff;font-size:9px;border-radius:8px;padding:0 4px;line-height:14px}
+.side{width:300px;background:#252526;font-size:13px}
+.side .h{height:35px;display:flex;align-items:center;padding:0 12px 0 20px;font-size:11px;color:#bbb}
+.sec{height:22px;display:flex;align-items:center;font-size:11px;font-weight:700;padding-left:4px;gap:2px}
+.sec .acts{margin-left:auto;display:flex;gap:2px;padding-right:6px}.sec .acts span{width:20px;height:20px;display:flex;align-items:center;justify-content:center}
+.tr{height:22px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.tr.sel{background:#37373d}
+.ed{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{height:35px;background:#252526;display:flex}
+.tab{height:35px;padding:0 10px 0 12px;display:flex;align-items:center;gap:6px;background:#2d2d2d;color:#999;border-right:1px solid #252526}
+.tab.on{background:#1e1e1e;color:#fff}
+.tab .x{width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.edacts{margin-left:auto;display:flex;align-items:center;gap:4px;padding-right:8px}.edacts span{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.crumbs{height:22px;font-size:12px;color:#aaa;padding-left:16px;display:flex;align-items:center}
+.code{flex:1;font:14px/19px Menlo,Monaco,monospace;white-space:pre;overflow-y:auto;display:flex;min-height:0;align-items:flex-start}
+.ln{width:60px;text-align:right;color:#6e7681;padding-right:18px}
+.k{color:#c586c0}.s{color:#ce9178}.f{color:#dcdcaa}.c{color:#6a9955}.n{color:#b5cea8}.b{color:#4ec9b0}.v{color:#9cdcfe}
+.panel{height:290px;border-top:1px solid #444;display:flex;flex-direction:column}
+.ptabs{height:35px;display:flex;align-items:center;gap:22px;padding-left:20px;font-size:11px;color:#999}
+.ptabs .on{color:#e7e7e7;border-bottom:1px solid #e7e7e7;padding-bottom:4px}
+.pacts{margin-left:auto;display:flex;gap:4px;padding-right:10px}.pacts span{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.term{flex:1;font:13px/18px Menlo,monospace;padding:4px 20px;white-space:pre;color:#ccc}
+.status{position:absolute;bottom:0;left:0;right:0;height:22px;background:#007acc;color:#fff;font-size:12px;display:flex;align-items:center}
+.status span{padding:0 8px;display:flex;align-items:center;gap:4px;height:22px}
+</style></head><body>
+<div class="title"><div class="menu"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span></div><div class="cmdc">&#128269;&nbsp; kvm</div></div>
+<div class="main">
+<div class="act">
+ <span class="on" data-t="act_explorer"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M14 2H6a1 1 0 0 0-1 1v14h2V4h7zm3 3H9a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9zm2 15h-9V7h6v3h3z" fill="#fff"/></svg></span>
+ <span data-t="act_search"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="14" cy="10" r="6" stroke="#858585" stroke-width="1.700" fill="none"/><path d="M10 14l-7 7" stroke="#858585" stroke-width="1.800"/></svg></span>
+ <span data-t="act_scm"><svg width="24" height="24" viewBox="0 0 24 24"><g stroke="#858585" stroke-width="1.600" fill="none"><circle cx="7" cy="5" r="2.200"/><circle cx="7" cy="19" r="2.200"/><circle cx="17" cy="8" r="2.200"/><path d="M7 7.200v9.600M17 10.200c0 4-10 2-10 6.600"/></g></svg><i class="badge">3</i></span>
+ <span data-t="act_debug"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 4l12 8-12 8z" stroke="#858585" stroke-width="1.600" fill="none"/><circle cx="7" cy="17" r="4" fill="#333" stroke="#858585" stroke-width="1.400"/><path d="M5.500 15.500l3 3M8.500 15.500l-3 3" stroke="#858585"/></svg></span>
+ <span data-t="act_ext"><svg width="24" height="24" viewBox="0 0 24 24"><g stroke="#858585" stroke-width="1.600" fill="none"><rect x="3" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><rect x="9" y="15" width="6" height="6"/><rect x="15" y="3" width="6" height="6" transform="rotate(10 18 6)"/></g></svg></span>
+ <span data-t="act_remote"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1" stroke="#858585" stroke-width="1.600" fill="none"/><path d="M8 21h8M12 17v4" stroke="#858585" stroke-width="1.600"/><circle cx="17" cy="16" r="3.500" fill="#333" stroke="#858585"/></svg></span>
+ <span data-t="act_test"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20h16L14 9V3" stroke="#858585" stroke-width="1.600" fill="none"/></svg></span>
+ <span style="margin-top:auto" data-t="act_account"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="#858585" stroke-width="1.600" fill="none"/><path d="M4 21c0-5 3.500-7 8-7s8 2 8 7" stroke="#858585" stroke-width="1.600" fill="none"/></svg></span>
+ <span data-t="act_manage" style="margin-bottom:22px"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="#858585" stroke-width="1.600" fill="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100" stroke="#858585" stroke-width="2.400"/><circle cx="12" cy="12" r="6.500" stroke="#858585" stroke-width="1.600" fill="none"/></svg></span>
+</div>
+<div class="side">
+ <div class="h">EXPLORER<span style="margin-left:auto;letter-spacing:2px">···</span></div>
+ <div class="sec"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="#ccc" fill="none"/></svg>KVM
+  <div class="acts">
+   <span data-t="tree_newfile"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M9.500 1.500H3.500v13h9V5.500zM9.500 1.500v4h3" stroke="#ccc" fill="none"/><path d="M11 9v5M8.500 11.500h5" stroke="#ccc"/></svg></span>
+   <span data-t="tree_newfolder"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1.500 3.500h4.500l1.500 1.500h7v8.500h-13z" stroke="#ccc" fill="none"/><path d="M11 7.500v5M8.500 10h5" stroke="#ccc"/></svg></span>
+   <span data-t="tree_refresh"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M13 8A5 5 0 1 1 11.500 4.400M12 1.500v3.500H8.500" stroke="#ccc" fill="none"/></svg></span>
+   <span data-t="tree_collapse"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="4.500" y="4.500" width="10" height="10" stroke="#ccc" fill="none"/><path d="M7 9.500h5M2.500 11.500v-9h9" stroke="#ccc" fill="none"/></svg></span>
+  </div></div>
+ <div id="tree"></div>
+ <div class="sec" style="margin-top:420px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" stroke="#ccc" fill="none"/></svg>OUTLINE</div>
+ <div class="sec"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" stroke="#ccc" fill="none"/></svg>TIMELINE</div>
+</div>
+<div class="ed">
+ <div class="tabs">
+  <div class="tab" data-t="tab_sim"><span style="color:#3c8fd6">&#9679;</span>sim.py<span class="x" data-t="tab_sim_dirty"><svg width="8" height="8"><circle cx="4" cy="4" r="4" fill="#ccc"/></svg></span></div>
+  <div class="tab on" data-t="tab_client"><span style="color:#3c8fd6">&#9679;</span>client.py<span class="x" data-t="tab_client_close"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="#ccc" stroke-width="1.200"/></svg></span></div>
+  <div class="tab" data-t="tab_run"><span style="color:#3c8fd6">&#9679;</span>run.py</div>
+  <div class="tab" data-t="tab_toml"><span style="color:#999">&#9881;</span>pyproject.toml</div>
+  <div class="edacts">
+   <span data-t="ed_run"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.500l9 5.500-9 5.500z" stroke="#ccc" fill="none"/></svg></span>
+   <span data-t="ed_runmenu"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#ccc" fill="none"/></svg></span>
+   <span data-t="ed_diff"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 1v8M1 5h6M9 13h6M5 15V11M11 1v10" stroke="#ccc"/></svg></span>
+   <span data-t="ed_split"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.500" y="2.500" width="13" height="11" stroke="#ccc" fill="none"/><path d="M8 2.500v11" stroke="#ccc"/></svg></span>
+   <span data-t="ed_more"><svg width="16" height="16" viewBox="0 0 16 16"><g fill="#ccc"><circle cx="3" cy="8" r="1.100"/><circle cx="8" cy="8" r="1.100"/><circle cx="13" cy="8" r="1.100"/></g></svg></span>
+  </div>
+ </div>
+ <div class="crumbs">src &#8250; kvm &#8250; client.py &#8250; <span style="color:#b180d7">&#9632;</span>&nbsp;KVM &#8250; <span style="color:#b180d7">&#9632;</span>&nbsp;click</div>
+ <div class="code"><div class="ln" id="ln"></div><div id="src"></div></div>
+ <div class="panel">
+  <div class="ptabs"><span data-t="pt_problems">PROBLEMS <i style="background:#555;border-radius:8px;padding:0 5px;font-style:normal">2</i></span><span data-t="pt_output">OUTPUT</span><span data-t="pt_debug">DEBUG CONSOLE</span><span class="on" data-t="pt_term">TERMINAL</span><span data-t="pt_ports">PORTS</span>
+   <div class="pacts">
+    <span data-t="term_new"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#ccc"/></svg></span>
+    <span data-t="term_profile"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#ccc" fill="none"/></svg></span>
+    <span data-t="term_split"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.500" y="2.500" width="13" height="11" stroke="#ccc" fill="none"/><path d="M8 2.500v11" stroke="#ccc"/></svg></span>
+    <span data-t="term_kill"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3.500h12M6 3.500V2h4v1.500M3.500 3.500l1 11h7l1-11" stroke="#ccc" fill="none"/></svg></span>
+    <span data-t="term_more"><svg width="16" height="16" viewBox="0 0 16 16"><g fill="#ccc"><circle cx="3" cy="8" r="1.100"/><circle cx="8" cy="8" r="1.100"/><circle cx="13" cy="8" r="1.100"/></g></svg></span>
+    <span data-t="term_max"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 9l5-5 5 5" stroke="#ccc" fill="none"/></svg></span>
+    <span data-t="term_close"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="#ccc"/></svg></span>
+   </div></div>
+  <div class="term">user@mbp kvm % uv run pytest -q
+........F...                                                         [100%]
+FAILED tests/client.py::test_scroll_direction - AssertionError: -3 != 3
+1 failed, 11 passed in 2.41s
+user@mbp kvm % <span style="background:#ccc">&nbsp;</span></div>
+ </div>
+</div>
+</div>
+<div class="status">
+ <span data-t="st_remote" style="background:#16825d;padding:0 10px">&gt;&lt;</span>
+ <span data-t="st_branch"><svg width="14" height="14" viewBox="0 0 14 14"><g stroke="#fff" fill="none"><circle cx="4" cy="3" r="1.500"/><circle cx="4" cy="11" r="1.500"/><circle cx="10" cy="5" r="1.500"/><path d="M4 4.500v5M10 6.500c0 2.500-6 1.500-6 3"/></g></svg>main*</span>
+ <span data-t="st_sync"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M12 7a5 5 0 0 1-9 3M2 7a5 5 0 0 1 9-3M11 1v3H8M3 13v-3h3" stroke="#fff" fill="none"/></svg>1&#8595; 0&#8593;</span>
+ <span data-t="st_errors"><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" stroke="#fff" fill="none"/><path d="M4 4l4 4M8 4L4 8" stroke="#fff"/></svg>0 <svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1l5 10H1z" stroke="#fff" fill="none"/></svg>2</span>
+ <span style="margin-left:auto" data-t="st_pos">Ln 42, Col 17</span>
+ <span data-t="st_indent">Spaces: 4</span><span data-t="st_enc">UTF-8</span><span data-t="st_eol">LF</span>
+ <span data-t="st_lang">{ } Python</span><span data-t="st_interp">3.12.7 ('.venv': venv)</span>
+ <span data-t="st_bell"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 1.500a4.500 4.500 0 0 0-4.500 4.500v4L2 12h12l-1.500-2V6A4.500 4.500 0 0 0 8 1.500z" stroke="#fff" fill="none"/></svg></span>
+</div>
+<script>
+const T=[[0,'d','.github'],[0,'d','.venv'],[0,'o','bench'],[1,'o','scenes'],[2,'h','seed_settings.html'],[2,'h','mac_finder.html'],[1,'j','tasks.json'],[1,'p','run.py'],
+[0,'o','src'],[1,'o','kvm'],[2,'d','ground'],[2,'p','__init__.py'],[2,'p','client.py',1],[2,'p','llm.py'],[2,'p','ocr.py'],[2,'p','sim.py'],[0,'o','tests'],[1,'p','__init__.py'],[1,'p','client.py'],[1,'p','conftest.py'],
+[0,'g','.gitignore'],[0,'t','pyproject.toml'],[0,'m','README.md'],[0,'l','uv.lock']];
+const col={p:'#3c8fd6',h:'#e44d26',j:'#cbcb41',g:'#41535b',t:'#9c9c9c',m:'#519aba',l:'#9c9c9c'};
+const tr=document.getElementById('tree');
+T.forEach(([d,k,n,sel],i)=>{const dir=k=='d'||k=='o';const ic=dir?`<svg width="16" height="16" viewBox="0 0 16 16"><path d="${k=='o'?'M4 6l4 4 4-4':'M6 4l4 4-4 4'}" stroke="#ccc" fill="none"/></svg>`:`<span style="width:16px;text-align:center;color:${col[k]};font-size:10px">${{p:'py',h:'&lt;&gt;',j:'{}',g:'◆',t:'⚙',m:'M↓',l:'🔒'}[k]}</span>`;
+tr.insertAdjacentHTML('beforeend',`<div class="tr${sel?' sel':''}" style="padding-left:${8+d*12+(dir?0:4)}px" data-t="tree_${i}">${ic}${n}${i==15?'<span style="margin-left:auto;padding-right:12px;color:#e2c08d">M</span>':''}</div>`)});
+const L=`<span class="s">"""Client for the NanoKVM native MCP endpoint."""</span>
+<span class="k">import</span> base64, io, itertools, os, time
+<span class="k">import</span> httpx
+<span class="k">from</span> PIL <span class="k">import</span> Image
+
+_ids = itertools.count(<span class="n">1</span>)
+
+
+<span class="k">class</span> <span class="b">KVM</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="v">self</span>, <span class="v">url</span>=<span class="k">None</span>, <span class="v">key</span>=<span class="k">None</span>, <span class="v">timeout</span>=<span class="n">30.0</span>):
+        <span class="v">self</span>.url = (url <span class="k">or</span> os.environ.get(<span class="s">"KVM_URL"</span>)).rstrip(<span class="s">"/"</span>) + <span class="s">"/api/mcp"</span>
+        <span class="v">self</span>.http = httpx.Client(timeout=timeout, verify=<span class="k">False</span>)
+        <span class="v">self</span>.size = (<span class="n">1920</span>, <span class="n">1080</span>)  <span class="c"># updated by every screenshot</span>
+
+    <span class="k">def</span> <span class="f">call</span>(<span class="v">self</span>, <span class="v">tool</span>, **<span class="v">args</span>):
+        body = {<span class="s">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="s">"id"</span>: next(_ids), <span class="s">"method"</span>: <span class="s">"tools/call"</span>}
+        r = <span class="v">self</span>.http.post(<span class="v">self</span>.url, json=body)
+        r.raise_for_status()
+        <span class="k">return</span> r.json()[<span class="s">"result"</span>]
+
+    <span class="k">def</span> <span class="f">screenshot</span>(<span class="v">self</span>, <span class="v">quality</span>=<span class="k">None</span>):
+        res = <span class="v">self</span>.call(<span class="s">"cube_screenshot"</span>, quality=quality)
+        data = next(c[<span class="s">"data"</span>] <span class="k">for</span> c <span class="k">in</span> res[<span class="s">"content"</span>])
+        <span class="k">return</span> Image.open(io.BytesIO(base64.b64decode(data)))
+
+    <span class="k">def</span> <span class="f">_norm</span>(<span class="v">self</span>, <span class="v">x</span>, <span class="v">y</span>):
+        w, h = <span class="v">self</span>.size
+        <span class="k">return</span> min(max(x / w, <span class="n">0</span>), <span class="n">1</span>), min(max(y / h, <span class="n">0</span>), <span class="n">1</span>)
+
+    <span class="k">def</span> <span class="f">click</span>(<span class="v">self</span>, <span class="v">x</span>, <span class="v">y</span>, <span class="v">button</span>=<span class="s">"left"</span>):
+        nx, ny = <span class="v">self</span>._norm(x, y)
+        <span class="v">self</span>.call(<span class="s">"cube_click_mouse"</span>, x=nx, y=ny, button=button)
+
+    <span class="k">def</span> <span class="f">move</span>(<span class="v">self</span>, <span class="v">x</span>, <span class="v">y</span>):
+        nx, ny = <span class="v">self</span>._norm(x, y)
+        <span class="v">self</span>.call(<span class="s">"cube_move_mouse"</span>, mode=<span class="s">"absolute"</span>, x=nx, y=ny)
+
+    <span class="k">def</span> <span class="f">double_click</span>(<span class="v">self</span>, <span class="v">x</span>, <span class="v">y</span>):
+        <span class="v">self</span>.click(x, y, clicks=<span class="n">2</span>)
+
+    <span class="k">def</span> <span class="f">drag</span>(<span class="v">self</span>, <span class="v">x0</span>, <span class="v">y0</span>, <span class="v">x1</span>, <span class="v">y1</span>):
+        <span class="v">self</span>.move(x0, y0)
+        <span class="v">self</span>.call(<span class="s">"cube_click_mouse"</span>, action=<span class="s">"down"</span>)
+        <span class="v">self</span>.move(x1, y1)
+        <span class="v">self</span>.call(<span class="s">"cube_click_mouse"</span>, action=<span class="s">"up"</span>)
+
+    <span class="k">def</span> <span class="f">scroll</span>(<span class="v">self</span>, <span class="v">notches</span>):
+        <span class="s">"""notches &gt; 0 scrolls DOWN (HID +wheel is up)."""</span>
+        <span class="v">self</span>.call(<span class="s">"cube_scroll_mouse"</span>, deltaY=-int(notches))
+
+    <span class="k">def</span> <span class="f">scroll_to_top</span>(<span class="v">self</span>, <span class="v">max_notches</span>=<span class="n">50</span>):
+        <span class="k">for</span> _ <span class="k">in</span> range(max_notches // <span class="n">10</span>):
+            <span class="v">self</span>.scroll(-<span class="n">10</span>)
+
+    <span class="c"># --- keyboard ---</span>
+    <span class="k">def</span> <span class="f">type</span>(<span class="v">self</span>, <span class="v">text</span>, <span class="v">delay_ms</span>=<span class="k">None</span>):
+        <span class="k">return</span> <span class="v">self</span>.call(<span class="s">"cube_type_text"</span>, text=text, delayMs=delay_ms)
+
+    <span class="k">def</span> <span class="f">paste</span>(<span class="v">self</span>, <span class="v">text</span>):
+        <span class="k">return</span> <span class="v">self</span>.type(text, delay_ms=<span class="n">0</span>)
+
+    <span class="k">def</span> <span class="f">enter</span>(<span class="v">self</span>):
+        <span class="k">return</span> <span class="v">self</span>.keys(<span class="s">"Enter"</span>)
+
+    <span class="k">def</span> <span class="f">escape</span>(<span class="v">self</span>):
+        <span class="k">return</span> <span class="v">self</span>.keys(<span class="s">"Escape"</span>)
+
+    <span class="k">def</span> <span class="f">select_all</span>(<span class="v">self</span>):
+        <span class="k">return</span> <span class="v">self</span>.keys(<span class="s">"ControlLeft"</span>, <span class="s">"KeyA"</span>)
+
+    <span class="k">def</span> <span class="f">copy</span>(<span class="v">self</span>):
+        <span class="k">return</span> <span class="v">self</span>.keys(<span class="s">"ControlLeft"</span>, <span class="s">"KeyC"</span>)
+
+    <span class="k">def</span> <span class="f">ctrl_alt_del</span>(<span class="v">self</span>):
+        <span class="k">return</span> <span class="v">self</span>.keys(<span class="s">"ControlLeft"</span>, <span class="s">"AltLeft"</span>, <span class="s">"Delete"</span>)
+
+    <span class="k">def</span> <span class="f" data-t="def_keys">keys</span>(<span class="v">self</span>, *<span class="v">codes</span>, <span class="v">hold_ms</span>=<span class="k">None</span>):
+        <span class="s">"""KeyboardEvent.code names, e.g. keys('ControlLeft', 'KeyL')."""</span>
+        <span class="k">return</span> <span class="v">self</span>.call(<span class="s">"cube_press_keys"</span>, keys=list(codes), holdMs=hold_ms)
+
+    <span class="k">def</span> <span class="f">settle</span>(<span class="v">self</span>, <span class="v">s</span>=<span class="n">0.4</span>):
+        time.sleep(s)`;
+document.getElementById('src').innerHTML=L;document.getElementById('ln').textContent=L.split('\n').map((_,i)=>i+1).join('\n');
+</script>
+</body></html>

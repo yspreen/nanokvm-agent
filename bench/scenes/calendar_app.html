@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff;color:#1f1f1f;font-family:"Google Sans",Roboto,-apple-system,Helvetica,sans-serif;font-size:12px}
+svg{display:block}
+.hdr{height:64px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #dadce0}
+.ib{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px}
+.pb{height:36px;border:1px solid #747775;border-radius:18px;padding:0 16px;display:flex;align-items:center;font-size:14px;box-sizing:border-box}
+.side{position:absolute;left:0;top:65px;width:256px;bottom:0;padding:12px 12px 0 16px;box-sizing:border-box}
+.create{height:56px;width:140px;border-radius:16px;background:#fff;box-shadow:0 1px 3px #0004;display:flex;align-items:center;gap:12px;padding-left:16px;font-size:14px;box-sizing:border-box;margin-bottom:18px}
+.mini{display:grid;grid-template-columns:repeat(7,30px);row-gap:2px;font-size:11px;text-align:center}
+.mini span{height:26px;line-height:26px;border-radius:13px}
+.mini .o{color:#80868b}.mini .td{background:#0b57d0;color:#fff}.mini .wk{background:#d3e3fd}
+.cal{height:30px;display:flex;align-items:center;gap:12px;font-size:13px}
+.cb{width:16px;height:16px;border-radius:3px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.grid{position:absolute;left:256px;top:65px;right:0;bottom:0}
+.dh{position:absolute;top:0;height:80px;text-align:center}
+.dh .dn{font-size:11px;color:#444;margin-top:12px;font-weight:500}
+.dh .dd{font-size:26px;width:46px;height:46px;line-height:46px;border-radius:23px;margin:4px auto 0}
+.dh .dd.td{background:#0b57d0;color:#fff}
+.ad{position:absolute;height:22px;border-radius:4px;padding:0 8px;line-height:22px;color:#fff;font-size:12px;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+.hr{position:absolute;left:60px;right:0;height:1px;background:#dadce0}
+.tl{position:absolute;left:0;width:52px;text-align:right;font-size:10px;color:#70757a}
+.vl{position:absolute;width:1px;background:#dadce0}
+.ev{position:absolute;border-radius:5px;padding:3px 7px;box-sizing:border-box;font-size:10.5px;line-height:13px;overflow:hidden;border:1px solid #fff}
+.ev b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now{position:absolute;height:2px;background:#ea4335;pointer-events:none}
+</style></head><body>
+<div class="hdr">
+ <span class="ib" data-t="hdr_menu"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 4h14M2 9h14M2 14h14" stroke="#444" stroke-width="1.700"/></svg></span>
+ <svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="4" fill="#fff" stroke="#4285f4" stroke-width="2"/><rect x="4" y="4" width="32" height="9" rx="3" fill="#4285f4"/><text x="20" y="31" font-size="15" text-anchor="middle" font-family="Arial" fill="#4285f4" font-weight="bold">20</text></svg>
+ <span style="font-size:22px;color:#444;margin-right:40px">Calendar</span>
+ <span class="pb" data-t="btn_today">Today</span>
+ <span class="ib" data-t="nav_prev"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" stroke="#444" stroke-width="1.800" fill="none"/></svg></span>
+ <span class="ib" data-t="nav_next"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="#444" stroke-width="1.800" fill="none"/></svg></span>
+ <span style="font-size:22px">December 2026</span>
+ <span style="margin-left:auto" class="ib" data-t="hdr_search"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="7.500" cy="7.500" r="5.500" stroke="#444" stroke-width="1.700" fill="none"/><path d="M11.500 11.500L16 16" stroke="#444" stroke-width="1.800"/></svg></span>
+ <span class="ib" data-t="hdr_help"><svg width="20" height="20" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.500" stroke="#444" fill="none" stroke-width="1.500"/><path d="M6.800 7a2.300 2.300 0 1 1 3.200 2.100c-.7.300-1 .8-1 1.500" stroke="#444" fill="none" stroke-width="1.500"/><circle cx="9" cy="13" r=".9" fill="#444"/></svg></span>
+ <span class="ib" data-t="hdr_settings"><svg width="20" height="20" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.300" stroke="#444" fill="none" stroke-width="1.300"/><path d="M8 1v2.300M8 12.700V15M1 8h2.300M12.700 8H15M3 3l1.600 1.600M11.400 11.400L13 13M3 13l1.600-1.600M11.400 4.600L13 3" stroke="#444" stroke-width="1.600"/></svg></span>
+ <span class="pb" data-t="view_sel" style="margin-left:8px">Week &#9662;</span>
+ <span class="ib" data-t="hdr_tasks" style="margin-left:24px"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="#444" fill="none" stroke-width="1.500"/><path d="M6 10l3 3 5-6" stroke="#444" fill="none" stroke-width="1.500"/></svg></span>
+ <span class="ib" data-t="hdr_apps"><svg width="18" height="18" viewBox="0 0 18 18"><g fill="#444"><circle cx="3" cy="3" r="1.600"/><circle cx="9" cy="3" r="1.600"/><circle cx="15" cy="3" r="1.600"/><circle cx="3" cy="9" r="1.600"/><circle cx="9" cy="9" r="1.600"/><circle cx="15" cy="9" r="1.600"/><circle cx="3" cy="15" r="1.600"/><circle cx="9" cy="15" r="1.600"/><circle cx="15" cy="15" r="1.600"/></g></svg></span>
+ <span data-t="hdr_avatar" style="width:32px;height:32px;border-radius:16px;background:#9c27b0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px">S</span>
+</div>
+<div class="side">
+ <div class="create" data-t="btn_create"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="#ea4335" stroke-width="2.500"/><path d="M12 3v9" stroke="#4285f4" stroke-width="2.500"/><path d="M12 12h9" stroke="#fbbc04" stroke-width="2.500"/><path d="M12 12v9" stroke="#34a853" stroke-width="2.500"/></svg>Create &#9662;</div>
+ <div style="display:flex;align-items:center;font-size:14px;margin:0 0 6px 6px">December 2026<span style="margin-left:auto" data-t="mini_prev">&#8249;</span><span style="margin:0 10px 0 18px" data-t="mini_next">&#8250;</span></div>
+ <div class="mini" id="mini"></div>
+ <div style="height:36px;border-radius:4px;background:#f1f3f4;display:flex;align-items:center;padding-left:12px;color:#444;margin:16px 0" data-t="search_people">&#128101;&nbsp; Search for people</div>
+ <div style="font-size:14px;font-weight:500;height:32px;display:flex;align-items:center">My calendars</div>
+ <div id="cals"></div>
+ <div style="font-size:14px;font-weight:500;height:32px;display:flex;align-items:center;margin-top:8px">Other calendars<span style="margin-left:auto" data-t="other_add">+</span></div>
+ <div id="cals2"></div>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+let m='';['S','M','T','W','T','F','S'].forEach(d=>m+=`<span style="color:#70757a">${d}</span>`);
+for(let i=0;i<42;i++){const d=i-1;let cls='',lab,id;if(d<1){lab=30+d;cls='o';id='mini_nov'+lab}else if(d>31){lab=d-31;cls='o';id='mini_jan'+lab}else{lab=d;id='mini_'+d;if(d==20)cls='td';else if(d>20&&d<27)cls='wk'}m+=`<span class="${cls}" data-t="${id}">${lab}</span>`}
+document.getElementById('mini').innerHTML=m;
+const CB=(c,on)=>`<span class="cb" style="${on?`background:${c}`:`border:2px solid ${c}`}">${on?'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="1.800" fill="none"/></svg>':''}</span>`;
+document.getElementById('cals').innerHTML=[["Sasha Ivanova","#039be5",1],["Birthdays","#0b8043",1],["Tasks","#3f51b5",0],["Work","#7986cb",1]].map(([n,c,o])=>`<div class="cal" data-t="cal_${n.split(' ')[0].toLowerCase()}">${CB(c,o)}${n}</div>`).join('');
+document.getElementById('cals2').innerHTML=[["Holidays in United States","#0b8043",1],["Holidays in Germany","#33b679",1],["Team KVM on-call","#e67c73",1]].map(([n,c,o],i)=>`<div class="cal" data-t="cal2_${i}"><span data-t="cb2_${i}" style="display:flex">${CB(c,o)}</span>${n}</div>`).join('');
+const L=60,W=(1920-256-L)/7,TOP=110,H=60,start=7;
+let g='';const days=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+days.forEach((d,i)=>{g+=`<div class="dh" style="left:${L+i*W}px;width:${W}px" data-t="day_${i}"><div class="dn"${i==0?' style="color:#0b57d0"':''}>${d}</div><div class="dd${i==0?' td':''}">${20+i}</div></div>`;g+=`<div class="vl" style="left:${L+i*W}px;top:80px;height:30px"></div>`});
+g+=`<div class="ad" data-t="ad_eve" style="left:${L+4*W+2}px;top:84px;width:${W-6}px;background:#0b8043">Christmas Eve</div><div class="ad" data-t="ad_xmas" style="left:${L+5*W+2}px;top:84px;width:${W-6}px;background:#0b8043">Christmas Day</div><div class="ad" data-t="ad_xmas_de" style="left:${L+6*W+2}px;top:84px;width:${W-6}px;background:#33b679">2. Weihnachtstag</div>`;
+g+=`<div class="hr" style="top:${TOP-2}px;left:0"></div>`;
+let b='';for(let hh=0;hh<24;hh++){const y=hh*H;b+=`<div class="hr" style="top:${y}px"></div>`;if(hh)b+=`<div class="tl" style="top:${y-7}px">${hh>12?hh-12:hh} ${hh>=12?'PM':'AM'}</div>`}
+for(let i=0;i<7;i++)b+=`<div class="vl" style="left:${L+i*W}px;top:0;height:${24*H}px"></div>`;
+const E=[[0,11,12.5,"Family brunch","#039be5","fam"],[1,9.5,9.75,"Team standup","#7986cb","mon_standup"],[1,11,11.5,"1:1 Dana / Sasha","#7986cb","mon_1on1"],[1,13,15,"Sprint planning","#7986cb","mon_planning"],[1,18,19,"Gym","#039be5","mon_gym"],
+[2,9.5,9.75,"Team standup","#7986cb","tue_standup"],[2,10,11,"Design review: onboarding","#7986cb","tue_design"],[2,12,13,"Lunch w/ Jordan","#039be5","tue_lunch"],[2,15,16,"KVM agent demo","#e67c73","tue_demo"],[2,16.5,17.5,"Dentist","#039be5","tue_dentist"],[2,18,18.5,"Pick up kids","#039be5","tue_kids"],[0,18,19,"Call mom","#039be5","sun_mom"],
+[3,9.5,9.75,"Team standup","#7986cb","wed_standup"],[3,10,10.5,"Budget sync","#7986cb","wed_budget"],[3,13,15.75,"Focus time","#7986cb","wed_focus"],[3,16,17,"Interview: backend eng.","#7986cb","wed_interview"],
+[4,9.5,9.75,"Team standup","#7986cb","thu_standup"],[4,11,11.5,"1:1 Dana / Sasha","#7986cb","thu_1on1"],[4,14,15,"Interview: backend eng.","#7986cb","thu_interview"],[4,15,15.25,"Standup (APAC)","#7986cb","thu_standup3"],[4,17,18,"On-call handover","#e67c73","thu_oncall"],[4,22.5,23.5,"Sync w/ Tokyo office","#7986cb","thu_tokyo"],[2,22,22.5,"Deploy window","#e67c73","tue_deploy"],
+[5,10,11,"Gym","#039be5","fri_gym"],[6,9,13,"Hike: Mt. Tam loop","#039be5","sat_hike"],[6,19,21,"Dinner at Lena's","#039be5","sat_dinner"]];
+const fmt=t=>{const h=Math.floor(t),mm=Math.round((t-h)*60);return `${h>12?h-12:h}${mm?':'+String(mm).padStart(2,'0'):''}${h>=12?'pm':'am'}`};
+E.forEach(([d,s,e,n,c,id])=>{const y=s*H,hgt=Math.max((e-s)*H,18);const short=hgt<35;b+=`<div class="ev" data-t="ev_${id}" style="left:${L+d*W+1}px;top:${y+1}px;width:${W-12}px;height:${hgt-2}px;background:${c};color:#fff;${short?'padding-top:0;line-height:14px;font-size:10px':''}">${short?`<b style="display:inline">${n}</b>, ${fmt(s)}`:`<b>${n}</b>${fmt(s)} – ${fmt(e)}`}</div>`});
+b+=`<div class="now" style="left:${L}px;width:${W}px;top:${21.68*H}px"></div>`;
+g+=`<div id="tb" style="position:absolute;top:${TOP}px;left:0;right:0;bottom:0;overflow-y:auto"><div style="position:relative;height:${24*H}px">${b}</div></div>`;
+document.getElementById('grid').innerHTML=g;document.getElementById('tb').scrollTop=start*H;
+</script>
+</body></html>

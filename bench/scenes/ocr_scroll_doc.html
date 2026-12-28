@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:#d9dde3;font:14px/21px Georgia,"Times New Roman",serif;color:#222;overflow:hidden}
+#s{position:absolute;left:300px;top:140px;width:900px;height:720px;overflow-y:auto;background:#fff;padding:0 40px;box-sizing:border-box}
+h2{font:bold 20px/28px Helvetica,Arial,sans-serif;margin:24px 0 8px}p{margin:0 0 12px}
+.side{position:absolute;left:1260px;top:140px;width:400px;font:13px/20px Helvetica,Arial,sans-serif}
+</style></head><body>
+<div class="side">Table of contents<br>Reading time: 14 min<br>Last edited 2024-11-02</div>
+<div id="s" data-t="scroll"></div>
+<script>
+let s=23;const R=()=>(s=s*16807%2147483647)/2147483647,P=a=>a[Math.floor(R()*a.length)];
+const W="the a of to and in is that for it with as on be by this are from at or an was which data system user network can will each when all their file server request time value process must should new more access use other key update service may".split(" ");
+const T=()=>P([()=>"v"+(R()*9|0)+"."+(R()*20|0),()=>"RFC "+(1e3+(R()*8e3|0)),()=>(R()*999|0)+" ms",()=>"port "+(R()*65535|0),()=>"section "+(1+(R()*12|0))+"."+(1+(R()*9|0))])();
+const sent=()=>{let n=8+R()*14|0,a=[];for(let i=0;i<n;i++)a.push(R()<.1?T():P(W));a[0]=a[0][0].toUpperCase()+a[0].slice(1);return a.join(" ")+"."};
+const el=document.getElementById('s');let h="";
+for(let k=1;k<=12;k++){h+=`<h2 data-t="h${k}">${k}. ${P(["Overview","Configuration","Network Setup","Security Model","Troubleshooting","Performance","Storage","Logging"])} of the ${P(["Gateway","Agent","Scheduler","Cluster","Proxy"])}</h2>`;for(let j=0;j<3+(R()*3|0);j++)h+="<p>"+Array.from({length:3+(R()*4|0)},sent).join(" ")+"</p>"}
+h+='<p data-t="end">End of document. Thank you for reading.</p>';el.innerHTML=h;
+</script></body></html>

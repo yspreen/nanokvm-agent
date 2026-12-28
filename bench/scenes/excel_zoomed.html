@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Calibri,Helvetica,sans-serif;font-size:12px;color:#222;background:#fff}
+.tbar{height:32px;background:#217346;color:#fff;display:flex;align-items:center;justify-content:center}
+.rtabs{height:30px;background:#f3f3f3;display:flex;align-items:center;gap:20px;padding-left:14px;font-size:13px;border-bottom:1px solid #d4d4d4}
+.fbar{height:26px;display:flex;align-items:center;border-bottom:1px solid #d4d4d4;gap:8px;padding-left:6px}
+.nb{width:90px;height:20px;border:1px solid #c8c8c8;display:flex;align-items:center;padding-left:4px;box-sizing:border-box}
+.grid{position:absolute;top:90px;left:0;width:1920px;height:936px;overflow:hidden;font-size:7px}
+.ch,.rh,.c{position:absolute;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+.ch{height:11px;background:#efefef;border-right:1px solid #d4d4d4;border-bottom:1px solid #bbb;text-align:center;line-height:11px;color:#444}
+.rh{width:24px;background:#efefef;border-bottom:1px solid #d4d4d4;border-right:1px solid #bbb;text-align:center;color:#444;line-height:11px;height:11px}
+.c{border-right:1px solid #e6e6e6;border-bottom:1px solid #e6e6e6;padding:0 2px;line-height:11px;height:11px;text-align:right}
+.hd{font-weight:700;background:#ddebf7;text-align:center}
+.neg{color:#c00}
+.sheets{position:absolute;bottom:24px;left:0;right:0;height:30px;background:#f3f3f3;border-top:1px solid #ccc;display:flex;align-items:center}
+.sheets span{padding:0 16px;height:30px;line-height:30px}.sheets .on{background:#fff;color:#217346;font-weight:600;border-bottom:2px solid #217346;box-sizing:border-box}
+.stat{position:absolute;bottom:0;left:0;right:0;height:24px;background:#f3f3f3;border-top:1px solid #ddd;display:flex;align-items:center;font-size:11px;color:#444;padding:0 10px;gap:12px}
+.stat span{display:flex;align-items:center}
+</style></head><body>
+<div class="tbar">weekly-sales-by-city.xlsx - Saved</div>
+<div class="rtabs"><span>File</span><span style="color:#217346;font-weight:600">Home</span><span>Insert</span><span>Page Layout</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span><span>Help</span></div>
+<div class="fbar"><span class="nb" data-t="namebox">A1</span><i style="font-family:Georgia;color:#555">fx</i><span>City</span></div>
+<div class="grid" id="g"></div>
+<div class="sheets"><span data-t="sh_summary">Summary</span><span class="on" data-t="sh_weekly">Weekly</span><span data-t="sh_raw">Raw</span><span data-t="sh_fx">FX rates</span><span data-t="sh_add" style="font-size:16px">&#8853;</span></div>
+<div class="stat"><span>Ready</span><span style="margin-left:auto" data-t="st_normal">&#9638;</span><span data-t="st_layout">&#9636;</span><span data-t="st_break">&#9639;</span>
+<span data-t="zoom_out" style="font-size:15px;width:16px;justify-content:center">&#8722;</span><span style="width:100px;height:2px;background:#888;position:relative"><i style="position:absolute;left:36px;top:-5px;width:4px;height:12px;background:#444"></i></span><span data-t="zoom_in" style="font-size:15px;width:16px;justify-content:center">+</span><span data-t="zoom_pct">55%</span></div>
+<script>
+const L=i=>i<26?String.fromCharCode(65+i):String.fromCharCode(64+Math.floor(i/26))+String.fromCharCode(65+i%26);
+const cities=["Amsterdam","Athens","Austin","Bangkok","Barcelona","Berlin","Bogotá","Boston","Brussels","Budapest","Cairo","Chicago","Copenhagen","Dallas","Delhi","Denver","Dubai","Dublin","Edinburgh","Frankfurt","Geneva","Hamburg","Helsinki","Hong Kong","Istanbul","Jakarta","Kyiv","Lagos","Lima","Lisbon","London","Lyon","Madrid","Manila","Melbourne","Mexico City","Miami","Milan","Montreal","Mumbai","Munich","Nairobi","Osaka","Oslo","Paris","Porto","Prague","Riga","Rome","Santiago","São Paulo","Seattle","Seoul","Singapore","Sofia","Stockholm","Sydney","Taipei","Tallinn","Tokyo","Toronto","Valencia","Vienna","Vilnius","Warsaw","Zagreb","Zurich","Auckland","Accra","Hanoi","Kraków","Leeds","Lyon 2","Nice","Seville","Turin","Utrecht","Vancouver"];
+const g=document.getElementById('g');let h='',W0=24,CW0=58,CW=40,H=11,cols=46,rows=84;
+h+=`<div class="ch" style="left:0;top:0;width:24px" data-t="sel_all"></div>`;
+let x=W0;for(let i=0;i<cols;i++){const w=i==0?CW0:CW;h+=`<div class="ch" data-t="col_${L(i)}" style="left:${x}px;top:0;width:${w}px">${L(i)}</div>`;x+=w}
+for(let r=1;r<=rows;r++){const y=r*H;h+=`<div class="rh" data-t="row_${r}" style="left:0;top:${y}px">${r}</div>`;x=W0;
+ for(let i=0;i<cols;i++){const w=i==0?CW0:CW;let v='',cls='c';
+  if(r==1){v=i==0?'City':i<=40?'W'+i:'';cls+=' hd'}
+  else if(r-2<cities.length&&i<=40){if(i==0){v=cities[r-2]}else{let n=((r*131+i*977)%4800)+200;if(r==44&&i==22){n=-312;cls+=' neg'}v=n.toLocaleString('en-US')}}
+  h+=`<div class="${cls}" data-t="c_${L(i)}${r}" style="left:${x}px;top:${y}px;width:${w}px;${i==0&&r>1?'text-align:left':''}">${v}</div>`;x+=w}}
+g.innerHTML=h;
+</script>
+</body></html>

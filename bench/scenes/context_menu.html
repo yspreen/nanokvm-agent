@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;color:#1b1b1b;background:linear-gradient(150deg,#14365f,#4f7fbf 60%,#9fbde0)}
+svg{display:block}
+.win{position:absolute;left:280px;top:90px;width:1320px;height:820px;background:#f9f9f9;border:1px solid #888;border-radius:8px;box-shadow:0 12px 40px #0008;overflow:hidden}
+.tt{height:40px;background:#e8ebf0;display:flex;align-items:center;padding-left:14px;gap:8px}
+.tt .c{margin-left:auto;display:flex;align-self:flex-start}.tt .c span{width:46px;height:32px;display:flex;align-items:center;justify-content:center}
+.cmd{height:44px;display:flex;align-items:center;gap:4px;padding:0 10px;border-bottom:1px solid #e5e5e5}
+.cmd span{width:34px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.nav{position:absolute;left:0;top:85px;bottom:0;width:220px;border-right:1px solid #e5e5e5;padding:8px}
+.nav div{height:28px;display:flex;align-items:center;padding-left:12px;gap:8px}
+.list{position:absolute;left:236px;top:90px;right:10px}
+.r{height:20px;display:flex;align-items:center;gap:8px;padding-left:10px;font-size:9px;color:#444}
+.r span:nth-child(2){width:250px}.r span:nth-child(3){width:140px;color:#555}.r span:nth-child(4){width:70px;text-align:right;color:#555}.r span:nth-child(5){color:#555;padding-left:20px}
+.r.sel{background:#cce4f7}
+.menu{position:absolute;background:#f9f9f9;border:1px solid #c8c8c8;border-radius:8px;box-shadow:0 8px 24px #0005;padding:4px}
+.top{display:flex;gap:4px;padding:4px 6px 6px;border-bottom:1px solid #e0e0e0;margin-bottom:4px}
+.top span{width:36px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.mi{height:32px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:4px}
+.mi .k{margin-left:auto;color:#7a7a7a;font-size:9px}
+.mi.hl{background:#e5f0fb}
+.mi.dis{color:#9a9a9a}
+.sep{height:1px;background:#e0e0e0;margin:4px 8px}
+.ic{width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.task{position:absolute;bottom:0;left:0;right:0;height:48px;background:#eef2f8f0;display:flex;justify-content:center;align-items:center;gap:4px}
+.task span{width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<div class="win">
+ <div class="tt"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 3h5l1.500 1.500H15V13H1z" fill="#f4c542"/></svg>Finance<div class="c"><span data-t="w_min">&#8212;</span><span data-t="w_max">&#9744;</span><span data-t="w_close">&#10005;</span></div></div>
+ <div class="cmd">
+  <span data-t="x_cut"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="4" cy="12.500" r="2.500" stroke="#333" fill="none"/><circle cx="12" cy="12.500" r="2.500" stroke="#333" fill="none"/><path d="M5.500 10.500L12 1M10.500 10.500L4 1" stroke="#333"/></svg></span>
+  <span data-t="x_copy"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="5" y="4.500" width="9" height="11" rx="1.500" stroke="#333" fill="none"/><path d="M3 12V2.500A1.500 1.500 0 0 1 4.500 1H11" stroke="#333" fill="none"/></svg></span>
+  <span data-t="x_rename"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="4.500" width="14" height="7" rx="1.500" stroke="#333" fill="none"/><path d="M10 2v12M8.500 2h3M8.500 14h3" stroke="#333"/></svg></span>
+  <span data-t="x_delete"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3.500h12M6 3.500V2h4v1.500M3.500 3.500l1 11h7l1-11" stroke="#333" fill="none"/></svg></span>
+ </div>
+ <div class="nav"><div>Home</div><div>Desktop</div><div>Downloads</div><div>Documents</div><div style="background:#dbe7f7">Finance</div><div>Pictures</div><div>This PC</div><div>Network</div></div>
+ <div class="list" id="list"></div>
+</div>
+
+<div class="menu" style="left:1050px;top:290px;width:330px">
+ <div class="top">
+  <span data-t="cm_cut"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="4" cy="12.500" r="2.500" stroke="#333" fill="none"/><circle cx="12" cy="12.500" r="2.500" stroke="#333" fill="none"/><path d="M5.500 10.500L12 1M10.500 10.500L4 1" stroke="#333"/></svg></span>
+  <span data-t="cm_copy"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="5" y="4.500" width="9" height="11" rx="1.500" stroke="#333" fill="none"/><path d="M3 12V2.500A1.500 1.500 0 0 1 4.500 1H11" stroke="#333" fill="none"/></svg></span>
+  <span data-t="cm_rename"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="4.500" width="14" height="7" rx="1.500" stroke="#333" fill="none"/><path d="M10 2v12M8.500 2h3M8.500 14h3" stroke="#333"/></svg></span>
+  <span data-t="cm_share"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 2l4.500 4.500L10 11M14.500 6.500H8a6 6 0 0 0-6 6v1" stroke="#333" fill="none"/></svg></span>
+  <span data-t="cm_delete"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3.500h12M6 3.500V2h4v1.500M3.500 3.500l1 11h7l1-11M6.500 6.500v5.500M9.500 6.500v5.500" stroke="#333" fill="none"/></svg></span>
+ </div>
+ <div class="mi" data-t="cm_open"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#1e7b45"/><text x="8" y="11.500" font-size="9" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">X</text></svg></span>Open<span class="k">Enter</span></div>
+ <div class="mi hl" data-t="cm_openwith"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.500" y="1.500" width="13" height="13" rx="2" stroke="#555" fill="none"/><path d="M5 8h6M8 5l3 3-3 3" stroke="#555" fill="none"/></svg></span>Open with<span class="k">&#8250;</span></div>
+ <div class="mi dis" data-t="cm_pinstart"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 1l5 5-3 1-3 3 1 4-1 1-4-4-4 4v-1l3-4-3-4 1-1 4 1 3-3z" stroke="#9a9a9a" fill="none"/></svg></span>Pin to Start</div>
+ <div class="mi" data-t="cm_pinquick"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 1l5 5-3 1-3 3 1 4-1 1-4-4-4 4v-1l3-4-3-4 1-1 4 1 3-3z" stroke="#333" fill="none"/></svg></span>Pin to Quick access</div>
+ <div class="mi" data-t="cm_zip"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 3h5l1.500 1.500H15V13H1z" fill="#f4c542"/><path d="M8 5v8" stroke="#555" stroke-dasharray="1.500 1.500"/></svg></span>Compress to ZIP file</div>
+ <div class="mi" data-t="cm_copypath"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 10l4-4M7 4l1.500-1.500a2.800 2.800 0 0 1 4 4L11 8M9 12l-1.500 1.500a2.800 2.800 0 0 1-4-4L5 8" stroke="#333" fill="none"/></svg></span>Copy as path<span class="k">Ctrl+Shift+C</span></div>
+ <div class="mi" data-t="cm_props"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" stroke="#333" fill="none"/><path d="M5.500 7h5M5.500 10h5M5.500 13h3" stroke="#333"/></svg></span>Properties<span class="k">Alt+Enter</span></div>
+ <div class="sep"></div>
+ <div class="mi" data-t="cm_notepad"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="13" rx="1" fill="#3b8de0"/><path d="M4.500 6h7M4.500 9h7M4.500 12h4" stroke="#fff"/></svg></span>Edit in Notepad</div>
+ <div class="mi" data-t="cm_scan"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l6 2.500v4c0 4-3 6.500-6 7.500-3-1-6-3.500-6-7.500v-4z" fill="#2a71c9"/></svg></span>Scan with Microsoft Defender</div>
+ <div class="mi dis" data-t="cm_restore"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.500 8A5.500 5.500 0 1 0 4.200 4M4 1v3.300h3.300M8 5v3.500l2 1.500" stroke="#9a9a9a" fill="none"/></svg></span>Restore previous versions</div>
+ <div class="sep"></div>
+ <div class="mi" data-t="cm_more"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2" stroke="#333" fill="none"/><path d="M5 10l6-6M7 4h4v4" stroke="#333" fill="none"/></svg></span>Show more options<span class="k">Shift+F10</span></div>
+</div>
+
+<div class="menu" style="left:1378px;top:366px;width:290px">
+ <div class="mi" data-t="ow_excel"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#1e7b45"/><text x="8" y="11.500" font-size="9" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">X</text></svg></span>Excel</div>
+ <div class="mi" data-t="ow_calc"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#18a303"/><rect x="5" y="7" width="6" height="6" fill="#18a303"/></svg></span>LibreOffice Calc</div>
+ <div class="mi" data-t="ow_notepad"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="13" rx="1" fill="#3b8de0"/><path d="M4.500 6h7M4.500 9h7M4.500 12h4" stroke="#fff"/></svg></span>Notepad</div>
+ <div class="mi" data-t="ow_sheets"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#0f9d58"/><rect x="5" y="7" width="6" height="5" fill="#fff"/></svg></span>Google Sheets (Edge app)</div>
+ <div class="sep"></div>
+ <div class="mi" data-t="ow_store"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 5h14l-1 10H2z" fill="#444"/><path d="M5 5V3.500a3 3 0 0 1 6 0V5" stroke="#444" fill="none"/></svg></span>Search the Microsoft Store</div>
+ <div class="mi" data-t="ow_choose"><span class="ic"></span>Choose another app</div>
+</div>
+<div class="task"><span data-t="tb_start"><svg width="22" height="22" viewBox="0 0 22 22"><g fill="#1a73d9"><rect width="10" height="10" rx="1"/><rect x="12" width="10" height="10" rx="1"/><rect y="12" width="10" height="10" rx="1"/><rect x="12" y="12" width="10" height="10" rx="1"/></g></svg></span><span data-t="tb_explorer"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 2h8l2 2.500h12V19H1z" fill="#f4c542"/><path d="M1 7h22v12H1z" fill="#ffd864"/></svg></span></div>
+<script>
+const F=[["Q1","File folder","","10/02/2026 9:14 AM"],["Q2","File folder","","11/03/2026 4:40 PM"],["Q3","File folder","","12/01/2026 8:00 AM"],["budget-2026.xlsx","Microsoft Excel Worksheet","312 KB","12/19/2026 6:02 PM"],
+["budget-2027.xlsx","Microsoft Excel Worksheet","288 KB","12/18/2026 11:20 AM"],["budget-2027 (copy).xlsx","Microsoft Excel Worksheet","288 KB","12/16/2026 3:05 PM"],["forecast.csv","Microsoft Excel CSV File","41 KB","12/12/2026 8:47 AM"],
+["invoice-scan-1.pdf","PDF Document","1,480 KB","11/21/2026 1:12 PM"],["invoice-scan-2.pdf","PDF Document","1,804 KB","11/27/2026 2:18 PM"],["payroll_dec.xlsx","Microsoft Excel Worksheet","97 KB","12/19/2026 4:58 PM"],
+["payroll_nov.xlsx","Microsoft Excel Worksheet","95 KB","11/28/2026 5:10 PM"],["receipts.zip","Compressed (zipped) Folder","1,840 KB","12/01/2026 7:12 PM"],["scans-2026.zip","Compressed (zipped) Folder","18,400 KB","11/30/2026 10:03 AM"],
+["tax-letter.docx","Microsoft Word Document","220 KB","11/27/2026 9:40 AM"],["travel-expenses.xlsx","Microsoft Excel Worksheet","64 KB","10/15/2026 11:02 AM"],["vendors.txt","Text Document","6 KB","11/20/2026 9:55 AM"],
+["vendors_old.txt","Text Document","9 KB","03/14/2025 4:01 PM"],["vendors_2024.txt","Text Document","8 KB","03/31/2025 10:20 AM"],["w2-forms.pdf","PDF Document","410 KB","01/22/2026 3:30 PM"],["year-end-checklist.docx","Microsoft Word Document","33 KB","12/17/2026 9:12 AM"]];
+document.getElementById('list').innerHTML=F.map((f,i)=>`<div class="r${i==4?' sel':''}"><svg width="14" height="14" viewBox="0 0 16 16">${f[1]=="File folder"?'<path d="M1 3h5l1.500 1.500H15V13H1z" fill="#f4c542"/>':'<path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#888"/>'}</svg><span data-t="f_${i}">${f[0]}</span><span>${f[3]}</span><span>${f[2]}</span><span>${f[1]}</span></div>`).join('');
+</script>
+</body></html>

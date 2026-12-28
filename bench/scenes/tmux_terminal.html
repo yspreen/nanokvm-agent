@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;color:#c7c7c7;font:11px/14px Menlo,"DejaVu Sans Mono",monospace}
+.p{position:absolute;overflow:hidden;white-space:pre}
+.vl{position:absolute;width:1px;background:#3a3a3a}.hl{position:absolute;height:1px;background:#3a3a3a}
+.act{background:#5faf5f!important}
+.g{color:#5faf5f}.r{color:#d75f5f}.y{color:#d7af5f}.b{color:#5f87d7}.c{color:#5fafaf}.m{color:#af87d7}.w{color:#fff}.dim{color:#6c6c6c}
+.hdr{background:#5faf5f;color:#000}
+.sel{background:#5f87d7;color:#000}
+.fk span{background:#5fafaf;color:#000}
+.st{position:absolute;left:0;right:0;bottom:0;height:16px;line-height:16px;background:#5faf5f;color:#000;white-space:pre;display:flex}
+.st span{padding:0 4px}
+</style></head><body>
+<div class="p" id="htop" style="left:0;top:0;width:959px;height:640px"></div>
+<div class="p" data-t="pane_shell" style="left:0;top:642px;width:959px;height:418px"><span class="g">deploy@web-01</span>:<span class="b">~/app</span>$ git log --oneline -6
+<span class="y">7f3a2c1</span> (HEAD -&gt; main, origin/main) bench: add hard scenes
+<span class="y">e41b9d0</span> sim: clamp jpeg quality to device range
+<span class="y">0c77aa3</span> client: flip scroll direction to HID convention
+<span class="y">91fe2b4</span> ocr: region crop before vision request
+<span class="y">5d0a6e8</span> ground: direct baseline
+<span class="y">a13c4f2</span> initial import
+<span class="g">deploy@web-01</span>:<span class="b">~/app</span>$ systemctl status nginx --no-pager | head -5
+<span class="g">●</span> nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: <span class="g">active (running)</span> since Sun 2026-12-20 18:02:11 UTC; 3h 39min ago
+       Docs: man:nginx(8)
+   Main PID: 4711 (nginx)
+<span class="g">deploy@web-01</span>:<span class="b">~/app</span>$ df -h /var
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p3   98G   91G  2.4G  <span class="r">98%</span> /var
+<span class="g">deploy@web-01</span>:<span class="b">~/app</span>$ <span style="background:#c7c7c7"> </span></div>
+<div class="p" id="vim" style="left:961px;top:0;width:959px;height:640px"></div>
+<div class="p" id="logs" style="left:961px;top:642px;width:959px;height:418px"></div>
+<div class="vl act" style="left:960px;top:0;height:641px"></div><div class="vl" style="left:960px;top:641px;height:420px"></div>
+<div class="hl" style="left:0;top:641px;width:960px"></div><div class="hl act" style="left:961px;top:641px;width:959px"></div>
+<div class="st"><span data-t="st_session">[main]</span><span data-t="win_0">0:bash</span><span data-t="win_1">1:vim*</span><span data-t="win_2">2:logs-</span><span data-t="win_3">3:htop</span><span data-t="win_4">4:psql</span><span style="margin-left:auto" data-t="st_host">"web-01" 21:41 20-Dec-26</span></div>
+<script>
+const pad=(s,n)=>String(s).padStart(n),padr=(s,n)=>String(s).padEnd(n);
+let h='';const cpu=[38,12,91,7,55,3,66,21];
+cpu.forEach((v,i)=>{const n=Math.round(v/100*30);h+=`<span data-t="cpu_${i}">${pad(i,3)}[<span class="${v>80?'r':v>50?'y':'g'}">${'|'.repeat(n)}</span>${' '.repeat(30-n)}${pad(v.toFixed(1),5)}%]</span>${i%2?'\n':'  '}`});
+h+=`  Mem[<span class="g">||||||||||||||||</span><span class="b">||||</span><span class="y">|||</span>         11.2G/15.5G]  Tasks: <span class="w">212</span>, 1043 thr; <span class="g">3</span> running\n  Swp[<span class="r">||</span>                             412M/4.00G]  Load average: <span class="w">2.41</span> 1.97 1.62\n                                                Uptime: 41 days, 03:12:55\n\n`;
+h+=`<span class="hdr">    <span data-t="col_pid">PID</span> USER      PRI  NI  VIRT   RES   SHR S <span data-t="col_cpu">CPU%</span> <span data-t="col_mem">MEM%</span>   TIME+  <span data-t="col_cmd">Command</span>                              </span>\n`;
+const P=[[4171,"postgres",71.2,6.1,"postgres: 16/main: checkpointer"],[7411,"www-data",44.8,2.2,"php-fpm: pool www"],[4711,"root",22.1,0.3,"nginx: master process /usr/sbin/nginx"],[4712,"www-data",18.9,0.4,"nginx: worker process"],
+[4713,"www-data",17.5,0.4,"nginx: worker process"],[2741,"elastic",12.4,31.4,"/usr/share/elasticsearch/jdk/bin/java -Xms4g -Xmx4g"],[1147,"redis",9.3,3.8,"redis-server 127.0.0.1:6379"],[2210,"deploy",6.6,8.9,"node /home/deploy/app/dist/server.js"],[2211,"deploy",6.1,8.7,"node /home/deploy/app/dist/worker.js"],
+[2714,"elastic",4.2,29.8,"/usr/share/elasticsearch/bin/controller"],[874,"root",2.0,0.9,"/usr/lib/systemd/systemd-journald"],[3301,"deploy",1.4,0.2,"tmux new -s main"],[1474,"root",1.1,0.4,"/usr/bin/dockerd -H fd://"],[1,"root",0.7,0.1,"/sbin/init"],[911,"syslog",0.5,0.1,"/usr/sbin/rsyslogd -n -iNONE"],[1020,"root",0.4,0.6,"/usr/bin/containerd"],
+[4417,"postgres",0.3,1.2,"postgres: 16/main: walwriter"],[4174,"postgres",0.3,1.1,"postgres: 16/main: autovacuum launcher"],[1404,"root",0.2,0.3,"sshd: deploy [priv]"],[1412,"deploy",0.1,0.1,"-bash"],[1417,"deploy",0.1,0.1,"-bash"],[7114,"deploy",0.0,0.1,"htop"],[7141,"root",0.0,0.0,"/usr/sbin/cron -f"],[633,"root",0.0,0.1,"/usr/lib/polkit-1/polkitd"],[4741,"root",0.0,0.0,"/usr/sbin/irqbalance"],[1714,"root",0.0,0.2,"/usr/lib/snapd/snapd"]];
+P.forEach(([pid,u,c,m,cmd],i)=>{h+=`<span data-t="pid_${pid}"${i==2?' class="sel"':''}>${pad(pid,7)} ${padr(u,9)}  20   0 ${pad((pid*13%900+100)+'M',5)} ${pad((pid*7%300+20)+'M',5)} ${pad(pid*3%90+5+'M',5)} ${c>10?'R':'S'} ${pad(c.toFixed(1),4)} ${pad(m.toFixed(1),4)} ${pad(Math.floor(pid/97)+':'+String(pid%60).padStart(2,'0')+'.'+pid%100,8)} ${padr(cmd,37)}</span>\n`});
+h+='\n'.repeat(3)+'<span class="fk">'+[["F1","Help"],["F2","Setup"],["F3","Search"],["F4","Filter"],["F5","Tree"],["F6","SortBy"],["F7","Nice -"],["F8","Nice +"],["F9","Kill"],["F10","Quit"]].map(([k,v])=>`<b style="color:#fff;font-weight:400">${k}</b><span data-t="fk_${k}">${padr(v,6)}</span>`).join('')+'</span>';
+document.getElementById('htop').innerHTML=h;
+const V=["# /etc/nginx/sites-available/app.conf","upstream app_backend {","    server 127.0.0.1:3000 max_fails=3 fail_timeout=10s;","    server 127.0.0.1:3001 max_fails=3 fail_timeout=10s;","    keepalive 32;","}","","server {","    listen 80;","    server_name app.example.com;","    return 301 https://$host$request_uri;","}","","server {","    listen 443 ssl http2;","    server_name app.example.com;","","    ssl_certificate     /etc/letsencrypt/live/app/fullchain.pem;","    ssl_certificate_key /etc/letsencrypt/live/app/privkey.pem;","    ssl_protocols TLSv1.2 TLSv1.3;","","    client_max_body_size 25m;","    gzip on;","    gzip_types text/css application/javascript application/json;","","    location /static/ {","        alias /home/deploy/app/public/;","        expires 30d;","    }","","    location /api/ {","        proxy_pass http://app_backend;","        proxy_http_version 1.1;","        proxy_set_header Connection \"\";","        proxy_set_header Host $host;","        proxy_set_header X-Real-IP $remote_addr;","        proxy_read_timeout 60s;","    }","","    location /ws/ {","        proxy_pass http://app_backend;","        proxy_set_header Upgrade $http_upgrade;","        proxy_set_header Connection \"upgrade\";","    }","}"];
+let v='';const hi=s=>s.replace(/(#.*)$/,'<span class="dim">$1</span>').replace(/\b(server|listen|location|upstream|proxy_pass|return|alias|expires|gzip|keepalive)\b/g,'<span class="y">$1</span>');
+for(let i=0;i<36;i++)v+=`<span class="dim">${pad(i+1,3)} </span><span data-t="vl_${i+1}">${hi(V[i]||'')}</span>\n`;
+v+=`<span class="w" style="background:#303030">app.conf [+]                                       32,9-17        Top </span>\n-- INSERT --`;
+document.getElementById('vim').innerHTML=v;
+const L=[];for(let i=0;i<28;i++){const ips=["10.0.4.17","203.0.113.42","198.51.100.7","10.0.4.22"],paths=["/api/v1/orders","/api/v1/users/me","/static/app.4f2c.js","/api/v1/checkout","/ws/live","/healthz"];const code=i==15?502:i==9?404:i==19?499:200;
+L.push(`<span data-t="log_${i}"><span class="c">${ips[i%4]}</span> - - [20/Dec/2026:21:${pad(17+Math.floor(i/3),2)}:${pad(i*7%60,2).replace(' ','0')} +0000] "${i%5==3?'POST':'GET'} ${paths[i%6]} HTTP/1.1" <span class="${code>=500?'r':code>=400?'y':'g'}">${code}</span> ${(i*733%9000)+120} "-" "Mozilla/5.0"</span>`)}
+document.getElementById('logs').innerHTML='<span class="dim">==&gt; /var/log/nginx/access.log &lt;==</span>\n'+L.join('\n');
+</script>
+</body></html>
